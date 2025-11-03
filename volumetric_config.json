@@ -26,11 +26,27 @@
     "sky_light_direction_x": 0.3,
     "sky_light_direction_y": -0.6,
     "sky_light_direction_z": 0.4,
-    "sky_light_color_r": 0.65,
-    "sky_light_color_g": 0.95,
-    "sky_light_color_b": 0.85,
-    "sky_light_intensity": 0.5,
-    "sky_light_scattering_boost": 0.25
+    "sky_light_color_r": 0.5,
+    "sky_light_color_g": 0.7,
+    "sky_light_color_b": 0.9,
+    "sky_light_intensity": 0.6,
+    "sky_light_scattering_boost": 0.5,
+    "sky_light_phase_g": 0.65,
+    "sky_light_phase_blend": 0.7,
+    "sky_light_angle_falloff_start": -0.2,
+    "sky_light_angle_falloff_end": 0.6,
+    "sky_light_min_intensity": 0.3,
+    "sky_light_height": 300.0,
+    "sky_light_height_falloff": 2.5,
+    "sky_light_min_height": 0.08,
+    "sky_horizon_color_r": 0.15,
+    "sky_horizon_color_g": 0.21,
+    "sky_horizon_color_b": 0.27,
+    "sky_zenith_color_r": 0.6,
+    "sky_zenith_color_g": 0.84,
+    "sky_zenith_color_b": 1.08,
+    "sky_gradient_power": 1.5,
+    "sky_brightness": 0.6
   },
   "ground_lights": {
     "attempts": 100,
@@ -49,12 +65,13 @@
     "near_camera_always_keep": 100.0
   },
   "ray_march": {
-    "steps": 80,
+    "steps": 120,
     "step_size_multiplier": 1.0,
     "jitter_amount": 1.0
   },
   "temporal": {
-    "blend_alpha": 0.95
+    "blend_alpha": 0.70,
+    "sky_light_blend_alpha": 0.0
   },
   "post_processing": {
     "scattering_multiplier": 1.0,
@@ -64,10 +81,10 @@
   },
   "anamorphic_bloom": {
     "enable_anamorphic_bloom": true,
-    "anamorphic_threshold": 0.3,
-    "anamorphic_intensity": 0.8,
+    "anamorphic_threshold": 0.6,
+    "anamorphic_intensity": 0.5,
     "anamorphic_blur_radius": 3.0,
-    "anamorphic_aspect_ratio": 3.0,
+    "anamorphic_aspect_ratio": 1.8,
     "anamorphic_sample_count": 8
   },
   "debug": {

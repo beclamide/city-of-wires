@@ -36,7 +36,7 @@ layout(set = 2, binding = 0) readonly buffer LightRecords {
     LightRecord records[];
 } lightRecords;
 
-layout(set = 1, binding = 1, rgba16f) uniform image3D lightImage;
+layout(rgba16f, set = 1, binding = 1) writeonly uniform image3D lightImage;
 
 void main() {
     ivec3 froxelDim = pc.dims.xyz;
@@ -63,76 +63,94 @@ void main() {
     vec3 froxelPos = origin + (vec3(coord) + vec3(0.5)) * cellSize;
 
     vec3 accum = vec3(0.0);
-    
-    // Debug: Ensure we start fresh
+
+    // Handle trivial case
     if (lightCount == 0) {
         imageStore(lightImage, coord, vec4(0.0));
         return;
     }
-    
-    // Only accumulate light from sources that are close enough
+
+    // Top-N selection per froxel by a cheap score (approx contribution)
+    const int MAX_LIGHTS_PER_FROXEL = 24;
+    float topScore[MAX_LIGHTS_PER_FROXEL];
+    int topIndex[MAX_LIGHTS_PER_FROXEL];
+    for (int k = 0; k < MAX_LIGHTS_PER_FROXEL; ++k) { topScore[k] = -1.0; topIndex[k] = -1; }
+
+    // Broad-phase + scoring: minimize math; skip obviously negligible contributors
     for (int i = 0; i < lightCount; ++i) {
+        vec3 lightPos = lightRecords.records[i].positionRadius.xyz;
+        float radiusOrSize = lightRecords.records[i].positionRadius.w;
+        float intensity = lightRecords.records[i].colorIntensity.a;
+        bool isBox = radiusOrSize < 0.0;
+        float size = abs(radiusOrSize);
+
+        // Quick reject by distance to center and AABB/beam bounds
+        vec3 toCenter = froxelPos - lightPos;
+        float dist2 = dot(toCenter, toCenter);
+
+        if (isBox) {
+            vec3 halfSize = vec3(size * 0.5);
+            if (abs(toCenter.x) > halfSize.x || abs(toCenter.y) > halfSize.y || abs(toCenter.z) > halfSize.z) {
+                continue;
+            }
+            float maxDist = max(max(halfSize.x, halfSize.y), halfSize.z);
+            float score = intensity / (1.0 + dist2 / (maxDist * maxDist + 1e-3));
+            // Insert into top-N
+            int ins = -1; float worst = 1e9; int worstIdx = -1;
+            for (int k = 0; k < MAX_LIGHTS_PER_FROXEL; ++k) { if (topIndex[k] < 0) { ins = k; break; } if (topScore[k] < worst) { worst = topScore[k]; worstIdx = k; } }
+            if (ins < 0) ins = worstIdx;
+            if (ins >= 0 && score > topScore[ins]) { topScore[ins] = score; topIndex[ins] = i; }
+        } else {
+            float radius = size;
+            float heightAbove = toCenter.y;
+            if (heightAbove < 0.0 || heightAbove > 400.0) continue;
+            float coneExpansion = 1.0 + heightAbove * 0.001;
+            float beamRadius = radius * coneExpansion;
+            float horizDist2 = dot(toCenter.xz, toCenter.xz);
+            float beamLimit = beamRadius * 1.2;
+            if (horizDist2 > beamLimit * beamLimit) continue;
+            // Cheap radial score ~ inverse of normalized radial distance
+            float score = intensity / (1.0 + horizDist2 / (beamRadius * beamRadius + 1e-3));
+            int ins = -1; float worst = 1e9; int worstIdx = -1;
+            for (int k = 0; k < MAX_LIGHTS_PER_FROXEL; ++k) { if (topIndex[k] < 0) { ins = k; break; } if (topScore[k] < worst) { worst = topScore[k]; worstIdx = k; } }
+            if (ins < 0) ins = worstIdx;
+            if (ins >= 0 && score > topScore[ins]) { topScore[ins] = score; topIndex[ins] = i; }
+        }
+    }
+
+    // Accumulate only selected lights with full evaluation
+    for (int k = 0; k < MAX_LIGHTS_PER_FROXEL; ++k) {
+        int i = topIndex[k];
+        if (i < 0) continue;
         vec3 lightColor = lightRecords.records[i].colorIntensity.rgb;
         float intensity = lightRecords.records[i].colorIntensity.a;
         vec3 lightPos = lightRecords.records[i].positionRadius.xyz;
         float radiusOrSize = lightRecords.records[i].positionRadius.w;
-        
         bool isBox = radiusOrSize < 0.0;
         float size = abs(radiusOrSize);
 
         if (isBox) {
-            // Box-shaped light volume
             vec3 offset = abs(froxelPos - lightPos);
             vec3 halfSize = vec3(size * 0.5);
-            
-            // Check if inside box
-            if (offset.x > halfSize.x || offset.y > halfSize.y || offset.z > halfSize.z) {
-                continue;
-            }
-            
-            // Distance from center
+            if (offset.x > halfSize.x || offset.y > halfSize.y || offset.z > halfSize.z) continue;
             float dist = length(offset);
             float maxDist = length(halfSize);
-            
-            // Soft falloff from center
             float falloff = 1.0 - smoothstep(0.0, maxDist, dist);
             float contribution = intensity * falloff;
             accum += lightColor * contribution;
-            
         } else {
-            // Cylindrical beam (original code)
             float radius = size;
-
-            // Calculate horizontal distance (XZ plane)
             vec2 horizOffset = froxelPos.xz - lightPos.xz;
             float horizDist = length(horizOffset);
-            
-            // Calculate vertical distance
             float heightAbove = froxelPos.y - lightPos.y;
-            
-            // Only consider points above the light source
-            if (heightAbove < 0.0 || heightAbove > 400.0) {
-                continue;
-            }
-            
-            // Tight cylindrical beam with slight expansion
-            float coneExpansion = 1.0 + heightAbove * 0.001; // Very slight expansion (0.1% per meter)
+            if (heightAbove < 0.0 || heightAbove > 400.0) continue;
+            float coneExpansion = 1.0 + heightAbove * 0.001;
             float beamRadius = radius * coneExpansion;
-            
-            // Hard cutoff outside beam
-            if (horizDist > beamRadius * 1.2) {
-                continue;
-            }
-            
-            // Tight core with soft edge
-            float core = smoothstep(beamRadius * 0.9, beamRadius * 0.3, horizDist); // Bright core
-            float edge = smoothstep(beamRadius * 1.2, beamRadius * 0.9, horizDist); // Soft edge
-            float radialFalloff = mix(edge * 0.3, 1.0, core); // Core is full brightness, edge is 30%
-            
-            // Exponential vertical falloff
-            float verticalFalloff = exp(-heightAbove * 0.0025); // Fade with distance
-            
-            // Final contribution
+            if (horizDist > beamRadius * 1.2) continue;
+            float core = smoothstep(beamRadius * 0.9, beamRadius * 0.3, horizDist);
+            float edge = smoothstep(beamRadius * 1.2, beamRadius * 0.9, horizDist);
+            float radialFalloff = mix(edge * 0.3, 1.0, core);
+            float verticalFalloff = exp(-heightAbove * 0.0025);
             float contribution = intensity * radialFalloff * verticalFalloff;
             accum += lightColor * contribution;
         }

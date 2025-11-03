@@ -148,6 +148,22 @@ bool VolumetricConfig::loadFromFile(const char* path) {
     parseFloat(json, "sky_light_color_b", skyLightColorB);
     parseFloat(json, "sky_light_intensity", skyLightIntensity);
     parseFloat(json, "sky_light_scattering_boost", skyLightScatteringBoost);
+    parseFloat(json, "sky_light_phase_g", skyLightPhaseG);
+    parseFloat(json, "sky_light_phase_blend", skyLightPhaseBlend);
+    parseFloat(json, "sky_light_angle_falloff_start", skyLightAngleFalloffStart);
+    parseFloat(json, "sky_light_angle_falloff_end", skyLightAngleFalloffEnd);
+    parseFloat(json, "sky_light_min_intensity", skyLightMinIntensity);
+    parseFloat(json, "sky_light_height", skyLightHeight);
+    parseFloat(json, "sky_light_height_falloff", skyLightHeightFalloff);
+    parseFloat(json, "sky_light_min_height", skyLightMinHeight);
+    parseFloat(json, "sky_horizon_color_r", skyHorizonColorR);
+    parseFloat(json, "sky_horizon_color_g", skyHorizonColorG);
+    parseFloat(json, "sky_horizon_color_b", skyHorizonColorB);
+    parseFloat(json, "sky_zenith_color_r", skyZenithColorR);
+    parseFloat(json, "sky_zenith_color_g", skyZenithColorG);
+    parseFloat(json, "sky_zenith_color_b", skyZenithColorB);
+    parseFloat(json, "sky_gradient_power", skyGradientPower);
+    parseFloat(json, "sky_brightness", skyBrightness);
     
     parseFloat(json, "max_distance", maxLightDistance);
     parseFloat(json, "frustum_margin", frustumMargin);
@@ -168,6 +184,7 @@ bool VolumetricConfig::loadFromFile(const char* path) {
     parseFloat(json, "jitter_amount", jitterAmount);
     
     parseFloat(json, "blend_alpha", temporalBlendAlpha);
+    parseFloat(json, "sky_light_blend_alpha", skyLightBlendAlpha);
     
     parseFloat(json, "scattering_multiplier", scatteringMultiplier);
     parseFloat(json, "transmittance_floor", transmittanceFloor);

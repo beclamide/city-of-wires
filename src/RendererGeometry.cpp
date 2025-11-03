@@ -17,123 +17,193 @@ bool Renderer::createCityGeometry() {
     uint32_t vertexOffset = 0;  // Changed from uint16_t to support large cities
     
     for (const auto& building : buildings) {
-        // Iterate through all parts (trunk + branches)
+        // Distance-based LOD: skip branches for distant buildings
+        glm::vec3 buildingCenter = building.position + glm::vec3(0, building.size.y * 0.5f, 0);
+        float distSq = glm::dot(buildingCenter - cameraPos_, buildingCenter - cameraPos_);
+        const float lodFarDistSq = 250.0f * 250.0f; // 250m: emit only trunk
+        const float lodVeryFarDistSq = 400.0f * 400.0f; // 400m: skip bottom faces too
+        bool skipBranches = distSq > lodFarDistSq;
+        bool veryFar = distSq > lodVeryFarDistSq;
+
+        // Precompute absolute AABBs for all parts in this building
+        struct Aabb { float minX, minY, minZ, maxX, maxY, maxZ; glm::vec3 color; glm::vec3 pos; glm::vec3 size; };
+        std::vector<Aabb> aabbs;
+        aabbs.reserve(building.parts.size());
         for (const auto& part : building.parts) {
-            // Calculate absolute position
+            // LOD: skip branches for distant buildings
+            if (skipBranches && part.position.y > building.size.y * 0.1f) {
+                continue; // Skip parts that are clearly branches (above base 10% of trunk)
+            }
             float x = building.position.x + part.position.x;
             float y = building.position.y + part.position.y;
             float z = building.position.z + part.position.z;
             float w = part.size.x;
             float h = part.size.y;
             float d = part.size.z;
-        
-        // Create 24 vertices (4 per face) with proper UV coordinates scaled to building dimensions
-        // Scale UV coordinates based on building dimensions to prevent stretching
-        float uvScaleU = w / 4.0f; // Scale U coordinate by width
-        float uvScaleV = h / 4.0f; // Scale V coordinate by height
-        
-        std::vector<float> boxVertices = {
-            // Front face (z+d/2) - width x height
-            x-w/2, y, z+d/2, part.color.x, part.color.y, part.color.z, 0.0f, 0.0f,
-            x+w/2, y, z+d/2, part.color.x, part.color.y, part.color.z, uvScaleU, 0.0f,
-            x+w/2, y+h, z+d/2, part.color.x, part.color.y, part.color.z, uvScaleU, uvScaleV,
-            x-w/2, y+h, z+d/2, part.color.x, part.color.y, part.color.z, 0.0f, uvScaleV,
-            
-            // Back face (z-d/2) - width x height
-            x+w/2, y, z-d/2, part.color.x, part.color.y, part.color.z, 0.0f, 0.0f,
-            x-w/2, y, z-d/2, part.color.x, part.color.y, part.color.z, uvScaleU, 0.0f,
-            x-w/2, y+h, z-d/2, part.color.x, part.color.y, part.color.z, uvScaleU, uvScaleV,
-            x+w/2, y+h, z-d/2, part.color.x, part.color.y, part.color.z, 0.0f, uvScaleV,
-            
-            // Left face (x-w/2) - depth x height
-            x-w/2, y, z-d/2, part.color.x, part.color.y, part.color.z, 0.0f, 0.0f,
-            x-w/2, y, z+d/2, part.color.x, part.color.y, part.color.z, d/4.0f, 0.0f,
-            x-w/2, y+h, z+d/2, part.color.x, part.color.y, part.color.z, d/4.0f, uvScaleV,
-            x-w/2, y+h, z-d/2, part.color.x, part.color.y, part.color.z, 0.0f, uvScaleV,
-            
-            // Right face (x+w/2) - depth x height
-            x+w/2, y, z+d/2, part.color.x, part.color.y, part.color.z, 0.0f, 0.0f,
-            x+w/2, y, z-d/2, part.color.x, part.color.y, part.color.z, d/4.0f, 0.0f,
-            x+w/2, y+h, z-d/2, part.color.x, part.color.y, part.color.z, d/4.0f, uvScaleV,
-            x+w/2, y+h, z+d/2, part.color.x, part.color.y, part.color.z, 0.0f, uvScaleV,
-            
-            // Top face (y+h) - width x depth
-            x-w/2, y+h, z+d/2, part.color.x, part.color.y, part.color.z, 0.0f, 0.0f,
-            x+w/2, y+h, z+d/2, part.color.x, part.color.y, part.color.z, uvScaleU, 0.0f,
-            x+w/2, y+h, z-d/2, part.color.x, part.color.y, part.color.z, uvScaleU, d/4.0f,
-            x-w/2, y+h, z-d/2, part.color.x, part.color.y, part.color.z, 0.0f, d/4.0f,
-            
-            // Bottom face (y) - width x depth
-            x-w/2, y, z-d/2, part.color.x, part.color.y, part.color.z, 0.0f, 0.0f,
-            x+w/2, y, z-d/2, part.color.x, part.color.y, part.color.z, uvScaleU, 0.0f,
-            x+w/2, y, z+d/2, part.color.x, part.color.y, part.color.z, uvScaleU, d/4.0f,
-            x-w/2, y, z+d/2, part.color.x, part.color.y, part.color.z, 0.0f, d/4.0f,
+            Aabb b{ x - w * 0.5f, y, z - d * 0.5f, x + w * 0.5f, y + h, z + d * 0.5f, part.color, glm::vec3(x,y,z), part.size };
+            aabbs.push_back(b);
+        }
+
+        auto overlaps1D = [](float a0, float a1, float b0, float b1) {
+            return !(a1 <= b0 || b1 <= a0);
         };
-        // Expand to include per-vertex texture index and normals
-        // Format: pos(3) + color(3) + uv(2) + texIndex(1) + normal(3) = 12 floats per vertex
-        std::vector<float> boxVerticesComplete;
-        boxVerticesComplete.reserve((boxVertices.size()/8) * 12);
-            int texIndex = ((int)std::round(x + y + z)) & 1;
-        
-        // Face normals: front=0,0,1; back=0,0,-1; left=-1,0,0; right=1,0,0; top=0,1,0; bottom=0,-1,0
-        struct FaceData { int startIdx; float nx, ny, nz; };
-        FaceData faces[6] = {
-            {0, 0.0f, 0.0f, 1.0f},   // Front (vertices 0-3)
-            {32, 0.0f, 0.0f, -1.0f}, // Back (vertices 4-7, offset 32 floats = 4 vertices * 8 floats)
-            {64, -1.0f, 0.0f, 0.0f}, // Left (vertices 8-11, offset 64 floats)
-            {96, 1.0f, 0.0f, 0.0f},  // Right (vertices 12-15, offset 96 floats)
-            {128, 0.0f, 1.0f, 0.0f}, // Top (vertices 16-19, offset 128 floats)
-            {160, 0.0f, -1.0f, 0.0f} // Bottom (vertices 20-23, offset 160 floats)
-        };
-        
-        for (size_t i = 0; i < boxVertices.size(); i += 8) {
-            // Add position, color, uv
-            boxVerticesComplete.insert(boxVerticesComplete.end(), boxVertices.begin() + i, boxVertices.begin() + i + 8);
-            // Add texture index
-            boxVerticesComplete.push_back((float)texIndex);
-            
-            // Find which face this vertex belongs to and add appropriate normal
-            int currentOffset = (int)i;
-            float nx = 0.0f, ny = 0.0f, nz = 0.0f;
-            for (int f = 0; f < 6; f++) {
-                if (currentOffset >= faces[f].startIdx && currentOffset < faces[f].startIdx + 32) {
-                    nx = faces[f].nx;
-                    ny = faces[f].ny;
-                    nz = faces[f].nz;
-                    break;
+        const float eps = 1e-3f;
+
+        auto faceExposed = [&, veryFar](const Aabb& b, int faceIdx) {
+            // faceIdx: 0=+Z(front),1=-Z(back),2=-X(left),3=+X(right),4=+Y(top),5=-Y(bottom)
+            // Very far LOD: skip bottom faces (not visible from above)
+            if (veryFar && faceIdx == 5) {
+                return false;
+            }
+            for (const auto& o : aabbs) {
+                if (&o == &b) continue;
+                switch (faceIdx) {
+                    case 0: { // +Z
+                        float plane = b.maxZ;
+                        // Cull only if neighbor crosses plane and fully covers face rectangle in X and Y
+                        bool crosses = (o.minZ <= plane + eps) && (o.maxZ > plane + eps);
+                        bool coversX = (o.minX <= b.minX + eps) && (o.maxX >= b.maxX - eps);
+                        bool coversY = (o.minY <= b.minY + eps) && (o.maxY >= b.maxY - eps);
+                        if (crosses && coversX && coversY) return false;
+                        break;
+                    }
+                    case 1: { // -Z
+                        float plane = b.minZ;
+                        bool crosses = (o.maxZ >= plane - eps) && (o.minZ < plane - eps);
+                        bool coversX = (o.minX <= b.minX + eps) && (o.maxX >= b.maxX - eps);
+                        bool coversY = (o.minY <= b.minY + eps) && (o.maxY >= b.maxY - eps);
+                        if (crosses && coversX && coversY) return false;
+                        break;
+                    }
+                    case 2: { // -X
+                        float plane = b.minX;
+                        bool crosses = (o.maxX >= plane - eps) && (o.minX < plane - eps);
+                        bool coversZ = (o.minZ <= b.minZ + eps) && (o.maxZ >= b.maxZ - eps);
+                        bool coversY = (o.minY <= b.minY + eps) && (o.maxY >= b.maxY - eps);
+                        if (crosses && coversZ && coversY) return false;
+                        break;
+                    }
+                    case 3: { // +X
+                        float plane = b.maxX;
+                        bool crosses = (o.minX <= plane + eps) && (o.maxX > plane + eps);
+                        bool coversZ = (o.minZ <= b.minZ + eps) && (o.maxZ >= b.maxZ - eps);
+                        bool coversY = (o.minY <= b.minY + eps) && (o.maxY >= b.maxY - eps);
+                        if (crosses && coversZ && coversY) return false;
+                        break;
+                    }
+                    case 4: { // +Y (top)
+                        float plane = b.maxY;
+                        bool crosses = (o.minY <= plane + eps) && (o.maxY > plane + eps);
+                        bool coversX = (o.minX <= b.minX + eps) && (o.maxX >= b.maxX - eps);
+                        bool coversZ = (o.minZ <= b.minZ + eps) && (o.maxZ >= b.maxZ - eps);
+                        if (crosses && coversX && coversZ) return false;
+                        break;
+                    }
+                    case 5: { // -Y (bottom)
+                        float plane = b.minY;
+                        bool crosses = (o.maxY >= plane - eps) && (o.minY < plane - eps);
+                        bool coversX = (o.minX <= b.minX + eps) && (o.maxX >= b.maxX - eps);
+                        bool coversZ = (o.minZ <= b.minZ + eps) && (o.maxZ >= b.maxZ - eps);
+                        if (crosses && coversX && coversZ) return false;
+                        break;
+                    }
                 }
             }
-            boxVerticesComplete.push_back(nx);
-            boxVerticesComplete.push_back(ny);
-            boxVerticesComplete.push_back(nz);
-        }
-        
-        // 12 triangles (2 per face) - each face uses 4 consecutive vertices
-        std::vector<uint32_t> boxIndices = {
-            // Front face
-            vertexOffset+0, vertexOffset+1, vertexOffset+2,
-            vertexOffset+2, vertexOffset+3, vertexOffset+0,
-            // Back face
-            vertexOffset+4, vertexOffset+5, vertexOffset+6,
-            vertexOffset+6, vertexOffset+7, vertexOffset+4,
-            // Left face
-            vertexOffset+8, vertexOffset+9, vertexOffset+10,
-            vertexOffset+10, vertexOffset+11, vertexOffset+8,
-            // Right face
-            vertexOffset+12, vertexOffset+13, vertexOffset+14,
-            vertexOffset+14, vertexOffset+15, vertexOffset+12,
-            // Top face
-            vertexOffset+16, vertexOffset+17, vertexOffset+18,
-            vertexOffset+18, vertexOffset+19, vertexOffset+16,
-            // Bottom face
-            vertexOffset+20, vertexOffset+21, vertexOffset+22,
-            vertexOffset+22, vertexOffset+23, vertexOffset+20,
+            return true;
         };
-        
-            vertices.insert(vertices.end(), boxVerticesComplete.begin(), boxVerticesComplete.end());
-            indices.insert(indices.end(), boxIndices.begin(), boxIndices.end());
-            
-            vertexOffset += 24;
+
+        for (const auto& b : aabbs) {
+            float x = b.pos.x; float y = b.pos.y; float z = b.pos.z;
+            float w = b.size.x; float h = b.size.y; float d = b.size.z;
+            int texIndex = ((int)std::round(x + y + z)) & 1;
+
+            auto pushFace = [&](int faceIdx) {
+                if (!faceExposed(b, faceIdx)) return;
+                // Build 4 verts and 2 tris for the given face with normals
+                // Positions per face
+                glm::vec3 c[4]; glm::vec3 n(0.0f);
+                switch (faceIdx) {
+                    case 0: // +Z
+                        c[0] = {x-w*0.5f, y,   z+d*0.5f};
+                        c[1] = {x+w*0.5f,  y,   z+d*0.5f};
+                        c[2] = {x+w*0.5f,  y+h, z+d*0.5f};
+                        c[3] = {x-w*0.5f, y+h, z+d*0.5f};
+                        n = {0,0,1};
+                        break;
+                    case 1: // -Z
+                        c[0] = {x+w*0.5f,  y,   z-d*0.5f};
+                        c[1] = {x-w*0.5f,  y,   z-d*0.5f};
+                        c[2] = {x-w*0.5f,  y+h, z-d*0.5f};
+                        c[3] = {x+w*0.5f,  y+h, z-d*0.5f};
+                        n = {0,0,-1};
+                        break;
+                    case 2: // -X
+                        c[0] = {x-w*0.5f, y,   z-d*0.5f};
+                        c[1] = {x-w*0.5f, y,   z+d*0.5f};
+                        c[2] = {x-w*0.5f, y+h, z+d*0.5f};
+                        c[3] = {x-w*0.5f, y+h, z-d*0.5f};
+                        n = {-1,0,0};
+                        break;
+                    case 3: // +X
+                        c[0] = {x+w*0.5f, y,   z+d*0.5f};
+                        c[1] = {x+w*0.5f, y,   z-d*0.5f};
+                        c[2] = {x+w*0.5f, y+h, z-d*0.5f};
+                        c[3] = {x+w*0.5f, y+h, z+d*0.5f};
+                        n = {1,0,0};
+                        break;
+                    case 4: // +Y
+                        c[0] = {x-w*0.5f, y+h, z+d*0.5f};
+                        c[1] = {x+w*0.5f, y+h, z+d*0.5f};
+                        c[2] = {x+w*0.5f, y+h, z-d*0.5f};
+                        c[3] = {x-w*0.5f, y+h, z-d*0.5f};
+                        n = {0,1,0};
+                        break;
+                    case 5: // -Y
+                        c[0] = {x-w*0.5f, y, z-d*0.5f};
+                        c[1] = {x+w*0.5f, y, z-d*0.5f};
+                        c[2] = {x+w*0.5f, y, z+d*0.5f};
+                        c[3] = {x-w*0.5f, y, z+d*0.5f};
+                        n = {0,1,0};
+                        break;
+                }
+                // World-anchored UVs for continuity across merged faces
+                const float tile = 4.0f; // world units per texture tile
+                auto pushVertex = [&](const glm::vec3& p) {
+                    float u = 0.0f, v = 0.0f;
+                    if (faceIdx == 0 || faceIdx == 1) { // Z faces: U=x, V=y
+                        u = (p.x) / tile; v = (p.y) / tile;
+                    } else if (faceIdx == 2 || faceIdx == 3) { // X faces: U=z, V=y
+                        u = (p.z) / tile; v = (p.y) / tile;
+                    } else { // Y faces (top/bottom): U=x, V=z
+                        u = (p.x) / tile; v = (p.z) / tile;
+                    }
+                    vertices.push_back(p.x); vertices.push_back(p.y); vertices.push_back(p.z);
+                    vertices.push_back(b.color.x); vertices.push_back(b.color.y); vertices.push_back(b.color.z);
+                    vertices.push_back(u); vertices.push_back(v);
+                    vertices.push_back((float)texIndex);
+                    vertices.push_back(n.x); vertices.push_back(n.y); vertices.push_back(n.z);
+                };
+
+                uint32_t vStart = vertexOffset;
+                pushVertex(c[0]);
+                pushVertex(c[1]);
+                pushVertex(c[2]);
+                pushVertex(c[3]);
+
+                // Two triangles CCW
+                indices.push_back(vStart+0); indices.push_back(vStart+1); indices.push_back(vStart+2);
+                indices.push_back(vStart+2); indices.push_back(vStart+3); indices.push_back(vStart+0);
+
+                vertexOffset += 4;
+            };
+
+            // Emit only exposed faces
+            pushFace(0); // +Z
+            pushFace(1); // -Z
+            pushFace(2); // -X
+            pushFace(3); // +X
+            pushFace(4); // +Y
+            pushFace(5); // -Y
         }
     }
     
@@ -339,8 +409,8 @@ bool Renderer::createGroundGeometry() {
         
         // Format: pos(3) + color(3) + uv(2) + texIndex(1) + normal(3) = 12 floats per vertex
         // (Same format as building geometry for compatibility)
-        int texIndex = 0;  // Use first texture or specific ground texture
-        glm::vec3 normal(0.0f, -1.0f, 0.0f);  // Normal points down (flipped for proper lighting)
+		int texIndex = 0;  // Use first texture or specific ground texture
+		glm::vec3 normal(0.0f, 1.0f, 0.0f);  // Normal points up
         
         // Create ground quad vertices (4 corners)
         std::vector<float> quadVertices = {
@@ -361,10 +431,10 @@ bool Renderer::createGroundGeometry() {
             0.0f, uvScale, (float)texIndex, normal.x, normal.y, normal.z,
         };
         
-        // Two triangles for the quad
+        // Two triangles for the quad (CCW winding when viewed from above so front faces upward)
         std::vector<uint32_t> quadIndices = {
-            vertexOffset+0, vertexOffset+1, vertexOffset+2,
-            vertexOffset+2, vertexOffset+3, vertexOffset+0,
+            vertexOffset+0, vertexOffset+2, vertexOffset+1,
+            vertexOffset+2, vertexOffset+0, vertexOffset+3,
         };
         
         vertices.insert(vertices.end(), quadVertices.begin(), quadVertices.end());

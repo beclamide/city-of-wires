@@ -31,7 +31,7 @@ layout(set = 1, binding = 1, rgba16f) uniform writeonly image2D bloomOutput;
 layout(push_constant) uniform PushConstants {
     ivec4 dims;              // xy = output dimensions, z = pass direction (0=horiz, 1=vert), w = unused
     vec4 scalars0;           // x = threshold, y = intensity, z = blur radius, w = aspect ratio
-    vec4 scalars1;           // x = sample count (float), y-w = unused
+    vec4 scalars1;           // x = sample count (float), y = scattering input width, z = scattering input height, w = unused
 } push;
 
 // Simple threshold function with smooth falloff
@@ -62,8 +62,29 @@ void main() {
     float blurRadius = push.scalars0.z;
     int sampleCount = int(push.scalars1.x);
     
-    // Read center pixel from input
-    vec4 centerColor = imageLoad(scatteringInput, pixelCoord);
+    // For pass 0: input is quarter-res scattering, output is HDR-res temp
+    // For pass 1: input is HDR-res temp, output is HDR-res bloom
+    ivec2 inputSize;
+    bool needsUpscale = (passDirection == 0);
+    if (needsUpscale) {
+        // Pass 0: reading from quarter-res scattering buffer
+        inputSize = ivec2(int(push.scalars1.y), int(push.scalars1.z));
+    } else {
+        // Pass 1: reading from HDR-res temp (same as output)
+        inputSize = outputSize;
+    }
+    
+    // Sample center pixel from input
+    vec4 centerColor;
+    if (needsUpscale) {
+        // Pass 0: convert HDR-res pixel coord to quarter-res input coord
+        vec2 inputUV = vec2(pixelCoord) / vec2(outputSize);
+        ivec2 centerInputCoord = ivec2(inputUV * vec2(inputSize));
+        centerInputCoord = clamp(centerInputCoord, ivec2(0), inputSize - ivec2(1));
+        centerColor = imageLoad(scatteringInput, centerInputCoord);
+    } else {
+        centerColor = imageLoad(scatteringInput, pixelCoord);
+    }
     
     // Apply brightness threshold
     float centerMask = brightnessMask(centerColor.rgb, threshold);
@@ -75,13 +96,22 @@ void main() {
     // Gaussian-like weights
     for (int i = -sampleCount; i <= sampleCount; ++i) {
         vec2 offset = blurDirection * float(i) * blurRadius;
-        ivec2 sampleCoord = pixelCoord + ivec2(offset);
+        ivec2 sampleCoord;
+        vec4 sampleColor;
         
-        // Clamp to image bounds
-        sampleCoord = clamp(sampleCoord, ivec2(0), outputSize - ivec2(1));
-        
-        // Read sample
-        vec4 sampleColor = imageLoad(scatteringInput, sampleCoord);
+        if (needsUpscale) {
+            // Pass 0: convert HDR-res sample coord to quarter-res input coord
+            vec2 sampleUV = (vec2(pixelCoord) + offset) / vec2(outputSize);
+            vec2 inputSampleCoord = sampleUV * vec2(inputSize);
+            sampleCoord = ivec2(inputSampleCoord);
+            sampleCoord = clamp(sampleCoord, ivec2(0), inputSize - ivec2(1));
+            sampleColor = imageLoad(scatteringInput, sampleCoord);
+        } else {
+            // Pass 1: same resolution, direct coordinate mapping
+            sampleCoord = pixelCoord + ivec2(offset);
+            sampleCoord = clamp(sampleCoord, ivec2(0), outputSize - ivec2(1));
+            sampleColor = imageLoad(scatteringInput, sampleCoord);
+        }
         
         // Weight based on distance (Gaussian-like falloff)
         float t = float(i) / float(sampleCount);

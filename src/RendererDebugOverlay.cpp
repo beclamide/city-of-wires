@@ -401,9 +401,16 @@ bool Renderer::createDebugTextPipeline() {
     
     // Create pipeline layout if it doesn't exist (for swapchain recreation)
     if (debugTextPipelineLayout_ == VK_NULL_HANDLE) {
+        VkPushConstantRange pushConstant{};
+        pushConstant.stageFlags = VK_SHADER_STAGE_FRAGMENT_BIT;
+        pushConstant.offset = 0;
+        pushConstant.size = sizeof(float); // Just the time value
+        
         VkPipelineLayoutCreateInfo pipelineLayoutInfo{VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO};
         pipelineLayoutInfo.setLayoutCount = 1;
         pipelineLayoutInfo.pSetLayouts = &debugTextDescriptorLayout_;
+        pipelineLayoutInfo.pushConstantRangeCount = 1;
+        pipelineLayoutInfo.pPushConstantRanges = &pushConstant;
         
         if (vkCreatePipelineLayout(device_, &pipelineLayoutInfo, nullptr, &debugTextPipelineLayout_) != VK_SUCCESS) {
             vkDestroyShaderModule(device_, vertShader, nullptr);

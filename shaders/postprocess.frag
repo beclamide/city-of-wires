@@ -20,11 +20,24 @@ layout(set=0, binding=0) uniform PostProcessingUBO {
     float lightShaftDensity;
     float volumetricScatteringMultiplier;
     float chromaticAberrationStrength;
+    // Sky gradient colors
+    float skyHorizonColorR;
+    float skyHorizonColorG;
+    float skyHorizonColorB;
+    float skyZenithColorR;
+    float skyZenithColorG;
+    float skyZenithColorB;
+    float skyGradientPower;
+    float skyBrightness;
     float _pad_before_mats; // Padding to align mat4 to 16-byte boundary
     mat4 view;  // View matrix for sun projection
     mat4 proj;  // Projection matrix for sun projection
     vec3 sunWorldDir;  // World-space sun direction (normalized, points towards sun)
     float _pad; // Padding for vec3 (std140 treats vec3 as vec4)
+    float debugScattering;
+    float drsScale;
+    float anamorphicBloomEnabled;
+    float _pad2;
 } ppUBO;
 
 layout(set=0, binding=1) uniform sampler2D hdrTexture;
@@ -246,6 +259,21 @@ void main() {
     vec3 scattering = sampleWithChromaticAberration(scatteringTexture, vUV, ppUBO.chromaticAberrationStrength);
     float transmittance = texture(transmittanceTexture, vUV).r;
     vec3 anamorphicBloom = texture(anamorphicBloomTexture, vUV).rgb;
+    // Debug: show scattering heatmap and HDR extent border
+    if (ppUBO.debugScattering > 0.5) {
+        float heat = length(scattering);
+        vec3 heatColor = vec3(heat * 8.0, heat * 2.0, heat * 0.5);
+        vec3 color = heatColor;
+        // Overlay border for HDR extent
+        float s = clamp(ppUBO.drsScale, 0.1, 1.0);
+        vec2 borderMin = vec2(0.0);
+        vec2 borderMax = vec2(s); // top-left scaled rect (origin anchored)
+        float bw = 2.0 / float(textureSize(hdrTexture, 0).x); // 2px border in screen space
+        bool inBorder = (vUV.x <= borderMax.x && (abs(vUV.x-borderMin.x) < bw || abs(vUV.y-borderMin.y) < bw || abs(vUV.x-borderMax.x) < bw || abs(vUV.y-borderMax.y) < bw) && vUV.y <= borderMax.y);
+        if (inBorder) color = vec3(1.0, 0.0, 0.0);
+        outColor = vec4(color, 1.0);
+        return;
+    }
     
     // Debug modes based on multiplier value
     if (ppUBO.volumetricScatteringMultiplier > 40.0) {
@@ -267,9 +295,9 @@ void main() {
     vec3 lightShafts = vec3(0.0);
     vec3 sunDiskColor = vec3(0.0);
     
-    // Combine scene with volumetrics and anamorphic bloom
+    // Combine scene with volumetrics and anamorphic bloom (if enabled)
     vec3 sceneColor = hdrColor.rgb * transmittance;
-    vec3 finalColor = sceneColor + scattering * ppUBO.volumetricScatteringMultiplier + anamorphicBloom;
+    vec3 finalColor = sceneColor + scattering * ppUBO.volumetricScatteringMultiplier + (anamorphicBloom * ppUBO.anamorphicBloomEnabled);
     
     // Apply exposure (clamp to reasonable range to avoid issues)
     float exposure = clamp(ppUBO.exposure, 0.1, 10.0);

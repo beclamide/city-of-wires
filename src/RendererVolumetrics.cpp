@@ -54,7 +54,7 @@ float henyeGreenstein(float cosTheta, float g) {
 constexpr VkFormat kFroxelDensityFormat = VK_FORMAT_R16_SFLOAT;
 constexpr VkFormat kFroxelLightFormat = VK_FORMAT_R16G16B16A16_SFLOAT;
 constexpr VkFormat kScatteringFormat = VK_FORMAT_R16G16B16A16_SFLOAT;
-constexpr VkFormat kTransmittanceFormat = VK_FORMAT_R16_SFLOAT;
+constexpr VkFormat kTransmittanceFormat = VK_FORMAT_R8_UNORM;
 
 constexpr uint32_t kMaxVolumetricLights = 1024;
 constexpr uint32_t kMaxClusterEntries = 512u * 1024u;
@@ -87,6 +87,10 @@ struct VolumetricConstantsGPU {
     glm::vec4 jitterFrameTime; // x = frame index, y = time, z/w reserved
     glm::vec4 skyLightDir;    // xyz normalized direction (points TO sun), w = intensity
     glm::vec4 skyLightColor;  // xyz color, w = scattering boost
+    glm::vec4 skyLightPhase;  // x = phase_g, y = phase_blend, z = angle_start, w = angle_end
+    glm::vec4 skyLightHeight; // x = height, y = height_falloff, z = min_height, w = min_intensity
+    glm::vec4 skyHorizonColor; // xyz = horizon RGB, w = gradient power
+    glm::vec4 skyZenithColor;  // xyz = zenith RGB, w = brightness
 };
 
 static std::vector<char> readShaderFile(const std::string& path) {
@@ -120,8 +124,10 @@ bool Renderer::createVolumetricResources() {
     v.froxelGrid = {static_cast<uint32_t>(g_volumetricConfig.froxelGridX), 
                     static_cast<uint32_t>(g_volumetricConfig.froxelGridY), 
                     static_cast<uint32_t>(g_volumetricConfig.froxelGridZ)};
-    v.raymarchExtent.width = swapchainExtent_.width;
-    v.raymarchExtent.height = swapchainExtent_.height;
+    // Run volumetric raymarch at quarter resolution in XY for performance
+    // Run volumetric raymarch at quarter resolution in XY for performance
+    v.raymarchExtent.width = std::max(1u, swapchainExtent_.width / 4);
+    v.raymarchExtent.height = std::max(1u, swapchainExtent_.height / 4);
 
     auto create3DImage = [&](VkExtent3D extent, VkFormat format, VkImage& image, VkDeviceMemory& memory, VkImageView& view) -> bool {
         VkImageCreateInfo info{ VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO };
@@ -226,14 +232,16 @@ bool Renderer::createVolumetricResources() {
     if (!create3DImage(v.froxelGrid, kFroxelDensityFormat, v.densityImage, v.densityMemory, v.densityView)) return false;
     if (!create3DImage(v.froxelGrid, kFroxelLightFormat, v.lightImage, v.lightMemory, v.lightView)) return false;
 
-    VkExtent2D scatterExtent{ std::max(1u, swapchainExtent_.width / 2), std::max(1u, swapchainExtent_.height / 2) };
+    // Allocate scattering/transmittance/history at quarter resolution to match raymarch dispatch
+    VkExtent2D scatterExtent{ std::max(1u, swapchainExtent_.width / 4), std::max(1u, swapchainExtent_.height / 4) };
     if (!create2DImage(scatterExtent, kScatteringFormat, v.scatteringImage, v.scatteringMemory, v.scatteringView)) return false;
     if (!create2DImage(scatterExtent, kTransmittanceFormat, v.transmittanceImage, v.transmittanceMemory, v.transmittanceView)) return false;
     if (!create2DImage(scatterExtent, kScatteringFormat, v.historyImage, v.historyMemory, v.historyView)) return false;
     
-    // Anamorphic bloom images (same resolution as scattering buffer)
-    if (!create2DImage(scatterExtent, kScatteringFormat, v.anamorphicBloomImage, v.anamorphicBloomMemory, v.anamorphicBloomView)) return false;
-    if (!create2DImage(scatterExtent, kScatteringFormat, v.anamorphicTempImage, v.anamorphicTempMemory, v.anamorphicTempView)) return false;
+    // Anamorphic bloom images (at HDR resolution to match compositing target)
+    VkExtent2D bloomExtent{ hdrExtent_.width, hdrExtent_.height };
+    if (!create2DImage(bloomExtent, kScatteringFormat, v.anamorphicBloomImage, v.anamorphicBloomMemory, v.anamorphicBloomView)) return false;
+    if (!create2DImage(bloomExtent, kScatteringFormat, v.anamorphicTempImage, v.anamorphicTempMemory, v.anamorphicTempView)) return false;
 
     v.historyInitialized = false;
 
@@ -489,7 +497,7 @@ bool Renderer::createVolumetricDescriptorSets() {
 
     VkDescriptorImageInfo depthInfo{};
     depthInfo.imageLayout = VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
-    depthInfo.imageView = depthImageView_ ? depthImageView_ : hdrColorView_;
+    depthInfo.imageView = hdrDepthView_ ? hdrDepthView_ : depthImageView_;
     depthInfo.sampler = textureSampler_;
 
     VkWriteDescriptorSet imageWrites[5]{};
@@ -791,14 +799,14 @@ void Renderer::recordVolumetricPasses(VkCommandBuffer cmd) {
 
     auto& v = volumetrics_;
 
-    bool depthAvailable = depthImage_ != VK_NULL_HANDLE && depthImageView_ != VK_NULL_HANDLE;
+    bool depthAvailable = hdrDepthImage_ != VK_NULL_HANDLE && hdrDepthView_ != VK_NULL_HANDLE;
     if (depthAvailable) {
         VkImageMemoryBarrier depthToRead{ VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER };
         depthToRead.oldLayout = VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL;
         depthToRead.newLayout = VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
         depthToRead.srcQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
         depthToRead.dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
-        depthToRead.image = depthImage_;
+        depthToRead.image = hdrDepthImage_;
         depthToRead.subresourceRange.aspectMask = VK_IMAGE_ASPECT_DEPTH_BIT;
         depthToRead.subresourceRange.baseMipLevel = 0;
         depthToRead.subresourceRange.levelCount = 1;
@@ -876,7 +884,7 @@ void Renderer::recordVolumetricPasses(VkCommandBuffer cmd) {
                                    v.historyInitialized ? 1.0f : 0.0f,
                                    static_cast<float>(volumetricLightCount_),
                                    static_cast<float>(volumetricDensityCount_));
-    constants.scalars2 = glm::vec4(g_volumetricConfig.phaseG, 0.8f, 1.2f, 0.0f);
+    constants.scalars2 = glm::vec4(g_volumetricConfig.phaseG, 0.8f, 1.2f, g_volumetricConfig.skyLightBlendAlpha);
     constants.scalars3 = glm::vec4(g_volumetricConfig.lightAttenuationFalloff, 0.0f, 0.0f, 0.0f);
 
     auto dispatch3D = [&](VkPipeline pipeline) {
@@ -892,7 +900,14 @@ void Renderer::recordVolumetricPasses(VkCommandBuffer cmd) {
         uint32_t gy = (v.froxelGrid.height + groupSizeY - 1) / groupSizeY;
         uint32_t gz = (v.froxelGrid.depth + groupSizeZ - 1) / groupSizeZ;
         vkCmdDispatch(cmd, gx, gy, gz);
+    };
 
+    dispatch3D(v.clusterPipeline);
+    dispatch3D(v.densityPipeline);
+    dispatch3D(v.lightPipeline);
+
+    // Single barrier after 3D compute passes to make their writes visible to subsequent passes
+    {
         VkMemoryBarrier barrier{ VK_STRUCTURE_TYPE_MEMORY_BARRIER };
         barrier.srcAccessMask = VK_ACCESS_SHADER_WRITE_BIT;
         barrier.dstAccessMask = VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_SHADER_WRITE_BIT;
@@ -903,13 +918,9 @@ void Renderer::recordVolumetricPasses(VkCommandBuffer cmd) {
                              1, &barrier,
                              0, nullptr,
                              0, nullptr);
-    };
+    }
 
-    dispatch3D(v.clusterPipeline);
-    dispatch3D(v.densityPipeline);
-    dispatch3D(v.lightPipeline);
-
-    const uint32_t localSize = 8;
+    const uint32_t localSize = 16;
     uint32_t gx = (v.raymarchExtent.width + localSize - 1) / localSize;
     uint32_t gy = (v.raymarchExtent.height + localSize - 1) / localSize;
 
@@ -942,12 +953,47 @@ void Renderer::recordVolumetricPasses(VkCommandBuffer cmd) {
         v.historyInitialized = true;
     }
 
-    // Anamorphic bloom passes (if enabled)
-    if (g_volumetricConfig.enableAnamorphicBloom && v.anamorphicBloomPipeline) {
-        // Transition bloom images to GENERAL layout
+    // Anamorphic bloom passes (if enabled via config and runtime toggle)
+    bool bloomEnabled = g_volumetricConfig.enableAnamorphicBloom && anamorphicBloomEnabled_;
+    if (bloomEnabled && v.anamorphicBloomPipeline) {
+        // Transition bloom images to TRANSFER_DST layout for clearing
+        VkImageMemoryBarrier clearBarriers[2]{};
+        clearBarriers[0].sType = VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER;
+        clearBarriers[0].oldLayout = firstUse ? VK_IMAGE_LAYOUT_UNDEFINED : VK_IMAGE_LAYOUT_GENERAL;
+        clearBarriers[0].newLayout = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
+        clearBarriers[0].srcQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
+        clearBarriers[0].dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
+        clearBarriers[0].image = v.anamorphicTempImage;
+        clearBarriers[0].subresourceRange.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+        clearBarriers[0].subresourceRange.levelCount = 1;
+        clearBarriers[0].subresourceRange.layerCount = 1;
+        clearBarriers[0].srcAccessMask = 0;
+        clearBarriers[0].dstAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT;
+
+        clearBarriers[1] = clearBarriers[0];
+        clearBarriers[1].image = v.anamorphicBloomImage;
+
+        vkCmdPipelineBarrier(cmd,
+                             VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,
+                             VK_PIPELINE_STAGE_TRANSFER_BIT,
+                             0,
+                             0, nullptr,
+                             0, nullptr,
+                             2, clearBarriers);
+
+        // Clear bloom images to black (remove stale data)
+        VkClearColorValue clearColor{{0.0f, 0.0f, 0.0f, 0.0f}};
+        VkImageSubresourceRange clearRange{};
+        clearRange.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+        clearRange.levelCount = 1;
+        clearRange.layerCount = 1;
+        vkCmdClearColorImage(cmd, v.anamorphicTempImage, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, &clearColor, 1, &clearRange);
+        vkCmdClearColorImage(cmd, v.anamorphicBloomImage, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, &clearColor, 1, &clearRange);
+
+        // Transition bloom images to GENERAL layout for compute
         VkImageMemoryBarrier bloomBarriers[2]{};
         bloomBarriers[0].sType = VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER;
-        bloomBarriers[0].oldLayout = firstUse ? VK_IMAGE_LAYOUT_UNDEFINED : VK_IMAGE_LAYOUT_GENERAL;
+        bloomBarriers[0].oldLayout = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
         bloomBarriers[0].newLayout = VK_IMAGE_LAYOUT_GENERAL;
         bloomBarriers[0].srcQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
         bloomBarriers[0].dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
@@ -955,14 +1001,14 @@ void Renderer::recordVolumetricPasses(VkCommandBuffer cmd) {
         bloomBarriers[0].subresourceRange.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
         bloomBarriers[0].subresourceRange.levelCount = 1;
         bloomBarriers[0].subresourceRange.layerCount = 1;
-        bloomBarriers[0].srcAccessMask = 0;
-        bloomBarriers[0].dstAccessMask = VK_ACCESS_SHADER_WRITE_BIT;
+        bloomBarriers[0].srcAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT;
+        bloomBarriers[0].dstAccessMask = VK_ACCESS_SHADER_WRITE_BIT | VK_ACCESS_SHADER_READ_BIT;
 
         bloomBarriers[1] = bloomBarriers[0];
         bloomBarriers[1].image = v.anamorphicBloomImage;
 
         vkCmdPipelineBarrier(cmd,
-                             VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,
+                             VK_PIPELINE_STAGE_TRANSFER_BIT,
                              VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,
                              0,
                              0, nullptr,
@@ -970,9 +1016,12 @@ void Renderer::recordVolumetricPasses(VkCommandBuffer cmd) {
                              2, bloomBarriers);
 
         VolumetricPushConstants bloomConstants{};
+        // Bloom runs at HDR resolution (hdrExtent_) to match compositing target
+        uint32_t bloomWidth = hdrExtent_.width;
+        uint32_t bloomHeight = hdrExtent_.height;
         bloomConstants.dims = glm::ivec4(
-            static_cast<int32_t>(v.raymarchExtent.width),
-            static_cast<int32_t>(v.raymarchExtent.height),
+            static_cast<int32_t>(bloomWidth),
+            static_cast<int32_t>(bloomHeight),
             0, // Pass 0: horizontal
             0);
         bloomConstants.scalars0 = glm::vec4(
@@ -982,7 +1031,9 @@ void Renderer::recordVolumetricPasses(VkCommandBuffer cmd) {
             g_volumetricConfig.anamorphicAspectRatio);
         bloomConstants.scalars1 = glm::vec4(
             static_cast<float>(g_volumetricConfig.anamorphicSampleCount),
-            0.0f, 0.0f, 0.0f);
+            static_cast<float>(v.raymarchExtent.width),   // scattering input width (quarter-res)
+            static_cast<float>(v.raymarchExtent.height),  // scattering input height (quarter-res)
+            0.0f);
 
         vkCmdBindPipeline(cmd, VK_PIPELINE_BIND_POINT_COMPUTE, v.anamorphicBloomPipeline);
 
@@ -990,7 +1041,10 @@ void Renderer::recordVolumetricPasses(VkCommandBuffer cmd) {
         VkDescriptorSet bloomSets0[2] = { v.descriptorSets[0], v.anamorphicBloomDescriptorSets[0] };
         vkCmdBindDescriptorSets(cmd, VK_PIPELINE_BIND_POINT_COMPUTE, v.anamorphicBloomPipelineLayout, 0, 2, bloomSets0, 0, nullptr);
         vkCmdPushConstants(cmd, v.anamorphicBloomPipelineLayout, VK_SHADER_STAGE_COMPUTE_BIT, 0, sizeof(bloomConstants), &bloomConstants);
-        vkCmdDispatch(cmd, gx, gy, 1);
+        const uint32_t bloomLocalSize = 8;
+        uint32_t bloomGx = (bloomWidth + bloomLocalSize - 1) / bloomLocalSize;
+        uint32_t bloomGy = (bloomHeight + bloomLocalSize - 1) / bloomLocalSize;
+        vkCmdDispatch(cmd, bloomGx, bloomGy, 1);
 
         // Barrier between passes
         VkMemoryBarrier memBarrier{ VK_STRUCTURE_TYPE_MEMORY_BARRIER };
@@ -1009,32 +1063,13 @@ void Renderer::recordVolumetricPasses(VkCommandBuffer cmd) {
         VkDescriptorSet bloomSets1[2] = { v.descriptorSets[0], v.anamorphicBloomDescriptorSets[1] };
         vkCmdBindDescriptorSets(cmd, VK_PIPELINE_BIND_POINT_COMPUTE, v.anamorphicBloomPipelineLayout, 0, 2, bloomSets1, 0, nullptr);
         vkCmdPushConstants(cmd, v.anamorphicBloomPipelineLayout, VK_SHADER_STAGE_COMPUTE_BIT, 0, sizeof(bloomConstants), &bloomConstants);
-        vkCmdDispatch(cmd, gx, gy, 1);
+        vkCmdDispatch(cmd, bloomGx, bloomGy, 1);
 
-        // Transition bloom result to shader read for compositing
-        VkImageMemoryBarrier bloomReadBarrier{ VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER };
-        bloomReadBarrier.oldLayout = VK_IMAGE_LAYOUT_GENERAL;
-        bloomReadBarrier.newLayout = VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
-        bloomReadBarrier.srcQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
-        bloomReadBarrier.dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
-        bloomReadBarrier.image = v.anamorphicBloomImage;
-        bloomReadBarrier.subresourceRange.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
-        bloomReadBarrier.subresourceRange.levelCount = 1;
-        bloomReadBarrier.subresourceRange.layerCount = 1;
-        bloomReadBarrier.srcAccessMask = VK_ACCESS_SHADER_WRITE_BIT;
-        bloomReadBarrier.dstAccessMask = VK_ACCESS_SHADER_READ_BIT;
-
-        vkCmdPipelineBarrier(cmd,
-                             VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,
-                             VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT,
-                             0,
-                             0, nullptr,
-                             0, nullptr,
-                             1, &bloomReadBarrier);
+        // Defer bloom image transition; batch with scattering/transmittance below
     }
 
-    VkImageMemoryBarrier endBarriers[2]{};
-    for (int i = 0; i < 2; ++i) {
+    VkImageMemoryBarrier endBarriers[3]{};
+    for (int i = 0; i < 3; ++i) {
         endBarriers[i].sType = VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER;
         endBarriers[i].oldLayout = VK_IMAGE_LAYOUT_GENERAL;
         endBarriers[i].newLayout = VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
@@ -1048,14 +1083,22 @@ void Renderer::recordVolumetricPasses(VkCommandBuffer cmd) {
     }
     endBarriers[0].image = v.scatteringImage;
     endBarriers[1].image = v.transmittanceImage;
+    // If bloom is enabled, include bloom image in the batched transition
+    if (bloomEnabled && v.anamorphicBloomImage) {
+        endBarriers[2].image = v.anamorphicBloomImage;
+    } else {
+        // If not used, reduce count to 2
+        std::memset(&endBarriers[2], 0, sizeof(VkImageMemoryBarrier));
+    }
 
+    uint32_t endBarrierCount = (bloomEnabled && v.anamorphicBloomImage) ? 3u : 2u;
     vkCmdPipelineBarrier(cmd,
                          VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,
                          VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT,
                          0,
                          0, nullptr,
                          0, nullptr,
-                         2, endBarriers);
+                         endBarrierCount, endBarriers);
 
     if (depthAvailable) {
         VkImageMemoryBarrier depthToAttachment{ VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER };
@@ -1063,7 +1106,7 @@ void Renderer::recordVolumetricPasses(VkCommandBuffer cmd) {
         depthToAttachment.newLayout = VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL;
         depthToAttachment.srcQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
         depthToAttachment.dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
-        depthToAttachment.image = depthImage_;
+        depthToAttachment.image = hdrDepthImage_;
         depthToAttachment.subresourceRange.aspectMask = VK_IMAGE_ASPECT_DEPTH_BIT;
         depthToAttachment.subresourceRange.baseMipLevel = 0;
         depthToAttachment.subresourceRange.levelCount = 1;
@@ -1139,9 +1182,37 @@ void Renderer::updateVolumetricConstants(const glm::mat4& view, const glm::mat4&
             g_volumetricConfig.skyLightColorB,
             g_volumetricConfig.skyLightScatteringBoost
         );
+        gpu.skyLightPhase = glm::vec4(
+            g_volumetricConfig.skyLightPhaseG,
+            g_volumetricConfig.skyLightPhaseBlend,
+            g_volumetricConfig.skyLightAngleFalloffStart,
+            g_volumetricConfig.skyLightAngleFalloffEnd
+        );
+        gpu.skyLightHeight = glm::vec4(
+            g_volumetricConfig.skyLightHeight,
+            g_volumetricConfig.skyLightHeightFalloff,
+            g_volumetricConfig.skyLightMinHeight,
+            g_volumetricConfig.skyLightMinIntensity
+        );
+        gpu.skyHorizonColor = glm::vec4(
+            g_volumetricConfig.skyHorizonColorR,
+            g_volumetricConfig.skyHorizonColorG,
+            g_volumetricConfig.skyHorizonColorB,
+            g_volumetricConfig.skyGradientPower
+        );
+        gpu.skyZenithColor = glm::vec4(
+            g_volumetricConfig.skyZenithColorR,
+            g_volumetricConfig.skyZenithColorG,
+            g_volumetricConfig.skyZenithColorB,
+            g_volumetricConfig.skyBrightness
+        );
     } else {
         gpu.skyLightDir = glm::vec4(0.0f);
         gpu.skyLightColor = glm::vec4(0.0f);
+        gpu.skyLightPhase = glm::vec4(0.0f);
+        gpu.skyLightHeight = glm::vec4(0.0f);
+        gpu.skyHorizonColor = glm::vec4(0.0f);
+        gpu.skyZenithColor = glm::vec4(0.0f);
     }
 
     std::memcpy(v.constantsBuffer.mapped, &gpu, sizeof(gpu));
@@ -1193,6 +1264,7 @@ void Renderer::updateVolumetricLights() {
         float radius;
         float distanceSq;
         bool inFrustum;
+        float score;
     };
     
     std::vector<LightCandidate> candidates;
@@ -1226,25 +1298,29 @@ void Renderer::updateVolumetricLights() {
         candidate.radius = radius;
         candidate.distanceSq = distSq;
         candidate.inFrustum = inFrustum;
+        // Score: intensity weighted by proximity and radius
+        float radius2 = glm::max(1.0f, radius * radius);
+        candidate.score = candidate.intensity / (1.0f + (distSq / (radius2 * 4.0f)));
         
         candidates.push_back(candidate);
     }
     
-    // Sort candidates: in-frustum first, then by distance
+    // Sort candidates: in-frustum first, then by score descending
     std::sort(candidates.begin(), candidates.end(), 
               [](const LightCandidate& a, const LightCandidate& b) {
-                  if (a.inFrustum != b.inFrustum) return a.inFrustum; // Prioritize in-frustum
-                  return a.distanceSq < b.distanceSq; // Then by distance
+                  if (a.inFrustum != b.inFrustum) return a.inFrustum;
+                  return a.score > b.score;
               });
     
     // Add sorted candidates up to budget
+    const size_t kUploadBudget = 512; // per-frame volumetric light upload cap
     for (const auto& candidate : candidates) {
         volumetricLights_.push_back({ 
             glm::vec4(candidate.color, candidate.intensity), 
             glm::vec4(candidate.position, -candidate.radius) 
         });
         
-        if (volumetricLights_.size() >= kMaxVolumetricLights) {
+        if (volumetricLights_.size() >= std::min<size_t>(kUploadBudget, kMaxVolumetricLights)) {
             break;
         }
     }
@@ -1257,6 +1333,7 @@ void Renderer::updateVolumetricLights() {
             const LightVolume* volumePtr;
             float distanceSq;
             bool inFrustum;
+            float score;
             
             // Make this move/copy assignable for std::sort
             VolumeCandidate() = default;
@@ -1293,18 +1370,23 @@ void Renderer::updateVolumetricLights() {
             candidate.volumePtr = &volume;
             candidate.distanceSq = distSq;
             candidate.inFrustum = inFrustum;
+            float baseSize = glm::max(volume.baseRadius, volume.height * 0.25f);
+            float radius2 = glm::max(1.0f, baseSize * baseSize);
+            float intensity = volume.intensity * volumetricLightIntensityScale_;
+            candidate.score = intensity / (1.0f + (distSq / (radius2 * 4.0f)));
             
             volumeCandidates.push_back(candidate);
         }
         
-        // Sort: in-frustum first, then by distance
+        // Sort: in-frustum first, then by score descending
         std::sort(volumeCandidates.begin(), volumeCandidates.end(),
                   [](const VolumeCandidate& a, const VolumeCandidate& b) {
                       if (a.inFrustum != b.inFrustum) return a.inFrustum;
-                      return a.distanceSq < b.distanceSq;
+                      return a.score > b.score;
                   });
         
         // Add volume lights up to budget
+        const size_t kUploadBudget = 512;
         for (const auto& candidate : volumeCandidates) {
             if (volumetricLights_.size() >= kMaxVolumetricLights) {
                 break;
@@ -1333,7 +1415,7 @@ void Renderer::updateVolumetricLights() {
                 // Negative radius signals box shape in shader
                 volumetricLights_.push_back({ glm::vec4(volume.color, intensity), glm::vec4(pos, -boxSize) });
             }
-            if (volumetricLights_.size() >= kMaxVolumetricLights) {
+            if (volumetricLights_.size() >= std::min<size_t>(kUploadBudget, kMaxVolumetricLights)) {
                 break;
             }
         }

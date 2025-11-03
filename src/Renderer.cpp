@@ -202,6 +202,9 @@ void Renderer::shutdown() {
         if (hdrColorImage_) vkDestroyImage(device_, hdrColorImage_, nullptr);
         if (hdrColorMemory_) vkFreeMemory(device_, hdrColorMemory_, nullptr);
         if (hdrRenderPass_) vkDestroyRenderPass(device_, hdrRenderPass_, nullptr);
+        if (hdrDepthView_) vkDestroyImageView(device_, hdrDepthView_, nullptr);
+        if (hdrDepthImage_) vkDestroyImage(device_, hdrDepthImage_, nullptr);
+        if (hdrDepthMemory_) vkFreeMemory(device_, hdrDepthMemory_, nullptr);
 
         // Clean up debug overlay resources
         if (debugTextPipeline_) vkDestroyPipeline(device_, debugTextPipeline_, nullptr);
@@ -405,6 +408,15 @@ void Renderer::drawFrame() {
             ppUBO.lightShaftDensity = 0.0f;
             ppUBO.volumetricScatteringMultiplier = 0.0f;  // No volumetrics
             ppUBO.chromaticAberrationStrength = 0.0f;  // No chromatic aberration
+            // Sky colors (always use config)
+            ppUBO.skyHorizonColorR = g_volumetricConfig.skyHorizonColorR;
+            ppUBO.skyHorizonColorG = g_volumetricConfig.skyHorizonColorG;
+            ppUBO.skyHorizonColorB = g_volumetricConfig.skyHorizonColorB;
+            ppUBO.skyZenithColorR = g_volumetricConfig.skyZenithColorR;
+            ppUBO.skyZenithColorG = g_volumetricConfig.skyZenithColorG;
+            ppUBO.skyZenithColorB = g_volumetricConfig.skyZenithColorB;
+            ppUBO.skyGradientPower = g_volumetricConfig.skyGradientPower;
+            ppUBO.skyBrightness = g_volumetricConfig.skyBrightness;
         } else {
             // Normal mode: use configured effects
             ppUBO.exposure = exposure_;
@@ -422,6 +434,15 @@ void Renderer::drawFrame() {
             ppUBO.lightShaftDensity = lightShaftDensity_;
             ppUBO.volumetricScatteringMultiplier = volumetricScatteringMultiplier_;
             ppUBO.chromaticAberrationStrength = g_volumetricConfig.chromaticAberrationStrength;
+            // Sky gradient colors from config
+            ppUBO.skyHorizonColorR = g_volumetricConfig.skyHorizonColorR;
+            ppUBO.skyHorizonColorG = g_volumetricConfig.skyHorizonColorG;
+            ppUBO.skyHorizonColorB = g_volumetricConfig.skyHorizonColorB;
+            ppUBO.skyZenithColorR = g_volumetricConfig.skyZenithColorR;
+            ppUBO.skyZenithColorG = g_volumetricConfig.skyZenithColorG;
+            ppUBO.skyZenithColorB = g_volumetricConfig.skyZenithColorB;
+            ppUBO.skyGradientPower = g_volumetricConfig.skyGradientPower;
+            ppUBO.skyBrightness = g_volumetricConfig.skyBrightness;
         }
         
         // Copy view and projection matrices for sun disk projection
@@ -433,7 +454,11 @@ void Renderer::drawFrame() {
         ppUBO.sunWorldDir[1] = -skyLightDir_.y;
         ppUBO.sunWorldDir[2] = -skyLightDir_.z;
         ppUBO._pad = 0.0f;  // Padding
-        
+        // Debug flags
+        ppUBO.debugScattering = debugShowScatteringHeatmap_ ? 1.0f : 0.0f;
+        ppUBO.drsScale = renderScale_;
+        ppUBO.anamorphicBloomEnabled = (anamorphicBloomEnabled_ && g_volumetricConfig.enableAnamorphicBloom) ? 1.0f : 0.0f;
+
         std::memcpy(postProcessingUBO_.mapped, &ppUBO, sizeof(ppUBO));
     }
 
@@ -588,7 +613,7 @@ void Renderer::recordCommandBuffer(VkCommandBuffer cmd, uint32_t imageIndex) {
     // Volumetric lighting compute passes
     recordVolumetricPasses(cmd);
     
-    // Step 1: Render scene to HDR framebuffer
+    // Step 1: Render scene to HDR framebuffer (dynamic resolution)
     // Transition HDR image to COLOR_ATTACHMENT layout if needed (for subsequent frames)
     // On first frame, the render pass handles UNDEFINED -> COLOR_ATTACHMENT automatically
     if (hdrImageInitialized_) {
@@ -614,9 +639,14 @@ void Renderer::recordCommandBuffer(VkCommandBuffer cmd, uint32_t imageIndex) {
     VkRenderPassBeginInfo hdrRP{ VK_STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO };
     hdrRP.renderPass = hdrRenderPass_;
     hdrRP.framebuffer = hdrFramebuffer_;
-    hdrRP.renderArea.extent = swapchainExtent_;
+    hdrRP.renderArea.extent = hdrExtent_;
     hdrRP.clearValueCount = (uint32_t)clears.size(); hdrRP.pClearValues = clears.data();
     vkCmdBeginRenderPass(cmd, &hdrRP, VK_SUBPASS_CONTENTS_INLINE);
+    // Set dynamic viewport/scissor to HDR extent (if pipeline supports dynamic state)
+    VkViewport vp{}; vp.x = 0.0f; vp.y = 0.0f; vp.width = (float)hdrExtent_.width; vp.height = (float)hdrExtent_.height; vp.minDepth = 0.0f; vp.maxDepth = 1.0f;
+    VkRect2D sc{}; sc.offset = {0,0}; sc.extent = hdrExtent_;
+    vkCmdSetViewport(cmd, 0, 1, &vp);
+    vkCmdSetScissor(cmd, 0, 1, &sc);
     
     // Render ground planes first (same pipeline as buildings)
     VkPipeline cityPipeline = debugVisualizationMode_ ? graphicsPipelineWireframe_ : graphicsPipeline_;
@@ -749,11 +779,13 @@ void Renderer::toggleShaderReload() {
 }
 
 bool Renderer::createHDRRenderTarget() {
-    // Create HDR color image (RGBA16F for HDR)
+    // Create HDR color image (RGBA16F for HDR) at dynamic resolution scale
+    hdrExtent_.width = std::max(1u, (uint32_t)std::round((float)swapchainExtent_.width * renderScale_));
+    hdrExtent_.height = std::max(1u, (uint32_t)std::round((float)swapchainExtent_.height * renderScale_));
     VkImageCreateInfo imageInfo{ VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO };
     imageInfo.imageType = VK_IMAGE_TYPE_2D;
-    imageInfo.extent.width = swapchainExtent_.width;
-    imageInfo.extent.height = swapchainExtent_.height;
+    imageInfo.extent.width = hdrExtent_.width;
+    imageInfo.extent.height = hdrExtent_.height;
     imageInfo.extent.depth = 1;
     imageInfo.mipLevels = 1;
     imageInfo.arrayLayers = 1;
@@ -783,6 +815,32 @@ bool Renderer::createHDRRenderTarget() {
     viewInfo.subresourceRange.layerCount = 1;
     if (vkCreateImageView(device_, &viewInfo, nullptr, &hdrColorView_) != VK_SUCCESS) return false;
     
+    // Create HDR depth image matching hdrExtent_
+    VkFormat depthFormat = findDepthFormat();
+    VkImageCreateInfo depthInfo{ VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO };
+    depthInfo.imageType = VK_IMAGE_TYPE_2D;
+    depthInfo.format = depthFormat;
+    depthInfo.extent = { hdrExtent_.width, hdrExtent_.height, 1 };
+    depthInfo.mipLevels = 1;
+    depthInfo.arrayLayers = 1;
+    depthInfo.samples = VK_SAMPLE_COUNT_1_BIT;
+    depthInfo.tiling = VK_IMAGE_TILING_OPTIMAL;
+    depthInfo.initialLayout = VK_IMAGE_LAYOUT_UNDEFINED;
+    depthInfo.usage = VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT | VK_IMAGE_USAGE_SAMPLED_BIT;
+    if (vkCreateImage(device_, &depthInfo, nullptr, &hdrDepthImage_) != VK_SUCCESS) return false;
+    VkMemoryRequirements depthReq{}; vkGetImageMemoryRequirements(device_, hdrDepthImage_, &depthReq);
+    VkMemoryAllocateInfo depthAlloc{ VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO }; depthAlloc.allocationSize = depthReq.size; depthAlloc.memoryTypeIndex = findMemoryType(depthReq.memoryTypeBits, VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT);
+    if (vkAllocateMemory(device_, &depthAlloc, nullptr, &hdrDepthMemory_) != VK_SUCCESS) return false;
+    vkBindImageMemory(device_, hdrDepthImage_, hdrDepthMemory_, 0);
+    VkImageViewCreateInfo depthViewInfo{ VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO };
+    depthViewInfo.image = hdrDepthImage_;
+    depthViewInfo.viewType = VK_IMAGE_VIEW_TYPE_2D;
+    depthViewInfo.format = depthFormat;
+    depthViewInfo.subresourceRange.aspectMask = VK_IMAGE_ASPECT_DEPTH_BIT;
+    depthViewInfo.subresourceRange.levelCount = 1;
+    depthViewInfo.subresourceRange.layerCount = 1;
+    if (vkCreateImageView(device_, &depthViewInfo, nullptr, &hdrDepthView_) != VK_SUCCESS) return false;
+
     // Create render pass for HDR rendering
     VkAttachmentDescription colorAttachment{};
     colorAttachment.format = VK_FORMAT_R16G16B16A16_SFLOAT;
@@ -846,13 +904,13 @@ bool Renderer::createHDRRenderTarget() {
     if (vkCreateRenderPass(device_, &rpInfo, nullptr, &hdrRenderPass_) != VK_SUCCESS) return false;
     
     // Create framebuffer (reuse depth buffer from main render)
-    std::array<VkImageView, 2> attachments{ hdrColorView_, depthImageView_ };
+    std::array<VkImageView, 2> attachments{ hdrColorView_, hdrDepthView_ };
     VkFramebufferCreateInfo fbInfo{ VK_STRUCTURE_TYPE_FRAMEBUFFER_CREATE_INFO };
     fbInfo.renderPass = hdrRenderPass_;
     fbInfo.attachmentCount = 2;
     fbInfo.pAttachments = attachments.data();
-    fbInfo.width = swapchainExtent_.width;
-    fbInfo.height = swapchainExtent_.height;
+    fbInfo.width = hdrExtent_.width;
+    fbInfo.height = hdrExtent_.height;
     fbInfo.layers = 1;
     if (vkCreateFramebuffer(device_, &fbInfo, nullptr, &hdrFramebuffer_) != VK_SUCCESS) return false;
     
@@ -1230,7 +1288,7 @@ void Renderer::updatePostProcessingDescriptors() {
     VkDescriptorImageInfo depthImageInfo{};
     depthImageInfo.sampler = textureSampler_;
     depthImageInfo.imageLayout = VK_IMAGE_LAYOUT_DEPTH_STENCIL_READ_ONLY_OPTIMAL;
-    depthImageInfo.imageView = depthImageView_;
+    depthImageInfo.imageView = hdrDepthView_ ? hdrDepthView_ : depthImageView_;
 
     VkDescriptorImageInfo scatteringInfo{};
     scatteringInfo.sampler = textureSampler_;
@@ -1534,8 +1592,8 @@ void Renderer::renderDebugOverlayGraphical(VkCommandBuffer cmd) {
         int(std::floor(cameraPos_.z / static_cast<CityGenerator*>(cityGenerator_)->getChunkSize()))
     );
     
-    // Update geometry for this frame's text
-    updateDebugTextGeometry(overlayText, -0.95f, 0.95f, 0.04f);
+    // Update geometry for this frame's text (smaller font: reduced from 0.04 to 0.025)
+    updateDebugTextGeometry(overlayText, -0.95f, 0.95f, 0.025f);
     
     if (debugTextIndexCount_ == 0) return;
     
@@ -1543,6 +1601,11 @@ void Renderer::renderDebugOverlayGraphical(VkCommandBuffer cmd) {
     vkCmdBindPipeline(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, debugTextPipeline_);
     vkCmdBindDescriptorSets(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, debugTextPipelineLayout_, 
                            0, 1, &debugTextDescriptorSet_, 0, nullptr);
+    
+    // Push constant for time (scanline effect)
+    float timeValue = time_;
+    vkCmdPushConstants(cmd, debugTextPipelineLayout_, VK_SHADER_STAGE_FRAGMENT_BIT, 
+                      0, sizeof(float), &timeValue);
     
     VkDeviceSize offset = 0;
     vkCmdBindVertexBuffers(cmd, 0, 1, &debugTextVertexBuffer_, &offset);

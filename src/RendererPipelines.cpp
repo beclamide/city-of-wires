@@ -113,10 +113,12 @@ bool Renderer::createPipeline() {
     VkPipelineInputAssemblyStateCreateInfo ia{ VK_STRUCTURE_TYPE_PIPELINE_INPUT_ASSEMBLY_STATE_CREATE_INFO };
     ia.topology = VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST;
 
-    VkViewport viewport{ 0, 0, (float)swapchainExtent_.width, (float)swapchainExtent_.height, 0, 1 };
-    VkRect2D scissor{ {0,0}, swapchainExtent_ };
     VkPipelineViewportStateCreateInfo vp{ VK_STRUCTURE_TYPE_PIPELINE_VIEWPORT_STATE_CREATE_INFO };
-    vp.viewportCount = 1; vp.pViewports = &viewport; vp.scissorCount = 1; vp.pScissors = &scissor;
+    vp.viewportCount = 1; vp.scissorCount = 1; // dynamic viewport/scissor
+
+    VkDynamicState dynStates[] = { VK_DYNAMIC_STATE_VIEWPORT, VK_DYNAMIC_STATE_SCISSOR };
+    VkPipelineDynamicStateCreateInfo dyn{ VK_STRUCTURE_TYPE_PIPELINE_DYNAMIC_STATE_CREATE_INFO };
+    dyn.dynamicStateCount = 2; dyn.pDynamicStates = dynStates;
 
     VkPipelineRasterizationStateCreateInfo rs{ VK_STRUCTURE_TYPE_PIPELINE_RASTERIZATION_STATE_CREATE_INFO };
     rs.polygonMode = VK_POLYGON_MODE_FILL; rs.cullMode = VK_CULL_MODE_BACK_BIT; rs.frontFace = VK_FRONT_FACE_COUNTER_CLOCKWISE; rs.lineWidth = 1.0f;
@@ -141,6 +143,7 @@ bool Renderer::createPipeline() {
     pci.pVertexInputState = &vi;
     pci.pInputAssemblyState = &ia;
     pci.pViewportState = &vp;
+    pci.pDynamicState = &dyn;
     pci.pRasterizationState = &rs;
     pci.pMultisampleState = &ms;
     pci.pDepthStencilState = &ds;
@@ -190,10 +193,12 @@ bool Renderer::createPipelineWireframe() {
     VkPipelineInputAssemblyStateCreateInfo ia{ VK_STRUCTURE_TYPE_PIPELINE_INPUT_ASSEMBLY_STATE_CREATE_INFO };
     ia.topology = VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST;
 
-    VkViewport viewport{ 0, 0, (float)swapchainExtent_.width, (float)swapchainExtent_.height, 0, 1 };
-    VkRect2D scissor{ {0,0}, swapchainExtent_ };
     VkPipelineViewportStateCreateInfo vp{ VK_STRUCTURE_TYPE_PIPELINE_VIEWPORT_STATE_CREATE_INFO };
-    vp.viewportCount = 1; vp.pViewports = &viewport; vp.scissorCount = 1; vp.pScissors = &scissor;
+    vp.viewportCount = 1; vp.scissorCount = 1; // dynamic viewport/scissor
+
+    VkDynamicState dynStates[] = { VK_DYNAMIC_STATE_VIEWPORT, VK_DYNAMIC_STATE_SCISSOR };
+    VkPipelineDynamicStateCreateInfo dyn{ VK_STRUCTURE_TYPE_PIPELINE_DYNAMIC_STATE_CREATE_INFO };
+    dyn.dynamicStateCount = 2; dyn.pDynamicStates = dynStates;
 
     // KEY DIFFERENCE: Wireframe mode with no culling
     VkPipelineRasterizationStateCreateInfo rs{ VK_STRUCTURE_TYPE_PIPELINE_RASTERIZATION_STATE_CREATE_INFO };
@@ -217,6 +222,7 @@ bool Renderer::createPipelineWireframe() {
     pci.pVertexInputState = &vi;
     pci.pInputAssemblyState = &ia;
     pci.pViewportState = &vp;
+    pci.pDynamicState = &dyn;
     pci.pRasterizationState = &rs;
     pci.pMultisampleState = &ms;
     pci.pDepthStencilState = &ds;
@@ -266,10 +272,12 @@ bool Renderer::createNeonPipeline() {
     VkPipelineInputAssemblyStateCreateInfo ia{ VK_STRUCTURE_TYPE_PIPELINE_INPUT_ASSEMBLY_STATE_CREATE_INFO };
     ia.topology = VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST;
 
-    VkViewport viewport{ 0, 0, (float)swapchainExtent_.width, (float)swapchainExtent_.height, 0, 1 };
-    VkRect2D scissor{ {0,0}, swapchainExtent_ };
     VkPipelineViewportStateCreateInfo vp{ VK_STRUCTURE_TYPE_PIPELINE_VIEWPORT_STATE_CREATE_INFO };
-    vp.viewportCount = 1; vp.pViewports = &viewport; vp.scissorCount = 1; vp.pScissors = &scissor;
+    vp.viewportCount = 1; vp.scissorCount = 1; // dynamic viewport/scissor
+
+    VkDynamicState dynStates[] = { VK_DYNAMIC_STATE_VIEWPORT, VK_DYNAMIC_STATE_SCISSOR };
+    VkPipelineDynamicStateCreateInfo dyn{ VK_STRUCTURE_TYPE_PIPELINE_DYNAMIC_STATE_CREATE_INFO };
+    dyn.dynamicStateCount = 2; dyn.pDynamicStates = dynStates;
 
     VkPipelineRasterizationStateCreateInfo rs{ VK_STRUCTURE_TYPE_PIPELINE_RASTERIZATION_STATE_CREATE_INFO };
     rs.polygonMode = VK_POLYGON_MODE_FILL; rs.cullMode = VK_CULL_MODE_NONE; rs.frontFace = VK_FRONT_FACE_COUNTER_CLOCKWISE; rs.lineWidth = 1.0f;
@@ -308,6 +316,7 @@ bool Renderer::createNeonPipeline() {
     pci.pVertexInputState = &vi;
     pci.pInputAssemblyState = &ia;
     pci.pViewportState = &vp;
+    pci.pDynamicState = &dyn;
     pci.pRasterizationState = &rs;
     pci.pMultisampleState = &ms;
     pci.pDepthStencilState = &ds;

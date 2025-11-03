@@ -1,6 +1,6 @@
 #version 450
 
-layout(local_size_x = 8, local_size_y = 8, local_size_z = 1) in;
+layout(local_size_x = 16, local_size_y = 16, local_size_z = 1) in;
 
 layout(push_constant) uniform Push {
     ivec4 dims;
@@ -48,33 +48,80 @@ void main() {
     vec2 uv = (vec2(coord) + vec2(0.5)) * invExtent;
 
     vec4 current = imageLoad(scatteringImage, coord);
+    
+    // Blue noise dithering to break up temporal banding
+    // Use interleaved gradient noise for temporal dithering
+    float dither = fract(52.9829189 * fract(dot(vec2(coord) + g.jitterFrameTime.xy, vec2(0.06711056, 0.00583715))));
+    dither = (dither - 0.5) * 0.02; // Small dither amount: ±1%
 
-    float blendAlpha = clamp(pc.scalars1.x, 0.0, 1.0);
+    // Neighborhood clamping: sample 3x3 area to compute min/max bounds
+    vec3 colorMin = current.rgb;
+    vec3 colorMax = current.rgb;
+    vec3 colorSum = current.rgb;
+    float count = 1.0;
+    
+    for (int dy = -1; dy <= 1; ++dy) {
+        for (int dx = -1; dx <= 1; ++dx) {
+            if (dx == 0 && dy == 0) continue;
+            
+            ivec2 sampleCoord = coord + ivec2(dx, dy);
+            if (sampleCoord.x >= 0 && sampleCoord.x < extent.x && 
+                sampleCoord.y >= 0 && sampleCoord.y < extent.y) {
+                vec3 neighborColor = imageLoad(scatteringImage, sampleCoord).rgb;
+                colorMin = min(colorMin, neighborColor);
+                colorMax = max(colorMax, neighborColor);
+                colorSum += neighborColor;
+                count += 1.0;
+            }
+        }
+    }
+    
+    vec3 colorAvg = colorSum / count;
+    
+    // Expand bounds slightly to avoid over-clamping (fixed margin)
+    vec3 colorExtent = colorMax - colorMin;
+    colorMin = colorMin - colorExtent * 0.25;
+    colorMax = colorMax + colorExtent * 0.25;
+
+    float blendAlpha = clamp(pc.scalars1.x, 0.0, 1.0);  // Uniform blend for all volumetrics
     bool historyValid = pc.scalars1.y > 0.5;
 
     vec4 historySample = current;
+    vec2 velocity = vec2(0.0);
 
     if (historyValid) {
-        float depth = texture(depthTexture, uv).r;
+        // For volumetrics, use a representative depth in the middle of the frustum
+        // instead of geometry depth, since fog is accumulated along the entire ray
+        float nearPlane = g.params.x;
+        float farPlane = g.params.y;
+        
+        // Use exponential depth distribution to get a representative "fog depth"
+        // This should roughly correspond to where most fog scattering happens
+        float fogDepthMeters = mix(nearPlane, farPlane, 0.3); // ~30% into the frustum
+        
+        // Reconstruct view ray and place a point at representative fog depth
+        vec4 clipCurr = vec4(uv * 2.0 - 1.0, 0.5, 1.0); // Use NDC z=0.5 as starting point
+        vec4 viewDir = g.invProj * clipCurr;
+        viewDir.xyz /= viewDir.w;
+        vec3 viewRay = normalize(viewDir.xyz);
+        
+        // Place representative point at fog depth along view ray
+        vec3 viewPos = viewRay * fogDepthMeters;
+        vec4 worldPos = g.invView * vec4(viewPos, 1.0);
 
-        if (depth > 0.0 && depth < 1.0) {
-            vec4 clipCurr = vec4(uv * 2.0 - 1.0, depth, 1.0);
-            vec4 viewPos = g.invProj * clipCurr;
-            viewPos /= viewPos.w;
-            vec4 worldPos = g.invView * viewPos;
+        // Project to previous frame
+        vec4 prevClip = g.prevViewProj * vec4(worldPos.xyz, 1.0);
+        if (prevClip.w > 0.0) {
+            vec3 prevNDC = prevClip.xyz / prevClip.w;
+            vec2 prevUV = prevNDC.xy * 0.5 + 0.5;
+            
+            // Calculate velocity for disocclusion detection
+            velocity = uv - prevUV;
 
-            vec4 prevClip = g.prevViewProj * vec4(worldPos.xyz, 1.0);
-            if (prevClip.w > 0.0) {
-                vec3 prevNDC = prevClip.xyz / prevClip.w;
-                vec2 prevUV = prevNDC.xy * 0.5 + 0.5;
-
-                if (all(greaterThanEqual(prevUV, vec2(-0.01))) && all(lessThanEqual(prevUV, vec2(1.01)))) {
-                    vec2 prevPix = clamp01(prevUV) * extentF;
-                    ivec2 prevCoord = ivec2(clamp(prevPix, vec2(0.0), extentF - vec2(1.0)));
-                    historySample = imageLoad(historyImage, prevCoord);
-                } else {
-                    historyValid = false;
-                }
+            if (all(greaterThanEqual(prevUV, vec2(-0.01))) && all(lessThanEqual(prevUV, vec2(1.01)))) {
+                vec2 prevPix = clamp01(prevUV) * extentF;
+                ivec2 prevCoord = ivec2(clamp(prevPix, vec2(0.0), extentF - vec2(1.0)));
+                historySample = imageLoad(historyImage, prevCoord);
             } else {
                 historyValid = false;
             }
@@ -88,15 +135,47 @@ void main() {
         historySample = current;
     }
 
-    vec3 minClamp = current.rgb * pc.scalars2.y;
-    vec3 maxClamp = current.rgb * pc.scalars2.z;
-    historySample.rgb = clamp(historySample.rgb, minClamp, maxClamp);
+    // Clamp history to neighborhood bounds
+    historySample.rgb = clamp(historySample.rgb, colorMin, colorMax);
+    
+    // Camera motion detection: reduce blend when camera moves fast
+    float cameraMotion = length(g.cameraPos.xyz - g.prevCameraPos.xyz);
+    float motionFactor = clamp(1.0 - cameraMotion * 0.5, 0.5, 1.0);
+    
+    // Velocity-based rejection: reduce blend for high-velocity pixels
+    float velocityMag = length(velocity * extentF);
+    float velocityFactor = exp(-velocityMag * 0.05);
+    
+    // Luminance-based confidence: reduce blend for very bright areas
+    float currentLuma = dot(current.rgb, vec3(0.299, 0.587, 0.114));
+    float historyLuma = dot(historySample.rgb, vec3(0.299, 0.587, 0.114));
+    float lumaDiff = abs(currentLuma - historyLuma) / max(currentLuma, 0.001);
+    float lumaFactor = exp(-lumaDiff * 2.0);
+    
+    // UNIFORM TEMPORAL BLEND baseline
+    blendAlpha *= motionFactor * velocityFactor * lumaFactor;
+
+    // Boost temporal alpha when camera and pixel velocities are low (steadier view)
+    // Camera motion units are in meters/frame (world units); treat <~0.02 as steady
+    float steadyBoost = smoothstep(0.0, 0.02, 0.02 - cameraMotion);
+    // Pixel-space velocity magnitude in pixels; treat <~0.5px as steady
+    float lowVelocity = smoothstep(0.0, 0.5, 0.5 - velocityMag);
+    float boostFactor = 1.0 + 0.4 * steadyBoost * lowVelocity; // up to +40%
+    blendAlpha *= boostFactor;
+
+    // Add dither to blend alpha to break up banding and clamp
+    blendAlpha = clamp(blendAlpha + dither, 0.0, 0.98);
 
     vec4 blended = mix(current, historySample, blendAlpha);
+    
+    // (Removed relaxed bilateral blur)
+    
+    // Preserve transmittance in alpha channel
+    blended.a = current.a;
 
     imageStore(historyImage, coord, blended);
     imageStore(scatteringImage, coord, blended);
-    imageStore(transmittanceImage, coord, vec4(blended.a));
+    // Transmittance stays as-is from raymarch pass
 }
 
 

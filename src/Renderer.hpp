@@ -49,13 +49,27 @@ struct PostProcessingUBO {
     float lightShaftDensity;
     float volumetricScatteringMultiplier;
     float chromaticAberrationStrength;
-    // std140 requires mat4 to start at a 16-byte boundary. We have 15 floats
-    // above (60 bytes), so add 1 float of padding to reach the next 16-byte boundary.
+    // Sky gradient colors
+    float skyHorizonColorR;
+    float skyHorizonColorG;
+    float skyHorizonColorB;
+    float skyZenithColorR;
+    float skyZenithColorG;
+    float skyZenithColorB;
+    float skyGradientPower;
+    float skyBrightness;
+    // Padding to align to 16-byte boundary for matrices
+    // We now have 23 floats (92 bytes), need 4 bytes padding to reach 96 (next 16-byte boundary)
     float _pad_before_mats;
     float view[16];  // View matrix for sun projection
     float proj[16];  // Projection matrix for sun projection
     float sunWorldDir[3];  // World-space sun direction (normalized, points towards sun)
     float _pad;  // Padding for std140 alignment
+    // Debug and DRS
+    float debugScattering;   // >0 to show scattering heatmap
+    float drsScale;          // HDR scale relative to swapchain (0..1)
+    float anamorphicBloomEnabled;  // Runtime toggle (1.0 = enabled, 0.0 = disabled)
+    float _pad2;
 };
 
 class Renderer {
@@ -285,6 +299,11 @@ private:
     VkImageView hdrColorView_ = VK_NULL_HANDLE;
     VkFramebuffer hdrFramebuffer_ = VK_NULL_HANDLE;
     VkRenderPass hdrRenderPass_ = VK_NULL_HANDLE;
+    VkExtent2D hdrExtent_ {0, 0};
+    // Depth for HDR (dynamic-resolution) pass
+    VkImage hdrDepthImage_ = VK_NULL_HANDLE;
+    VkDeviceMemory hdrDepthMemory_ = VK_NULL_HANDLE;
+    VkImageView hdrDepthView_ = VK_NULL_HANDLE;
     
     // Bloom textures (downsampled)
     std::vector<VkImage> bloomImages_;
@@ -306,6 +325,7 @@ private:
     float rotation_ = 0.0f;
     float time_ = 0.0f;
     bool hdrImageInitialized_ = false; // Track if HDR image has been transitioned from UNDEFINED
+    float renderScale_ = 0.8f; // Dynamic resolution scale for HDR rendering
     
     // City generation
     void* cityGenerator_; // Opaque pointer to avoid forward declaration issues
@@ -315,7 +335,7 @@ private:
     float chunkUnloadDistance_ = 250.0f;  // Distance to unload chunks (in world units) - moderate hysteresis
     
     // Atmospheric parameters
-    glm::vec3 cameraPos_ = glm::vec3(0, 100, -150);  // Start behind the city, looking towards it
+    glm::vec3 cameraPos_ = glm::vec3(0, 50, -150);  // Start behind the city, looking towards it
     glm::vec3 fogColor_ = glm::vec3(0.08f, 0.12f, 0.15f);  // Slightly more green-tinted fog
     float fogDensity_ = 0.02f;  // Slightly denser fog
     glm::vec3 skyLightDir_ = glm::vec3(0.3f, 0.7f, 0.6f);  // Light travels: right, UP, forward (convention: toward sun for lighting calcs)
@@ -348,6 +368,8 @@ private:
     // Debug Overlay state and methods
     bool debugOverlayVisible_ = false;  // § key - show on-screen metrics
     bool debugVisualizationMode_ = false;  // ] key - wireframe/chunk boxes/bypass effects
+    bool debugShowScatteringHeatmap_ = false; // O key
+    bool anamorphicBloomEnabled_ = true;  // Runtime toggle for anamorphic bloom (B key)
     float frameTimes_[128] = {0}; // For FPS smoothing
     int frameTimeIndex_ = 0;
     float debug_fpsSmoothed_ = 0.0f;

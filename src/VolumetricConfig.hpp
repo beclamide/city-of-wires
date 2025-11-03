@@ -65,6 +65,28 @@ struct VolumetricConfig {
     float skyLightIntensity = 0.8f;         // Sky light intensity (0-5+)
     float skyLightScatteringBoost = 2.0f;   // Extra boost for volumetric scattering
     
+    // Sky light phase function (controls how sharp/soft the light appears)
+    float skyLightPhaseG = 0.65f;           // Henyey-Greenstein anisotropy (0=uniform, 0.9=sharp)
+    float skyLightPhaseBlend = 0.7f;        // Blend with isotropic (0=uniform, 1=directional)
+    float skyLightAngleFalloffStart = -0.2f; // Smoothstep start for angular falloff
+    float skyLightAngleFalloffEnd = 0.6f;   // Smoothstep end for angular falloff
+    float skyLightMinIntensity = 0.3f;      // Minimum intensity when facing away (0-1)
+    
+    // Sky light height distribution
+    float skyLightHeight = 200.0f;          // Height where sky light is strongest (meters)
+    float skyLightHeightFalloff = 0.008f;   // Falloff rate below peak height
+    float skyLightMinHeight = 0.1f;         // Minimum contribution at ground level (0-1)
+    
+    // Sky gradient colors (for procedural skybox)
+    float skyHorizonColorR = 0.15f;         // Horizon color R (darker)
+    float skyHorizonColorG = 0.21f;         // Horizon color G
+    float skyHorizonColorB = 0.27f;         // Horizon color B
+    float skyZenithColorR = 0.6f;           // Zenith color R (brighter)
+    float skyZenithColorG = 0.84f;          // Zenith color G
+    float skyZenithColorB = 1.08f;          // Zenith color B
+    float skyGradientPower = 0.8f;          // Gradient curve (0.5-2.0, lower=softer)
+    float skyBrightness = 1.5f;             // Overall sky brightness multiplier
+    
     // ========================================================================
     // CULLING PARAMETERS
     // ========================================================================
@@ -91,8 +113,9 @@ struct VolumetricConfig {
     // ========================================================================
     // Blend factor for temporal history (0-1)
     // 0 = no history (all current frame), 1 = all history (no current)
-    // Sweet spot usually 0.85-0.95
-    float temporalBlendAlpha = 0.0f;        // Currently disabled
+    // Sweet spot usually 0.80-0.90 for local lights, 0.50-0.70 for sky light
+    float temporalBlendAlpha = 0.80f;        // Temporal blend for local lights
+    float skyLightBlendAlpha = 0.50f;        // Separate blend for sky light (lower to reduce artifacts)
     
     // ========================================================================
     // POST-PROCESSING / COMPOSITING

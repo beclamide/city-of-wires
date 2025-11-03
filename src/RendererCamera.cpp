@@ -7,8 +7,8 @@
 namespace pcengine {
 
 void Renderer::processKeyboard(int key, int action) {
-    // § (grave accent / backtick) toggles debug overlay (metrics only)
-    if (key == GLFW_KEY_GRAVE_ACCENT && action == GLFW_PRESS) {
+    // Tab (and §) toggles debug overlay (metrics only)
+    if ((key == GLFW_KEY_TAB || key == GLFW_KEY_GRAVE_ACCENT) && action == GLFW_PRESS) {
         debugOverlayVisible_ = !debugOverlayVisible_;
         return;
     }
@@ -35,6 +35,22 @@ void Renderer::processKeyboard(int key, int action) {
         }
         return;
     }
+
+    // O toggles scattering heatmap overlay in post
+    if (key == GLFW_KEY_O && action == GLFW_PRESS) {
+        debugShowScatteringHeatmap_ = !debugShowScatteringHeatmap_;
+        printf("Scattering heatmap: %s\n", debugShowScatteringHeatmap_ ? "ON" : "OFF");
+        return;
+    }
+
+    // B toggles anamorphic bloom
+    if (key == GLFW_KEY_B && action == GLFW_PRESS) {
+        anamorphicBloomEnabled_ = !anamorphicBloomEnabled_;
+        printf("Anamorphic bloom: %s\n", anamorphicBloomEnabled_ ? "ON" : "OFF");
+        return;
+    }
+
+    // (Removed Z/X/C debug toggles)
     
     // Volumetric lighting controls
     // - and = for volumetric brightness

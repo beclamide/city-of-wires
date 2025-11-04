@@ -1,8 +1,10 @@
 #include "Engine.hpp"
 #include "Renderer.hpp"
+#include "RendererAudio.hpp"
 
 #include <GLFW/glfw3.h>
 #include <stdexcept>
+#include <iostream>
 
 namespace pcengine {
 
@@ -64,6 +66,18 @@ bool Engine::initialize(int width, int height, const std::string &title) {
     glfwSetCursorPosCallback(window_, mouseCallback);
     glfwSetMouseButtonCallback(window_, mouseButtonCallback);
 
+    // Initialize audio engine
+    audio_ = std::make_unique<RendererAudio>();
+    if (!audio_->initialize()) {
+        std::cerr << "Warning: Audio engine initialization failed" << std::endl;
+    } else {
+        // Load and play ambient rain sound
+        if (audio_->loadAmbientSound("assets/audio/sound/ambient.ogg")) {
+            audio_->setAmbientVolume(0.0f);
+            audio_->playAmbient();
+        }
+    }
+
     renderer_ = std::make_unique<Renderer>();
     if (!renderer_->initialize(window_)) {
         return false;
@@ -98,6 +112,10 @@ void Engine::shutdown() {
     if (renderer_) {
         renderer_->shutdown();
         renderer_.reset();
+    }
+    if (audio_) {
+        audio_->shutdown();
+        audio_.reset();
     }
     if (window_) {
         glfwDestroyWindow(window_);

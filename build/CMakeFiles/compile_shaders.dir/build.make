@@ -80,10 +80,17 @@ CMakeFiles/compile_shaders: shaders/neon.frag.spv
 CMakeFiles/compile_shaders: shaders/neon.vert.spv
 CMakeFiles/compile_shaders: shaders/postprocess.frag.spv
 CMakeFiles/compile_shaders: shaders/postprocess.vert.spv
+CMakeFiles/compile_shaders: shaders/rain.frag.spv
+CMakeFiles/compile_shaders: shaders/rain.vert.spv
+CMakeFiles/compile_shaders: shaders/rain_sheet.frag.spv
+CMakeFiles/compile_shaders: shaders/rain_sheet.vert.spv
+CMakeFiles/compile_shaders: shaders/rain_simulate.comp.spv
 CMakeFiles/compile_shaders: shaders/shadow_darken.frag.spv
 CMakeFiles/compile_shaders: shaders/shadow_darken.vert.spv
 CMakeFiles/compile_shaders: shaders/shadow_volume.frag.spv
 CMakeFiles/compile_shaders: shaders/shadow_volume.vert.spv
+CMakeFiles/compile_shaders: shaders/splash.frag.spv
+CMakeFiles/compile_shaders: shaders/splash.vert.spv
 CMakeFiles/compile_shaders: shaders/sun.frag.spv
 CMakeFiles/compile_shaders: shaders/sun.vert.spv
 CMakeFiles/compile_shaders: shaders/vol_anamorphic_bloom.comp.spv
@@ -149,52 +156,80 @@ shaders/postprocess.vert.spv: /Users/johnbower/Documents/_work/Personal/procedur
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/Users/johnbower/Documents/_work/Personal/procedural_city/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Compiling shader postprocess.vert"
 	/usr/local/bin/glslc -O /Users/johnbower/Documents/_work/Personal/procedural_city/shaders/postprocess.vert -o /Users/johnbower/Documents/_work/Personal/procedural_city/build/shaders/postprocess.vert.spv
 
+shaders/rain.frag.spv: /Users/johnbower/Documents/_work/Personal/procedural_city/shaders/rain.frag
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/Users/johnbower/Documents/_work/Personal/procedural_city/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Compiling shader rain.frag"
+	/usr/local/bin/glslc -O /Users/johnbower/Documents/_work/Personal/procedural_city/shaders/rain.frag -o /Users/johnbower/Documents/_work/Personal/procedural_city/build/shaders/rain.frag.spv
+
+shaders/rain.vert.spv: /Users/johnbower/Documents/_work/Personal/procedural_city/shaders/rain.vert
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/Users/johnbower/Documents/_work/Personal/procedural_city/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Compiling shader rain.vert"
+	/usr/local/bin/glslc -O /Users/johnbower/Documents/_work/Personal/procedural_city/shaders/rain.vert -o /Users/johnbower/Documents/_work/Personal/procedural_city/build/shaders/rain.vert.spv
+
+shaders/rain_sheet.frag.spv: /Users/johnbower/Documents/_work/Personal/procedural_city/shaders/rain_sheet.frag
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/Users/johnbower/Documents/_work/Personal/procedural_city/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_17) "Compiling shader rain_sheet.frag"
+	/usr/local/bin/glslc -O /Users/johnbower/Documents/_work/Personal/procedural_city/shaders/rain_sheet.frag -o /Users/johnbower/Documents/_work/Personal/procedural_city/build/shaders/rain_sheet.frag.spv
+
+shaders/rain_sheet.vert.spv: /Users/johnbower/Documents/_work/Personal/procedural_city/shaders/rain_sheet.vert
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/Users/johnbower/Documents/_work/Personal/procedural_city/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_18) "Compiling shader rain_sheet.vert"
+	/usr/local/bin/glslc -O /Users/johnbower/Documents/_work/Personal/procedural_city/shaders/rain_sheet.vert -o /Users/johnbower/Documents/_work/Personal/procedural_city/build/shaders/rain_sheet.vert.spv
+
+shaders/rain_simulate.comp.spv: /Users/johnbower/Documents/_work/Personal/procedural_city/shaders/rain_simulate.comp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/Users/johnbower/Documents/_work/Personal/procedural_city/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_19) "Compiling shader rain_simulate.comp"
+	/usr/local/bin/glslc -O /Users/johnbower/Documents/_work/Personal/procedural_city/shaders/rain_simulate.comp -o /Users/johnbower/Documents/_work/Personal/procedural_city/build/shaders/rain_simulate.comp.spv
+
 shaders/shadow_darken.frag.spv: /Users/johnbower/Documents/_work/Personal/procedural_city/shaders/shadow_darken.frag
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/Users/johnbower/Documents/_work/Personal/procedural_city/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Compiling shader shadow_darken.frag"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/Users/johnbower/Documents/_work/Personal/procedural_city/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_20) "Compiling shader shadow_darken.frag"
 	/usr/local/bin/glslc -O /Users/johnbower/Documents/_work/Personal/procedural_city/shaders/shadow_darken.frag -o /Users/johnbower/Documents/_work/Personal/procedural_city/build/shaders/shadow_darken.frag.spv
 
 shaders/shadow_darken.vert.spv: /Users/johnbower/Documents/_work/Personal/procedural_city/shaders/shadow_darken.vert
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/Users/johnbower/Documents/_work/Personal/procedural_city/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Compiling shader shadow_darken.vert"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/Users/johnbower/Documents/_work/Personal/procedural_city/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_21) "Compiling shader shadow_darken.vert"
 	/usr/local/bin/glslc -O /Users/johnbower/Documents/_work/Personal/procedural_city/shaders/shadow_darken.vert -o /Users/johnbower/Documents/_work/Personal/procedural_city/build/shaders/shadow_darken.vert.spv
 
 shaders/shadow_volume.frag.spv: /Users/johnbower/Documents/_work/Personal/procedural_city/shaders/shadow_volume.frag
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/Users/johnbower/Documents/_work/Personal/procedural_city/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_17) "Compiling shader shadow_volume.frag"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/Users/johnbower/Documents/_work/Personal/procedural_city/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_22) "Compiling shader shadow_volume.frag"
 	/usr/local/bin/glslc -O /Users/johnbower/Documents/_work/Personal/procedural_city/shaders/shadow_volume.frag -o /Users/johnbower/Documents/_work/Personal/procedural_city/build/shaders/shadow_volume.frag.spv
 
 shaders/shadow_volume.vert.spv: /Users/johnbower/Documents/_work/Personal/procedural_city/shaders/shadow_volume.vert
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/Users/johnbower/Documents/_work/Personal/procedural_city/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_18) "Compiling shader shadow_volume.vert"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/Users/johnbower/Documents/_work/Personal/procedural_city/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_23) "Compiling shader shadow_volume.vert"
 	/usr/local/bin/glslc -O /Users/johnbower/Documents/_work/Personal/procedural_city/shaders/shadow_volume.vert -o /Users/johnbower/Documents/_work/Personal/procedural_city/build/shaders/shadow_volume.vert.spv
 
+shaders/splash.frag.spv: /Users/johnbower/Documents/_work/Personal/procedural_city/shaders/splash.frag
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/Users/johnbower/Documents/_work/Personal/procedural_city/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_24) "Compiling shader splash.frag"
+	/usr/local/bin/glslc -O /Users/johnbower/Documents/_work/Personal/procedural_city/shaders/splash.frag -o /Users/johnbower/Documents/_work/Personal/procedural_city/build/shaders/splash.frag.spv
+
+shaders/splash.vert.spv: /Users/johnbower/Documents/_work/Personal/procedural_city/shaders/splash.vert
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/Users/johnbower/Documents/_work/Personal/procedural_city/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_25) "Compiling shader splash.vert"
+	/usr/local/bin/glslc -O /Users/johnbower/Documents/_work/Personal/procedural_city/shaders/splash.vert -o /Users/johnbower/Documents/_work/Personal/procedural_city/build/shaders/splash.vert.spv
+
 shaders/sun.frag.spv: /Users/johnbower/Documents/_work/Personal/procedural_city/shaders/sun.frag
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/Users/johnbower/Documents/_work/Personal/procedural_city/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_19) "Compiling shader sun.frag"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/Users/johnbower/Documents/_work/Personal/procedural_city/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_26) "Compiling shader sun.frag"
 	/usr/local/bin/glslc -O /Users/johnbower/Documents/_work/Personal/procedural_city/shaders/sun.frag -o /Users/johnbower/Documents/_work/Personal/procedural_city/build/shaders/sun.frag.spv
 
 shaders/sun.vert.spv: /Users/johnbower/Documents/_work/Personal/procedural_city/shaders/sun.vert
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/Users/johnbower/Documents/_work/Personal/procedural_city/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_20) "Compiling shader sun.vert"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/Users/johnbower/Documents/_work/Personal/procedural_city/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_27) "Compiling shader sun.vert"
 	/usr/local/bin/glslc -O /Users/johnbower/Documents/_work/Personal/procedural_city/shaders/sun.vert -o /Users/johnbower/Documents/_work/Personal/procedural_city/build/shaders/sun.vert.spv
 
 shaders/vol_anamorphic_bloom.comp.spv: /Users/johnbower/Documents/_work/Personal/procedural_city/shaders/vol_anamorphic_bloom.comp
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/Users/johnbower/Documents/_work/Personal/procedural_city/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_21) "Compiling shader vol_anamorphic_bloom.comp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/Users/johnbower/Documents/_work/Personal/procedural_city/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_28) "Compiling shader vol_anamorphic_bloom.comp"
 	/usr/local/bin/glslc -O /Users/johnbower/Documents/_work/Personal/procedural_city/shaders/vol_anamorphic_bloom.comp -o /Users/johnbower/Documents/_work/Personal/procedural_city/build/shaders/vol_anamorphic_bloom.comp.spv
 
 shaders/vol_cluster_build.comp.spv: /Users/johnbower/Documents/_work/Personal/procedural_city/shaders/vol_cluster_build.comp
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/Users/johnbower/Documents/_work/Personal/procedural_city/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_22) "Compiling shader vol_cluster_build.comp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/Users/johnbower/Documents/_work/Personal/procedural_city/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_29) "Compiling shader vol_cluster_build.comp"
 	/usr/local/bin/glslc -O /Users/johnbower/Documents/_work/Personal/procedural_city/shaders/vol_cluster_build.comp -o /Users/johnbower/Documents/_work/Personal/procedural_city/build/shaders/vol_cluster_build.comp.spv
 
 shaders/vol_density_inject.comp.spv: /Users/johnbower/Documents/_work/Personal/procedural_city/shaders/vol_density_inject.comp
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/Users/johnbower/Documents/_work/Personal/procedural_city/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_23) "Compiling shader vol_density_inject.comp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/Users/johnbower/Documents/_work/Personal/procedural_city/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_30) "Compiling shader vol_density_inject.comp"
 	/usr/local/bin/glslc -O /Users/johnbower/Documents/_work/Personal/procedural_city/shaders/vol_density_inject.comp -o /Users/johnbower/Documents/_work/Personal/procedural_city/build/shaders/vol_density_inject.comp.spv
 
 shaders/vol_light_inject.comp.spv: /Users/johnbower/Documents/_work/Personal/procedural_city/shaders/vol_light_inject.comp
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/Users/johnbower/Documents/_work/Personal/procedural_city/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_24) "Compiling shader vol_light_inject.comp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/Users/johnbower/Documents/_work/Personal/procedural_city/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_31) "Compiling shader vol_light_inject.comp"
 	/usr/local/bin/glslc -O /Users/johnbower/Documents/_work/Personal/procedural_city/shaders/vol_light_inject.comp -o /Users/johnbower/Documents/_work/Personal/procedural_city/build/shaders/vol_light_inject.comp.spv
 
 shaders/vol_raymarch.comp.spv: /Users/johnbower/Documents/_work/Personal/procedural_city/shaders/vol_raymarch.comp
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/Users/johnbower/Documents/_work/Personal/procedural_city/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_25) "Compiling shader vol_raymarch.comp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/Users/johnbower/Documents/_work/Personal/procedural_city/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_32) "Compiling shader vol_raymarch.comp"
 	/usr/local/bin/glslc -O /Users/johnbower/Documents/_work/Personal/procedural_city/shaders/vol_raymarch.comp -o /Users/johnbower/Documents/_work/Personal/procedural_city/build/shaders/vol_raymarch.comp.spv
 
 shaders/vol_temporal.comp.spv: /Users/johnbower/Documents/_work/Personal/procedural_city/shaders/vol_temporal.comp
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/Users/johnbower/Documents/_work/Personal/procedural_city/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_26) "Compiling shader vol_temporal.comp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/Users/johnbower/Documents/_work/Personal/procedural_city/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_33) "Compiling shader vol_temporal.comp"
 	/usr/local/bin/glslc -O /Users/johnbower/Documents/_work/Personal/procedural_city/shaders/vol_temporal.comp -o /Users/johnbower/Documents/_work/Personal/procedural_city/build/shaders/vol_temporal.comp.spv
 
 compile_shaders: CMakeFiles/compile_shaders
@@ -212,10 +247,17 @@ compile_shaders: shaders/neon.frag.spv
 compile_shaders: shaders/neon.vert.spv
 compile_shaders: shaders/postprocess.frag.spv
 compile_shaders: shaders/postprocess.vert.spv
+compile_shaders: shaders/rain.frag.spv
+compile_shaders: shaders/rain.vert.spv
+compile_shaders: shaders/rain_sheet.frag.spv
+compile_shaders: shaders/rain_sheet.vert.spv
+compile_shaders: shaders/rain_simulate.comp.spv
 compile_shaders: shaders/shadow_darken.frag.spv
 compile_shaders: shaders/shadow_darken.vert.spv
 compile_shaders: shaders/shadow_volume.frag.spv
 compile_shaders: shaders/shadow_volume.vert.spv
+compile_shaders: shaders/splash.frag.spv
+compile_shaders: shaders/splash.vert.spv
 compile_shaders: shaders/sun.frag.spv
 compile_shaders: shaders/sun.vert.spv
 compile_shaders: shaders/vol_anamorphic_bloom.comp.spv

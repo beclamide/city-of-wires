@@ -1,3 +1,4 @@
+/Users/johnbower/Documents/_work/Personal/procedural_city/build/CMakeFiles/soloud_lib.dir
 /Users/johnbower/Documents/_work/Personal/procedural_city/build/CMakeFiles/procedural_city.dir
 /Users/johnbower/Documents/_work/Personal/procedural_city/build/CMakeFiles/compile_shaders.dir
 /Users/johnbower/Documents/_work/Personal/procedural_city/build/CMakeFiles/edit_cache.dir

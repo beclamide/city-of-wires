@@ -4,8 +4,10 @@ layout(local_size_x = 4, local_size_y = 4, local_size_z = 4) in;
 
 layout(push_constant) uniform Push {
     ivec4 dims;
-    vec4 scalars0;
-    vec4 scalars1;
+    vec4 scalars0;  // x = time, y = step length, z = sigma_t, w = albedo
+    vec4 scalars1;  // x = history alpha, y = history valid, z = light count, w = density count
+    vec4 scalars2;  // x = phase_g, y = clamp min, z = clamp max, w = reserved
+    vec4 scalars3;  // x = falloff multiplier, y = rain density contribution, z = reserved, w = reserved
 } pc;
 
 layout(set = 0, binding = 0) uniform VolumetricParams {
@@ -57,6 +59,15 @@ void main() {
             float(coord.z) >= record.minBoundsSigma.z && float(coord.z) <= record.maxBounds.z) {
             sigmaT += record.minBoundsSigma.w;
         }
+    }
+
+    // Add rain contribution (uniform in volume, could be made height/position-dependent)
+    float rainContribution = pc.scalars3.y;  // Use scalars3.y for rain density (from push constants)
+    if (rainContribution > 0.0) {
+        // Simple height-based falloff (more rain at lower altitudes)
+        float froxelY = float(coord.y) / float(pc.dims.y);
+        float heightFactor = 1.0 - froxelY * 0.3; // 30% less at top
+        sigmaT += rainContribution * heightFactor;
     }
 
     imageStore(densityImage, coord, vec4(sigmaT, 0.0, 0.0, 0.0));

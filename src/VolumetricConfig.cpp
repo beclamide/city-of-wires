@@ -34,6 +34,23 @@ static bool parseFloat(const std::string& json, const char* key, float& outValue
     return false;
 }
 
+static bool extractSection(const std::string& json, const char* sectionKey, std::string& outSection) {
+    std::string searchKey = std::string("\"") + sectionKey + "\"";
+    size_t pos = json.find(searchKey);
+    if (pos == std::string::npos) return false;
+    pos = json.find('{', pos);
+    if (pos == std::string::npos) return false;
+    int depth = 1;
+    size_t i = pos + 1;
+    for (; i < json.size(); ++i) {
+        if (json[i] == '{') depth++;
+        else if (json[i] == '}') { depth--; if (depth == 0) break; }
+    }
+    if (i >= json.size()) return false;
+    outSection = json.substr(pos + 1, i - pos - 1);
+    return true;
+}
+
 static bool parseInt(const std::string& json, const char* key, int& outValue) {
     std::string searchKey = std::string("\"") + key + "\"";
     size_t pos = json.find(searchKey);
@@ -198,6 +215,29 @@ bool VolumetricConfig::loadFromFile(const char* path) {
     parseFloat(json, "anamorphic_aspect_ratio", anamorphicAspectRatio);
     parseInt(json, "anamorphic_sample_count", anamorphicSampleCount);
     
+    // Parse nested rain section
+    {
+        std::string rain;
+        if (extractSection(json, "rain", rain)) {
+            parseBool(rain, "enabled", rainEnabled);
+            parseFloat(rain, "intensity", rainIntensity);
+            parseFloat(rain, "volume_width", rainVolumeWidth);
+            parseFloat(rain, "volume_height", rainVolumeHeight);
+            parseFloat(rain, "volume_depth", rainVolumeDepth);
+            parseFloat(rain, "wind_strength", rainWindStrength);
+            parseFloat(rain, "drop_width", rainDropWidth);
+            parseFloat(rain, "min_streak_length", rainMinStreak);
+            parseFloat(rain, "max_streak_length", rainMaxStreak);
+            parseFloat(rain, "sheet_distance", rainSheetDistance);
+            parseFloat(rain, "sheet_width", rainSheetWidth);
+            parseFloat(rain, "scroll_speed", rainScrollSpeed);
+            parseFloat(rain, "sheet_alpha", rainSheetAlpha);
+            parseFloat(rain, "density_contribution", rainDensityContribution);
+            parseInt(rain, "particle_count", rainParticleCount);
+            parseFloat(rain, "fall_speed", rainFallSpeed);
+        }
+    }
+
     g_lastModTime = getFileModTime(path);
     
     printf("✓ Loaded volumetric config from: %s\n", path);

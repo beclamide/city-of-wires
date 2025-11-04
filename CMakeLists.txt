@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.20)
 
-project(ProceduralCityEngine VERSION 0.1.0 LANGUAGES CXX)
+project(ProceduralCityEngine VERSION 0.1.0 LANGUAGES CXX C)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -11,7 +11,7 @@ option(PC_ENGINE_USE_VOLK "Use volk for Vulkan loading" OFF)
 
 include(FetchContent)
 
-# Dependencies: GLFW, glm
+# Dependencies: GLFW, glm, SoLoud
 FetchContent_Declare(
   glfw
   GIT_REPOSITORY https://github.com/glfw/glfw.git
@@ -24,7 +24,39 @@ FetchContent_Declare(
   GIT_TAG 1.0.1
 )
 
-FetchContent_MakeAvailable(glfw glm)
+FetchContent_Declare(
+  soloud
+  GIT_REPOSITORY https://github.com/jarikomppa/soloud.git
+  GIT_TAG master
+)
+
+FetchContent_MakeAvailable(glfw glm soloud)
+
+# Configure SoLoud
+file(GLOB soloud_sources
+  "${soloud_SOURCE_DIR}/src/audiosource/*/*.c*"
+  "${soloud_SOURCE_DIR}/src/c_api/*.c*"
+  "${soloud_SOURCE_DIR}/src/core/*.c*"
+  "${soloud_SOURCE_DIR}/src/filter/*.c*"
+  "${soloud_SOURCE_DIR}/src/backend/miniaudio/soloud_miniaudio.cpp"
+)
+
+add_library(soloud_lib ${soloud_sources})
+target_compile_definitions(soloud_lib PRIVATE WITH_MINIAUDIO)
+target_include_directories(soloud_lib PUBLIC "${soloud_SOURCE_DIR}/include")
+
+if(APPLE)
+  find_library(AUDIOUNIT_LIBRARY AudioUnit)
+  find_library(COREAUDIO_LIBRARY CoreAudio)
+  target_link_libraries(soloud_lib PRIVATE ${AUDIOUNIT_LIBRARY} ${COREAUDIO_LIBRARY})
+  target_compile_definitions(soloud_lib PRIVATE MA_NO_RUNTIME_LINKING)
+endif()
+
+if(WIN32)
+  target_compile_definitions(soloud_lib PRIVATE MA_NO_JACK)
+endif()
+
+add_library(soloud ALIAS soloud_lib)
 
 # Vulkan
 find_package(Vulkan QUIET)
@@ -78,6 +110,8 @@ set(ENGINE_SOURCES
   src/RendererPostProcess.cpp
   src/RendererDebugOverlay.cpp
   src/RendererVolumetrics.cpp
+  src/RendererRain.cpp
+  src/RendererAudio.cpp
   src/VulkanUtils.cpp
   src/CityGenerator.cpp
   src/VolumetricConfig.cpp
@@ -90,13 +124,14 @@ set(ENGINE_HEADERS
   src/CityGenerator.hpp
   src/VolumetricConfig.hpp
   src/FrustumCuller.hpp
+  src/RendererAudio.hpp
 )
 
 add_executable(procedural_city ${ENGINE_SOURCES} ${ENGINE_HEADERS})
 
 target_include_directories(procedural_city PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 
-target_link_libraries(procedural_city PRIVATE glfw glm::glm Vulkan::Vulkan)
+target_link_libraries(procedural_city PRIVATE glfw glm::glm Vulkan::Vulkan soloud)
 
 if(PC_ENGINE_USE_VOLK)
   target_link_libraries(procedural_city PRIVATE volk)

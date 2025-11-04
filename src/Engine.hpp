@@ -8,6 +8,7 @@ struct GLFWwindow;
 namespace pcengine {
 
 class Renderer;
+class RendererAudio;
 
 class Engine {
 public:
@@ -32,6 +33,7 @@ private:
 
     GLFWwindow* window_ = nullptr;
     std::unique_ptr<Renderer> renderer_;
+    std::unique_ptr<RendererAudio> audio_;
     bool running_ = false;
 };
 

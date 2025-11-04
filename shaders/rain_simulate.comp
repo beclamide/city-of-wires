@@ -1,0 +1,136 @@
+#version 450
+
+layout(local_size_x = 128) in;
+
+struct RainParticle {
+    vec3 position;
+    float seed;
+    vec3 velocity;
+    float lifetime;
+};
+
+layout(set = 0, binding = 0) uniform RainParams {
+    vec4 volumeSize;      // xyz = half extents (40, 40, 60), w = dt
+    vec4 cameraPos;       // xyz = camera position, w = time
+    vec4 prevCameraPos;   // xyz = previous camera position, w = unused
+    vec4 gravityWind;     // xyz = gravity vector, w = wind strength
+    vec4 dragNoise;       // x = drag coefficient, y = wind noise scale, z = wind noise time, w = blue noise offset
+} params;
+
+layout(set = 0, binding = 1) readonly buffer RainParticlesIn {
+    RainParticle particles[];
+} inputParticles;
+
+layout(set = 0, binding = 2) buffer RainParticlesOut {
+    RainParticle particles[];
+} outputParticles;
+
+layout(set = 0, binding = 3) uniform sampler2D blueNoiseTexture;
+
+// Simple hash for blue noise offset (fallback if texture not available)
+uint hash(uint x) {
+    x ^= x >> 16;
+    x *= 0x85ebca6b;
+    x ^= x >> 13;
+    x *= 0xc2b2ae35;
+    x ^= x >> 16;
+    return x;
+}
+
+float hashFloat(uint x) {
+    return float(hash(x)) / float(0xFFFFFFFFu);
+}
+
+vec2 blueNoiseOffset(float seed, vec3 position) {
+    // Sample blue noise texture for better quality
+    // Use particle position and seed to create unique UV
+    uint uSeed = floatBitsToUint(seed);
+    vec2 noiseUV = vec2(
+        fract(position.x * 0.1 + float(uSeed & 0xFF) / 256.0),
+        fract(position.z * 0.1 + float((uSeed >> 8) & 0xFF) / 256.0)
+    );
+    
+    // Sample blue noise (assuming 256x256 texture)
+    vec2 noise = texture(blueNoiseTexture, noiseUV).rg;
+    
+    // Map from [0,1] to [-1,1] and scale
+    return (noise * 2.0 - 1.0) * 5.0; // Scale offset (meters)
+}
+
+// Simple 3D curl noise approximation for wind field
+vec3 windField(vec3 pos, float time) {
+    vec3 p = pos * params.dragNoise.y + vec3(time * 0.1);
+    
+    // Approximate curl noise using sine waves
+    vec3 wind = vec3(
+        sin(p.y * 0.1 + time) * 0.3 + sin(p.z * 0.15) * 0.2,
+        0.0, // Minimal vertical wind
+        cos(p.x * 0.12 + time * 0.8) * 0.4 + sin(p.y * 0.08) * 0.25
+    );
+    
+    return wind * params.gravityWind.w; // Scale by wind strength
+}
+
+// Helper function for wrapping: maps value from [-half, half] range
+float wrapAxis(float value, float halfExtent) {
+    float fullExtent = halfExtent * 2.0;
+    // Shift to [0, fullExtent], wrap, shift back to [-half, half]
+    value += halfExtent;
+    value = mod(value, fullExtent);
+    if (value < 0.0) value += fullExtent;
+    value -= halfExtent;
+    return value;
+}
+
+void main() {
+    uint idx = gl_GlobalInvocationID.x;
+    if (idx >= inputParticles.particles.length()) {
+        return;
+    }
+    
+    RainParticle particle = inputParticles.particles[idx];
+    
+    float dt = params.volumeSize.w;
+    vec3 gravity = params.gravityWind.xyz;
+    float drag = params.dragNoise.x;
+    vec3 volumeHalf = params.volumeSize.xyz;
+    
+    // Adjust particle position to account for camera movement
+    // Particles are stored in camera-relative space, so when camera moves,
+    // we need to shift particles to keep them in the camera-relative volume
+    vec3 cameraDelta = params.cameraPos.xyz - params.prevCameraPos.xyz;
+    vec3 adjustedPos = particle.position - cameraDelta;
+    
+    // Update velocity with gravity, wind, and drag
+    vec3 wind = windField(adjustedPos, params.cameraPos.w);
+    vec3 force = gravity + wind * 0.5;
+    particle.velocity += (force - particle.velocity * drag) * dt;
+    
+    // Update position (use adjusted position as starting point)
+    vec3 newPos = adjustedPos + particle.velocity * dt;
+    
+    // Wrap particles on all axes to keep them in camera-relative volume
+    // This ensures particles stay relative to camera when camera moves
+    
+    // Wrap Y axis (vertical wrapping for camera movement)
+    if (newPos.y < -volumeHalf.y || newPos.y > volumeHalf.y) {
+        newPos.y = wrapAxis(newPos.y, volumeHalf.y);
+        // Add blue noise offset when wrapping to avoid visible repetition
+        vec2 offset = blueNoiseOffset(particle.seed + params.dragNoise.w, particle.position);
+        newPos.x += offset.x;
+        newPos.z += offset.y;
+    }
+    
+    // Wrap horizontally (keep particles in camera-relative volume)
+    if (abs(newPos.x) > volumeHalf.x) {
+        newPos.x = wrapAxis(newPos.x, volumeHalf.x);
+    }
+    if (abs(newPos.z) > volumeHalf.z) {
+        newPos.z = wrapAxis(newPos.z, volumeHalf.z);
+    }
+    
+    particle.position = newPos;
+    particle.lifetime += dt;
+    
+    outputParticles.particles[idx] = particle;
+}

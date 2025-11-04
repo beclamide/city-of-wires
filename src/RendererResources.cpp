@@ -141,8 +141,8 @@ bool Renderer::createDescriptorPoolAndSets() {
 bool Renderer::loadTextures() {
     // Try to load multiple building textures
     std::vector<std::string> textureFiles = {
-        "textures/buildings/building_01.png",
-        "textures/buildings/building_02.png"
+        "assets/textures/buildings/building_01.png",
+        "assets/textures/buildings/building_02.png"
     };
     
     numBuildingTextures_ = 0;
@@ -171,8 +171,8 @@ bool Renderer::loadTextures() {
 bool Renderer::loadNeonTextures() {
     // Load neon textures from disk and create a 2D array texture
     std::vector<std::string> neonFiles = {
-        "textures/neon/neon_01.png",
-        "textures/neon/neon_02.png"
+        "assets/textures/neon/neon_01.png",
+        "assets/textures/neon/neon_02.png"
     };
 
     struct Loaded { int w; int h; std::vector<uint8_t> pixels; };
@@ -306,9 +306,10 @@ bool Renderer::loadNeonTextures() {
 
 bool Renderer::createTextureImage(const std::string& filename, VkImage& image, VkDeviceMemory& memory) {
 #if defined(__APPLE__)
+    if (!device_) { return false; }
     // Load image using CoreGraphics
     CFStringRef cfPath = CFStringCreateWithCString(kCFAllocatorDefault, filename.c_str(), kCFStringEncodingUTF8);
-    if (!cfPath) return false;
+    if (!cfPath) { return false; }
     
     CFURLRef url = CFURLCreateWithFileSystemPath(kCFAllocatorDefault, cfPath, kCFURLPOSIXPathStyle, false);
     CFRelease(cfPath);
@@ -320,7 +321,7 @@ bool Renderer::createTextureImage(const std::string& filename, VkImage& image, V
     
     CGImageRef cgImage = CGImageSourceCreateImageAtIndex(source, 0, nullptr);
     CFRelease(source);
-    if (!cgImage) return false;
+    if (!cgImage) { return false; }
     
     size_t width = CGImageGetWidth(cgImage);
     size_t height = CGImageGetHeight(cgImage);
@@ -351,7 +352,8 @@ bool Renderer::createTextureImage(const std::string& filename, VkImage& image, V
     imageInfo.usage = VK_IMAGE_USAGE_SAMPLED_BIT;
     imageInfo.samples = VK_SAMPLE_COUNT_1_BIT;
         
-    if (vkCreateImage(device_, &imageInfo, nullptr, &image) != VK_SUCCESS) return false;
+    VkResult createResult = vkCreateImage(device_, &imageInfo, nullptr, &image);
+    if (createResult != VK_SUCCESS) { return false; }
         
     VkMemoryRequirements memReq;
     vkGetImageMemoryRequirements(device_, image, &memReq);

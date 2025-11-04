@@ -1216,8 +1216,18 @@ CMakeFiles/procedural_city.dir/src/Engine.cpp.o: \
   /Users/johnbower/Documents/_work/Personal/procedural_city/build/_deps/glm-src/glm/integer.hpp \
   /Users/johnbower/Documents/_work/Personal/procedural_city/build/_deps/glm-src/glm/detail/func_integer.inl \
   /Users/johnbower/Documents/_work/Personal/procedural_city/src/FrustumCuller.hpp \
+  /Users/johnbower/Documents/_work/Personal/procedural_city/src/RendererAudio.hpp \
+  /Users/johnbower/Documents/_work/Personal/procedural_city/build/_deps/soloud-src/include/soloud.h \
+  /Users/johnbower/Documents/_work/Personal/procedural_city/build/_deps/soloud-src/include/soloud_filter.h \
+  /Users/johnbower/Documents/_work/Personal/procedural_city/build/_deps/soloud-src/include/soloud_fader.h \
+  /Users/johnbower/Documents/_work/Personal/procedural_city/build/_deps/soloud-src/include/soloud_audiosource.h \
+  /Users/johnbower/Documents/_work/Personal/procedural_city/build/_deps/soloud-src/include/soloud_bus.h \
+  /Users/johnbower/Documents/_work/Personal/procedural_city/build/_deps/soloud-src/include/soloud_queue.h \
+  /Users/johnbower/Documents/_work/Personal/procedural_city/build/_deps/soloud-src/include/soloud_error.h \
+  /Users/johnbower/Documents/_work/Personal/procedural_city/build/_deps/soloud-src/include/soloud_wav.h \
   /Users/johnbower/Documents/_work/Personal/procedural_city/build/_deps/glfw-src/include/GLFW/glfw3.h \
   /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.0.sdk/System/Library/Frameworks/OpenGL.framework/Headers/gl.h \
   /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.0.sdk/System/Library/Frameworks/OpenGL.framework/Headers/gltypes.h \
   /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.0.sdk/System/Library/Frameworks/OpenGL.framework/Headers/OpenGLAvailability.h \
-  /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.0.sdk/usr/include/os/availability.h
+  /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.0.sdk/usr/include/os/availability.h \
+  /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.0.sdk/usr/include/c++/v1/iostream

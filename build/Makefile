@@ -162,6 +162,19 @@ depend:
 .PHONY : depend
 
 #=============================================================================
+# Target rules for targets named soloud_lib
+
+# Build rule for target.
+soloud_lib: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 soloud_lib
+.PHONY : soloud_lib
+
+# fast build rule for target.
+soloud_lib/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/build
+.PHONY : soloud_lib/fast
+
+#=============================================================================
 # Target rules for targets named procedural_city
 
 # Build rule for target.
@@ -239,6 +252,1374 @@ glm/fast:
 	$(MAKE) $(MAKESILENT) -f _deps/glm-build/glm/CMakeFiles/glm.dir/build.make _deps/glm-build/glm/CMakeFiles/glm.dir/build
 .PHONY : glm/fast
 
+_deps/soloud-src/src/audiosource/ay/chipplayer.o: _deps/soloud-src/src/audiosource/ay/chipplayer.cpp.o
+.PHONY : _deps/soloud-src/src/audiosource/ay/chipplayer.o
+
+# target to build an object file
+_deps/soloud-src/src/audiosource/ay/chipplayer.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/ay/chipplayer.cpp.o
+.PHONY : _deps/soloud-src/src/audiosource/ay/chipplayer.cpp.o
+
+_deps/soloud-src/src/audiosource/ay/chipplayer.i: _deps/soloud-src/src/audiosource/ay/chipplayer.cpp.i
+.PHONY : _deps/soloud-src/src/audiosource/ay/chipplayer.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/audiosource/ay/chipplayer.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/ay/chipplayer.cpp.i
+.PHONY : _deps/soloud-src/src/audiosource/ay/chipplayer.cpp.i
+
+_deps/soloud-src/src/audiosource/ay/chipplayer.s: _deps/soloud-src/src/audiosource/ay/chipplayer.cpp.s
+.PHONY : _deps/soloud-src/src/audiosource/ay/chipplayer.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/audiosource/ay/chipplayer.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/ay/chipplayer.cpp.s
+.PHONY : _deps/soloud-src/src/audiosource/ay/chipplayer.cpp.s
+
+_deps/soloud-src/src/audiosource/ay/sndbuffer.o: _deps/soloud-src/src/audiosource/ay/sndbuffer.cpp.o
+.PHONY : _deps/soloud-src/src/audiosource/ay/sndbuffer.o
+
+# target to build an object file
+_deps/soloud-src/src/audiosource/ay/sndbuffer.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/ay/sndbuffer.cpp.o
+.PHONY : _deps/soloud-src/src/audiosource/ay/sndbuffer.cpp.o
+
+_deps/soloud-src/src/audiosource/ay/sndbuffer.i: _deps/soloud-src/src/audiosource/ay/sndbuffer.cpp.i
+.PHONY : _deps/soloud-src/src/audiosource/ay/sndbuffer.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/audiosource/ay/sndbuffer.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/ay/sndbuffer.cpp.i
+.PHONY : _deps/soloud-src/src/audiosource/ay/sndbuffer.cpp.i
+
+_deps/soloud-src/src/audiosource/ay/sndbuffer.s: _deps/soloud-src/src/audiosource/ay/sndbuffer.cpp.s
+.PHONY : _deps/soloud-src/src/audiosource/ay/sndbuffer.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/audiosource/ay/sndbuffer.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/ay/sndbuffer.cpp.s
+.PHONY : _deps/soloud-src/src/audiosource/ay/sndbuffer.cpp.s
+
+_deps/soloud-src/src/audiosource/ay/sndchip.o: _deps/soloud-src/src/audiosource/ay/sndchip.cpp.o
+.PHONY : _deps/soloud-src/src/audiosource/ay/sndchip.o
+
+# target to build an object file
+_deps/soloud-src/src/audiosource/ay/sndchip.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/ay/sndchip.cpp.o
+.PHONY : _deps/soloud-src/src/audiosource/ay/sndchip.cpp.o
+
+_deps/soloud-src/src/audiosource/ay/sndchip.i: _deps/soloud-src/src/audiosource/ay/sndchip.cpp.i
+.PHONY : _deps/soloud-src/src/audiosource/ay/sndchip.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/audiosource/ay/sndchip.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/ay/sndchip.cpp.i
+.PHONY : _deps/soloud-src/src/audiosource/ay/sndchip.cpp.i
+
+_deps/soloud-src/src/audiosource/ay/sndchip.s: _deps/soloud-src/src/audiosource/ay/sndchip.cpp.s
+.PHONY : _deps/soloud-src/src/audiosource/ay/sndchip.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/audiosource/ay/sndchip.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/ay/sndchip.cpp.s
+.PHONY : _deps/soloud-src/src/audiosource/ay/sndchip.cpp.s
+
+_deps/soloud-src/src/audiosource/ay/sndrender.o: _deps/soloud-src/src/audiosource/ay/sndrender.cpp.o
+.PHONY : _deps/soloud-src/src/audiosource/ay/sndrender.o
+
+# target to build an object file
+_deps/soloud-src/src/audiosource/ay/sndrender.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/ay/sndrender.cpp.o
+.PHONY : _deps/soloud-src/src/audiosource/ay/sndrender.cpp.o
+
+_deps/soloud-src/src/audiosource/ay/sndrender.i: _deps/soloud-src/src/audiosource/ay/sndrender.cpp.i
+.PHONY : _deps/soloud-src/src/audiosource/ay/sndrender.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/audiosource/ay/sndrender.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/ay/sndrender.cpp.i
+.PHONY : _deps/soloud-src/src/audiosource/ay/sndrender.cpp.i
+
+_deps/soloud-src/src/audiosource/ay/sndrender.s: _deps/soloud-src/src/audiosource/ay/sndrender.cpp.s
+.PHONY : _deps/soloud-src/src/audiosource/ay/sndrender.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/audiosource/ay/sndrender.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/ay/sndrender.cpp.s
+.PHONY : _deps/soloud-src/src/audiosource/ay/sndrender.cpp.s
+
+_deps/soloud-src/src/audiosource/ay/soloud_ay.o: _deps/soloud-src/src/audiosource/ay/soloud_ay.cpp.o
+.PHONY : _deps/soloud-src/src/audiosource/ay/soloud_ay.o
+
+# target to build an object file
+_deps/soloud-src/src/audiosource/ay/soloud_ay.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/ay/soloud_ay.cpp.o
+.PHONY : _deps/soloud-src/src/audiosource/ay/soloud_ay.cpp.o
+
+_deps/soloud-src/src/audiosource/ay/soloud_ay.i: _deps/soloud-src/src/audiosource/ay/soloud_ay.cpp.i
+.PHONY : _deps/soloud-src/src/audiosource/ay/soloud_ay.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/audiosource/ay/soloud_ay.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/ay/soloud_ay.cpp.i
+.PHONY : _deps/soloud-src/src/audiosource/ay/soloud_ay.cpp.i
+
+_deps/soloud-src/src/audiosource/ay/soloud_ay.s: _deps/soloud-src/src/audiosource/ay/soloud_ay.cpp.s
+.PHONY : _deps/soloud-src/src/audiosource/ay/soloud_ay.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/audiosource/ay/soloud_ay.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/ay/soloud_ay.cpp.s
+.PHONY : _deps/soloud-src/src/audiosource/ay/soloud_ay.cpp.s
+
+_deps/soloud-src/src/audiosource/monotone/soloud_monotone.o: _deps/soloud-src/src/audiosource/monotone/soloud_monotone.cpp.o
+.PHONY : _deps/soloud-src/src/audiosource/monotone/soloud_monotone.o
+
+# target to build an object file
+_deps/soloud-src/src/audiosource/monotone/soloud_monotone.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/monotone/soloud_monotone.cpp.o
+.PHONY : _deps/soloud-src/src/audiosource/monotone/soloud_monotone.cpp.o
+
+_deps/soloud-src/src/audiosource/monotone/soloud_monotone.i: _deps/soloud-src/src/audiosource/monotone/soloud_monotone.cpp.i
+.PHONY : _deps/soloud-src/src/audiosource/monotone/soloud_monotone.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/audiosource/monotone/soloud_monotone.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/monotone/soloud_monotone.cpp.i
+.PHONY : _deps/soloud-src/src/audiosource/monotone/soloud_monotone.cpp.i
+
+_deps/soloud-src/src/audiosource/monotone/soloud_monotone.s: _deps/soloud-src/src/audiosource/monotone/soloud_monotone.cpp.s
+.PHONY : _deps/soloud-src/src/audiosource/monotone/soloud_monotone.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/audiosource/monotone/soloud_monotone.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/monotone/soloud_monotone.cpp.s
+.PHONY : _deps/soloud-src/src/audiosource/monotone/soloud_monotone.cpp.s
+
+_deps/soloud-src/src/audiosource/noise/soloud_noise.o: _deps/soloud-src/src/audiosource/noise/soloud_noise.cpp.o
+.PHONY : _deps/soloud-src/src/audiosource/noise/soloud_noise.o
+
+# target to build an object file
+_deps/soloud-src/src/audiosource/noise/soloud_noise.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/noise/soloud_noise.cpp.o
+.PHONY : _deps/soloud-src/src/audiosource/noise/soloud_noise.cpp.o
+
+_deps/soloud-src/src/audiosource/noise/soloud_noise.i: _deps/soloud-src/src/audiosource/noise/soloud_noise.cpp.i
+.PHONY : _deps/soloud-src/src/audiosource/noise/soloud_noise.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/audiosource/noise/soloud_noise.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/noise/soloud_noise.cpp.i
+.PHONY : _deps/soloud-src/src/audiosource/noise/soloud_noise.cpp.i
+
+_deps/soloud-src/src/audiosource/noise/soloud_noise.s: _deps/soloud-src/src/audiosource/noise/soloud_noise.cpp.s
+.PHONY : _deps/soloud-src/src/audiosource/noise/soloud_noise.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/audiosource/noise/soloud_noise.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/noise/soloud_noise.cpp.s
+.PHONY : _deps/soloud-src/src/audiosource/noise/soloud_noise.cpp.s
+
+_deps/soloud-src/src/audiosource/openmpt/soloud_openmpt.o: _deps/soloud-src/src/audiosource/openmpt/soloud_openmpt.cpp.o
+.PHONY : _deps/soloud-src/src/audiosource/openmpt/soloud_openmpt.o
+
+# target to build an object file
+_deps/soloud-src/src/audiosource/openmpt/soloud_openmpt.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/openmpt/soloud_openmpt.cpp.o
+.PHONY : _deps/soloud-src/src/audiosource/openmpt/soloud_openmpt.cpp.o
+
+_deps/soloud-src/src/audiosource/openmpt/soloud_openmpt.i: _deps/soloud-src/src/audiosource/openmpt/soloud_openmpt.cpp.i
+.PHONY : _deps/soloud-src/src/audiosource/openmpt/soloud_openmpt.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/audiosource/openmpt/soloud_openmpt.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/openmpt/soloud_openmpt.cpp.i
+.PHONY : _deps/soloud-src/src/audiosource/openmpt/soloud_openmpt.cpp.i
+
+_deps/soloud-src/src/audiosource/openmpt/soloud_openmpt.s: _deps/soloud-src/src/audiosource/openmpt/soloud_openmpt.cpp.s
+.PHONY : _deps/soloud-src/src/audiosource/openmpt/soloud_openmpt.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/audiosource/openmpt/soloud_openmpt.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/openmpt/soloud_openmpt.cpp.s
+.PHONY : _deps/soloud-src/src/audiosource/openmpt/soloud_openmpt.cpp.s
+
+_deps/soloud-src/src/audiosource/openmpt/soloud_openmpt_dll.o: _deps/soloud-src/src/audiosource/openmpt/soloud_openmpt_dll.c.o
+.PHONY : _deps/soloud-src/src/audiosource/openmpt/soloud_openmpt_dll.o
+
+# target to build an object file
+_deps/soloud-src/src/audiosource/openmpt/soloud_openmpt_dll.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/openmpt/soloud_openmpt_dll.c.o
+.PHONY : _deps/soloud-src/src/audiosource/openmpt/soloud_openmpt_dll.c.o
+
+_deps/soloud-src/src/audiosource/openmpt/soloud_openmpt_dll.i: _deps/soloud-src/src/audiosource/openmpt/soloud_openmpt_dll.c.i
+.PHONY : _deps/soloud-src/src/audiosource/openmpt/soloud_openmpt_dll.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/audiosource/openmpt/soloud_openmpt_dll.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/openmpt/soloud_openmpt_dll.c.i
+.PHONY : _deps/soloud-src/src/audiosource/openmpt/soloud_openmpt_dll.c.i
+
+_deps/soloud-src/src/audiosource/openmpt/soloud_openmpt_dll.s: _deps/soloud-src/src/audiosource/openmpt/soloud_openmpt_dll.c.s
+.PHONY : _deps/soloud-src/src/audiosource/openmpt/soloud_openmpt_dll.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/audiosource/openmpt/soloud_openmpt_dll.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/openmpt/soloud_openmpt_dll.c.s
+.PHONY : _deps/soloud-src/src/audiosource/openmpt/soloud_openmpt_dll.c.s
+
+_deps/soloud-src/src/audiosource/sfxr/soloud_sfxr.o: _deps/soloud-src/src/audiosource/sfxr/soloud_sfxr.cpp.o
+.PHONY : _deps/soloud-src/src/audiosource/sfxr/soloud_sfxr.o
+
+# target to build an object file
+_deps/soloud-src/src/audiosource/sfxr/soloud_sfxr.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/sfxr/soloud_sfxr.cpp.o
+.PHONY : _deps/soloud-src/src/audiosource/sfxr/soloud_sfxr.cpp.o
+
+_deps/soloud-src/src/audiosource/sfxr/soloud_sfxr.i: _deps/soloud-src/src/audiosource/sfxr/soloud_sfxr.cpp.i
+.PHONY : _deps/soloud-src/src/audiosource/sfxr/soloud_sfxr.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/audiosource/sfxr/soloud_sfxr.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/sfxr/soloud_sfxr.cpp.i
+.PHONY : _deps/soloud-src/src/audiosource/sfxr/soloud_sfxr.cpp.i
+
+_deps/soloud-src/src/audiosource/sfxr/soloud_sfxr.s: _deps/soloud-src/src/audiosource/sfxr/soloud_sfxr.cpp.s
+.PHONY : _deps/soloud-src/src/audiosource/sfxr/soloud_sfxr.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/audiosource/sfxr/soloud_sfxr.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/sfxr/soloud_sfxr.cpp.s
+.PHONY : _deps/soloud-src/src/audiosource/sfxr/soloud_sfxr.cpp.s
+
+_deps/soloud-src/src/audiosource/speech/darray.o: _deps/soloud-src/src/audiosource/speech/darray.cpp.o
+.PHONY : _deps/soloud-src/src/audiosource/speech/darray.o
+
+# target to build an object file
+_deps/soloud-src/src/audiosource/speech/darray.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/speech/darray.cpp.o
+.PHONY : _deps/soloud-src/src/audiosource/speech/darray.cpp.o
+
+_deps/soloud-src/src/audiosource/speech/darray.i: _deps/soloud-src/src/audiosource/speech/darray.cpp.i
+.PHONY : _deps/soloud-src/src/audiosource/speech/darray.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/audiosource/speech/darray.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/speech/darray.cpp.i
+.PHONY : _deps/soloud-src/src/audiosource/speech/darray.cpp.i
+
+_deps/soloud-src/src/audiosource/speech/darray.s: _deps/soloud-src/src/audiosource/speech/darray.cpp.s
+.PHONY : _deps/soloud-src/src/audiosource/speech/darray.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/audiosource/speech/darray.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/speech/darray.cpp.s
+.PHONY : _deps/soloud-src/src/audiosource/speech/darray.cpp.s
+
+_deps/soloud-src/src/audiosource/speech/klatt.o: _deps/soloud-src/src/audiosource/speech/klatt.cpp.o
+.PHONY : _deps/soloud-src/src/audiosource/speech/klatt.o
+
+# target to build an object file
+_deps/soloud-src/src/audiosource/speech/klatt.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/speech/klatt.cpp.o
+.PHONY : _deps/soloud-src/src/audiosource/speech/klatt.cpp.o
+
+_deps/soloud-src/src/audiosource/speech/klatt.i: _deps/soloud-src/src/audiosource/speech/klatt.cpp.i
+.PHONY : _deps/soloud-src/src/audiosource/speech/klatt.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/audiosource/speech/klatt.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/speech/klatt.cpp.i
+.PHONY : _deps/soloud-src/src/audiosource/speech/klatt.cpp.i
+
+_deps/soloud-src/src/audiosource/speech/klatt.s: _deps/soloud-src/src/audiosource/speech/klatt.cpp.s
+.PHONY : _deps/soloud-src/src/audiosource/speech/klatt.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/audiosource/speech/klatt.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/speech/klatt.cpp.s
+.PHONY : _deps/soloud-src/src/audiosource/speech/klatt.cpp.s
+
+_deps/soloud-src/src/audiosource/speech/resonator.o: _deps/soloud-src/src/audiosource/speech/resonator.cpp.o
+.PHONY : _deps/soloud-src/src/audiosource/speech/resonator.o
+
+# target to build an object file
+_deps/soloud-src/src/audiosource/speech/resonator.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/speech/resonator.cpp.o
+.PHONY : _deps/soloud-src/src/audiosource/speech/resonator.cpp.o
+
+_deps/soloud-src/src/audiosource/speech/resonator.i: _deps/soloud-src/src/audiosource/speech/resonator.cpp.i
+.PHONY : _deps/soloud-src/src/audiosource/speech/resonator.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/audiosource/speech/resonator.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/speech/resonator.cpp.i
+.PHONY : _deps/soloud-src/src/audiosource/speech/resonator.cpp.i
+
+_deps/soloud-src/src/audiosource/speech/resonator.s: _deps/soloud-src/src/audiosource/speech/resonator.cpp.s
+.PHONY : _deps/soloud-src/src/audiosource/speech/resonator.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/audiosource/speech/resonator.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/speech/resonator.cpp.s
+.PHONY : _deps/soloud-src/src/audiosource/speech/resonator.cpp.s
+
+_deps/soloud-src/src/audiosource/speech/soloud_speech.o: _deps/soloud-src/src/audiosource/speech/soloud_speech.cpp.o
+.PHONY : _deps/soloud-src/src/audiosource/speech/soloud_speech.o
+
+# target to build an object file
+_deps/soloud-src/src/audiosource/speech/soloud_speech.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/speech/soloud_speech.cpp.o
+.PHONY : _deps/soloud-src/src/audiosource/speech/soloud_speech.cpp.o
+
+_deps/soloud-src/src/audiosource/speech/soloud_speech.i: _deps/soloud-src/src/audiosource/speech/soloud_speech.cpp.i
+.PHONY : _deps/soloud-src/src/audiosource/speech/soloud_speech.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/audiosource/speech/soloud_speech.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/speech/soloud_speech.cpp.i
+.PHONY : _deps/soloud-src/src/audiosource/speech/soloud_speech.cpp.i
+
+_deps/soloud-src/src/audiosource/speech/soloud_speech.s: _deps/soloud-src/src/audiosource/speech/soloud_speech.cpp.s
+.PHONY : _deps/soloud-src/src/audiosource/speech/soloud_speech.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/audiosource/speech/soloud_speech.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/speech/soloud_speech.cpp.s
+.PHONY : _deps/soloud-src/src/audiosource/speech/soloud_speech.cpp.s
+
+_deps/soloud-src/src/audiosource/speech/tts.o: _deps/soloud-src/src/audiosource/speech/tts.cpp.o
+.PHONY : _deps/soloud-src/src/audiosource/speech/tts.o
+
+# target to build an object file
+_deps/soloud-src/src/audiosource/speech/tts.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/speech/tts.cpp.o
+.PHONY : _deps/soloud-src/src/audiosource/speech/tts.cpp.o
+
+_deps/soloud-src/src/audiosource/speech/tts.i: _deps/soloud-src/src/audiosource/speech/tts.cpp.i
+.PHONY : _deps/soloud-src/src/audiosource/speech/tts.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/audiosource/speech/tts.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/speech/tts.cpp.i
+.PHONY : _deps/soloud-src/src/audiosource/speech/tts.cpp.i
+
+_deps/soloud-src/src/audiosource/speech/tts.s: _deps/soloud-src/src/audiosource/speech/tts.cpp.s
+.PHONY : _deps/soloud-src/src/audiosource/speech/tts.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/audiosource/speech/tts.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/speech/tts.cpp.s
+.PHONY : _deps/soloud-src/src/audiosource/speech/tts.cpp.s
+
+_deps/soloud-src/src/audiosource/tedsid/sid.o: _deps/soloud-src/src/audiosource/tedsid/sid.cpp.o
+.PHONY : _deps/soloud-src/src/audiosource/tedsid/sid.o
+
+# target to build an object file
+_deps/soloud-src/src/audiosource/tedsid/sid.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/tedsid/sid.cpp.o
+.PHONY : _deps/soloud-src/src/audiosource/tedsid/sid.cpp.o
+
+_deps/soloud-src/src/audiosource/tedsid/sid.i: _deps/soloud-src/src/audiosource/tedsid/sid.cpp.i
+.PHONY : _deps/soloud-src/src/audiosource/tedsid/sid.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/audiosource/tedsid/sid.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/tedsid/sid.cpp.i
+.PHONY : _deps/soloud-src/src/audiosource/tedsid/sid.cpp.i
+
+_deps/soloud-src/src/audiosource/tedsid/sid.s: _deps/soloud-src/src/audiosource/tedsid/sid.cpp.s
+.PHONY : _deps/soloud-src/src/audiosource/tedsid/sid.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/audiosource/tedsid/sid.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/tedsid/sid.cpp.s
+.PHONY : _deps/soloud-src/src/audiosource/tedsid/sid.cpp.s
+
+_deps/soloud-src/src/audiosource/tedsid/soloud_tedsid.o: _deps/soloud-src/src/audiosource/tedsid/soloud_tedsid.cpp.o
+.PHONY : _deps/soloud-src/src/audiosource/tedsid/soloud_tedsid.o
+
+# target to build an object file
+_deps/soloud-src/src/audiosource/tedsid/soloud_tedsid.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/tedsid/soloud_tedsid.cpp.o
+.PHONY : _deps/soloud-src/src/audiosource/tedsid/soloud_tedsid.cpp.o
+
+_deps/soloud-src/src/audiosource/tedsid/soloud_tedsid.i: _deps/soloud-src/src/audiosource/tedsid/soloud_tedsid.cpp.i
+.PHONY : _deps/soloud-src/src/audiosource/tedsid/soloud_tedsid.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/audiosource/tedsid/soloud_tedsid.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/tedsid/soloud_tedsid.cpp.i
+.PHONY : _deps/soloud-src/src/audiosource/tedsid/soloud_tedsid.cpp.i
+
+_deps/soloud-src/src/audiosource/tedsid/soloud_tedsid.s: _deps/soloud-src/src/audiosource/tedsid/soloud_tedsid.cpp.s
+.PHONY : _deps/soloud-src/src/audiosource/tedsid/soloud_tedsid.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/audiosource/tedsid/soloud_tedsid.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/tedsid/soloud_tedsid.cpp.s
+.PHONY : _deps/soloud-src/src/audiosource/tedsid/soloud_tedsid.cpp.s
+
+_deps/soloud-src/src/audiosource/tedsid/ted.o: _deps/soloud-src/src/audiosource/tedsid/ted.cpp.o
+.PHONY : _deps/soloud-src/src/audiosource/tedsid/ted.o
+
+# target to build an object file
+_deps/soloud-src/src/audiosource/tedsid/ted.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/tedsid/ted.cpp.o
+.PHONY : _deps/soloud-src/src/audiosource/tedsid/ted.cpp.o
+
+_deps/soloud-src/src/audiosource/tedsid/ted.i: _deps/soloud-src/src/audiosource/tedsid/ted.cpp.i
+.PHONY : _deps/soloud-src/src/audiosource/tedsid/ted.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/audiosource/tedsid/ted.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/tedsid/ted.cpp.i
+.PHONY : _deps/soloud-src/src/audiosource/tedsid/ted.cpp.i
+
+_deps/soloud-src/src/audiosource/tedsid/ted.s: _deps/soloud-src/src/audiosource/tedsid/ted.cpp.s
+.PHONY : _deps/soloud-src/src/audiosource/tedsid/ted.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/audiosource/tedsid/ted.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/tedsid/ted.cpp.s
+.PHONY : _deps/soloud-src/src/audiosource/tedsid/ted.cpp.s
+
+_deps/soloud-src/src/audiosource/vic/soloud_vic.o: _deps/soloud-src/src/audiosource/vic/soloud_vic.cpp.o
+.PHONY : _deps/soloud-src/src/audiosource/vic/soloud_vic.o
+
+# target to build an object file
+_deps/soloud-src/src/audiosource/vic/soloud_vic.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/vic/soloud_vic.cpp.o
+.PHONY : _deps/soloud-src/src/audiosource/vic/soloud_vic.cpp.o
+
+_deps/soloud-src/src/audiosource/vic/soloud_vic.i: _deps/soloud-src/src/audiosource/vic/soloud_vic.cpp.i
+.PHONY : _deps/soloud-src/src/audiosource/vic/soloud_vic.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/audiosource/vic/soloud_vic.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/vic/soloud_vic.cpp.i
+.PHONY : _deps/soloud-src/src/audiosource/vic/soloud_vic.cpp.i
+
+_deps/soloud-src/src/audiosource/vic/soloud_vic.s: _deps/soloud-src/src/audiosource/vic/soloud_vic.cpp.s
+.PHONY : _deps/soloud-src/src/audiosource/vic/soloud_vic.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/audiosource/vic/soloud_vic.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/vic/soloud_vic.cpp.s
+.PHONY : _deps/soloud-src/src/audiosource/vic/soloud_vic.cpp.s
+
+_deps/soloud-src/src/audiosource/vizsn/soloud_vizsn.o: _deps/soloud-src/src/audiosource/vizsn/soloud_vizsn.cpp.o
+.PHONY : _deps/soloud-src/src/audiosource/vizsn/soloud_vizsn.o
+
+# target to build an object file
+_deps/soloud-src/src/audiosource/vizsn/soloud_vizsn.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/vizsn/soloud_vizsn.cpp.o
+.PHONY : _deps/soloud-src/src/audiosource/vizsn/soloud_vizsn.cpp.o
+
+_deps/soloud-src/src/audiosource/vizsn/soloud_vizsn.i: _deps/soloud-src/src/audiosource/vizsn/soloud_vizsn.cpp.i
+.PHONY : _deps/soloud-src/src/audiosource/vizsn/soloud_vizsn.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/audiosource/vizsn/soloud_vizsn.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/vizsn/soloud_vizsn.cpp.i
+.PHONY : _deps/soloud-src/src/audiosource/vizsn/soloud_vizsn.cpp.i
+
+_deps/soloud-src/src/audiosource/vizsn/soloud_vizsn.s: _deps/soloud-src/src/audiosource/vizsn/soloud_vizsn.cpp.s
+.PHONY : _deps/soloud-src/src/audiosource/vizsn/soloud_vizsn.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/audiosource/vizsn/soloud_vizsn.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/vizsn/soloud_vizsn.cpp.s
+.PHONY : _deps/soloud-src/src/audiosource/vizsn/soloud_vizsn.cpp.s
+
+_deps/soloud-src/src/audiosource/wav/dr_impl.o: _deps/soloud-src/src/audiosource/wav/dr_impl.cpp.o
+.PHONY : _deps/soloud-src/src/audiosource/wav/dr_impl.o
+
+# target to build an object file
+_deps/soloud-src/src/audiosource/wav/dr_impl.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/wav/dr_impl.cpp.o
+.PHONY : _deps/soloud-src/src/audiosource/wav/dr_impl.cpp.o
+
+_deps/soloud-src/src/audiosource/wav/dr_impl.i: _deps/soloud-src/src/audiosource/wav/dr_impl.cpp.i
+.PHONY : _deps/soloud-src/src/audiosource/wav/dr_impl.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/audiosource/wav/dr_impl.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/wav/dr_impl.cpp.i
+.PHONY : _deps/soloud-src/src/audiosource/wav/dr_impl.cpp.i
+
+_deps/soloud-src/src/audiosource/wav/dr_impl.s: _deps/soloud-src/src/audiosource/wav/dr_impl.cpp.s
+.PHONY : _deps/soloud-src/src/audiosource/wav/dr_impl.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/audiosource/wav/dr_impl.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/wav/dr_impl.cpp.s
+.PHONY : _deps/soloud-src/src/audiosource/wav/dr_impl.cpp.s
+
+_deps/soloud-src/src/audiosource/wav/soloud_wav.o: _deps/soloud-src/src/audiosource/wav/soloud_wav.cpp.o
+.PHONY : _deps/soloud-src/src/audiosource/wav/soloud_wav.o
+
+# target to build an object file
+_deps/soloud-src/src/audiosource/wav/soloud_wav.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/wav/soloud_wav.cpp.o
+.PHONY : _deps/soloud-src/src/audiosource/wav/soloud_wav.cpp.o
+
+_deps/soloud-src/src/audiosource/wav/soloud_wav.i: _deps/soloud-src/src/audiosource/wav/soloud_wav.cpp.i
+.PHONY : _deps/soloud-src/src/audiosource/wav/soloud_wav.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/audiosource/wav/soloud_wav.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/wav/soloud_wav.cpp.i
+.PHONY : _deps/soloud-src/src/audiosource/wav/soloud_wav.cpp.i
+
+_deps/soloud-src/src/audiosource/wav/soloud_wav.s: _deps/soloud-src/src/audiosource/wav/soloud_wav.cpp.s
+.PHONY : _deps/soloud-src/src/audiosource/wav/soloud_wav.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/audiosource/wav/soloud_wav.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/wav/soloud_wav.cpp.s
+.PHONY : _deps/soloud-src/src/audiosource/wav/soloud_wav.cpp.s
+
+_deps/soloud-src/src/audiosource/wav/soloud_wavstream.o: _deps/soloud-src/src/audiosource/wav/soloud_wavstream.cpp.o
+.PHONY : _deps/soloud-src/src/audiosource/wav/soloud_wavstream.o
+
+# target to build an object file
+_deps/soloud-src/src/audiosource/wav/soloud_wavstream.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/wav/soloud_wavstream.cpp.o
+.PHONY : _deps/soloud-src/src/audiosource/wav/soloud_wavstream.cpp.o
+
+_deps/soloud-src/src/audiosource/wav/soloud_wavstream.i: _deps/soloud-src/src/audiosource/wav/soloud_wavstream.cpp.i
+.PHONY : _deps/soloud-src/src/audiosource/wav/soloud_wavstream.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/audiosource/wav/soloud_wavstream.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/wav/soloud_wavstream.cpp.i
+.PHONY : _deps/soloud-src/src/audiosource/wav/soloud_wavstream.cpp.i
+
+_deps/soloud-src/src/audiosource/wav/soloud_wavstream.s: _deps/soloud-src/src/audiosource/wav/soloud_wavstream.cpp.s
+.PHONY : _deps/soloud-src/src/audiosource/wav/soloud_wavstream.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/audiosource/wav/soloud_wavstream.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/wav/soloud_wavstream.cpp.s
+.PHONY : _deps/soloud-src/src/audiosource/wav/soloud_wavstream.cpp.s
+
+_deps/soloud-src/src/audiosource/wav/stb_vorbis.o: _deps/soloud-src/src/audiosource/wav/stb_vorbis.c.o
+.PHONY : _deps/soloud-src/src/audiosource/wav/stb_vorbis.o
+
+# target to build an object file
+_deps/soloud-src/src/audiosource/wav/stb_vorbis.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/wav/stb_vorbis.c.o
+.PHONY : _deps/soloud-src/src/audiosource/wav/stb_vorbis.c.o
+
+_deps/soloud-src/src/audiosource/wav/stb_vorbis.i: _deps/soloud-src/src/audiosource/wav/stb_vorbis.c.i
+.PHONY : _deps/soloud-src/src/audiosource/wav/stb_vorbis.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/audiosource/wav/stb_vorbis.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/wav/stb_vorbis.c.i
+.PHONY : _deps/soloud-src/src/audiosource/wav/stb_vorbis.c.i
+
+_deps/soloud-src/src/audiosource/wav/stb_vorbis.s: _deps/soloud-src/src/audiosource/wav/stb_vorbis.c.s
+.PHONY : _deps/soloud-src/src/audiosource/wav/stb_vorbis.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/audiosource/wav/stb_vorbis.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/audiosource/wav/stb_vorbis.c.s
+.PHONY : _deps/soloud-src/src/audiosource/wav/stb_vorbis.c.s
+
+_deps/soloud-src/src/backend/miniaudio/soloud_miniaudio.o: _deps/soloud-src/src/backend/miniaudio/soloud_miniaudio.cpp.o
+.PHONY : _deps/soloud-src/src/backend/miniaudio/soloud_miniaudio.o
+
+# target to build an object file
+_deps/soloud-src/src/backend/miniaudio/soloud_miniaudio.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/backend/miniaudio/soloud_miniaudio.cpp.o
+.PHONY : _deps/soloud-src/src/backend/miniaudio/soloud_miniaudio.cpp.o
+
+_deps/soloud-src/src/backend/miniaudio/soloud_miniaudio.i: _deps/soloud-src/src/backend/miniaudio/soloud_miniaudio.cpp.i
+.PHONY : _deps/soloud-src/src/backend/miniaudio/soloud_miniaudio.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/backend/miniaudio/soloud_miniaudio.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/backend/miniaudio/soloud_miniaudio.cpp.i
+.PHONY : _deps/soloud-src/src/backend/miniaudio/soloud_miniaudio.cpp.i
+
+_deps/soloud-src/src/backend/miniaudio/soloud_miniaudio.s: _deps/soloud-src/src/backend/miniaudio/soloud_miniaudio.cpp.s
+.PHONY : _deps/soloud-src/src/backend/miniaudio/soloud_miniaudio.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/backend/miniaudio/soloud_miniaudio.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/backend/miniaudio/soloud_miniaudio.cpp.s
+.PHONY : _deps/soloud-src/src/backend/miniaudio/soloud_miniaudio.cpp.s
+
+_deps/soloud-src/src/c_api/soloud_c.o: _deps/soloud-src/src/c_api/soloud_c.cpp.o
+.PHONY : _deps/soloud-src/src/c_api/soloud_c.o
+
+# target to build an object file
+_deps/soloud-src/src/c_api/soloud_c.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/c_api/soloud_c.cpp.o
+.PHONY : _deps/soloud-src/src/c_api/soloud_c.cpp.o
+
+_deps/soloud-src/src/c_api/soloud_c.i: _deps/soloud-src/src/c_api/soloud_c.cpp.i
+.PHONY : _deps/soloud-src/src/c_api/soloud_c.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/c_api/soloud_c.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/c_api/soloud_c.cpp.i
+.PHONY : _deps/soloud-src/src/c_api/soloud_c.cpp.i
+
+_deps/soloud-src/src/c_api/soloud_c.s: _deps/soloud-src/src/c_api/soloud_c.cpp.s
+.PHONY : _deps/soloud-src/src/c_api/soloud_c.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/c_api/soloud_c.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/c_api/soloud_c.cpp.s
+.PHONY : _deps/soloud-src/src/c_api/soloud_c.cpp.s
+
+_deps/soloud-src/src/core/soloud.o: _deps/soloud-src/src/core/soloud.cpp.o
+.PHONY : _deps/soloud-src/src/core/soloud.o
+
+# target to build an object file
+_deps/soloud-src/src/core/soloud.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud.cpp.o
+.PHONY : _deps/soloud-src/src/core/soloud.cpp.o
+
+_deps/soloud-src/src/core/soloud.i: _deps/soloud-src/src/core/soloud.cpp.i
+.PHONY : _deps/soloud-src/src/core/soloud.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/core/soloud.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud.cpp.i
+.PHONY : _deps/soloud-src/src/core/soloud.cpp.i
+
+_deps/soloud-src/src/core/soloud.s: _deps/soloud-src/src/core/soloud.cpp.s
+.PHONY : _deps/soloud-src/src/core/soloud.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/core/soloud.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud.cpp.s
+.PHONY : _deps/soloud-src/src/core/soloud.cpp.s
+
+_deps/soloud-src/src/core/soloud_audiosource.o: _deps/soloud-src/src/core/soloud_audiosource.cpp.o
+.PHONY : _deps/soloud-src/src/core/soloud_audiosource.o
+
+# target to build an object file
+_deps/soloud-src/src/core/soloud_audiosource.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_audiosource.cpp.o
+.PHONY : _deps/soloud-src/src/core/soloud_audiosource.cpp.o
+
+_deps/soloud-src/src/core/soloud_audiosource.i: _deps/soloud-src/src/core/soloud_audiosource.cpp.i
+.PHONY : _deps/soloud-src/src/core/soloud_audiosource.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/core/soloud_audiosource.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_audiosource.cpp.i
+.PHONY : _deps/soloud-src/src/core/soloud_audiosource.cpp.i
+
+_deps/soloud-src/src/core/soloud_audiosource.s: _deps/soloud-src/src/core/soloud_audiosource.cpp.s
+.PHONY : _deps/soloud-src/src/core/soloud_audiosource.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/core/soloud_audiosource.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_audiosource.cpp.s
+.PHONY : _deps/soloud-src/src/core/soloud_audiosource.cpp.s
+
+_deps/soloud-src/src/core/soloud_bus.o: _deps/soloud-src/src/core/soloud_bus.cpp.o
+.PHONY : _deps/soloud-src/src/core/soloud_bus.o
+
+# target to build an object file
+_deps/soloud-src/src/core/soloud_bus.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_bus.cpp.o
+.PHONY : _deps/soloud-src/src/core/soloud_bus.cpp.o
+
+_deps/soloud-src/src/core/soloud_bus.i: _deps/soloud-src/src/core/soloud_bus.cpp.i
+.PHONY : _deps/soloud-src/src/core/soloud_bus.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/core/soloud_bus.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_bus.cpp.i
+.PHONY : _deps/soloud-src/src/core/soloud_bus.cpp.i
+
+_deps/soloud-src/src/core/soloud_bus.s: _deps/soloud-src/src/core/soloud_bus.cpp.s
+.PHONY : _deps/soloud-src/src/core/soloud_bus.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/core/soloud_bus.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_bus.cpp.s
+.PHONY : _deps/soloud-src/src/core/soloud_bus.cpp.s
+
+_deps/soloud-src/src/core/soloud_core_3d.o: _deps/soloud-src/src/core/soloud_core_3d.cpp.o
+.PHONY : _deps/soloud-src/src/core/soloud_core_3d.o
+
+# target to build an object file
+_deps/soloud-src/src/core/soloud_core_3d.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_core_3d.cpp.o
+.PHONY : _deps/soloud-src/src/core/soloud_core_3d.cpp.o
+
+_deps/soloud-src/src/core/soloud_core_3d.i: _deps/soloud-src/src/core/soloud_core_3d.cpp.i
+.PHONY : _deps/soloud-src/src/core/soloud_core_3d.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/core/soloud_core_3d.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_core_3d.cpp.i
+.PHONY : _deps/soloud-src/src/core/soloud_core_3d.cpp.i
+
+_deps/soloud-src/src/core/soloud_core_3d.s: _deps/soloud-src/src/core/soloud_core_3d.cpp.s
+.PHONY : _deps/soloud-src/src/core/soloud_core_3d.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/core/soloud_core_3d.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_core_3d.cpp.s
+.PHONY : _deps/soloud-src/src/core/soloud_core_3d.cpp.s
+
+_deps/soloud-src/src/core/soloud_core_basicops.o: _deps/soloud-src/src/core/soloud_core_basicops.cpp.o
+.PHONY : _deps/soloud-src/src/core/soloud_core_basicops.o
+
+# target to build an object file
+_deps/soloud-src/src/core/soloud_core_basicops.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_core_basicops.cpp.o
+.PHONY : _deps/soloud-src/src/core/soloud_core_basicops.cpp.o
+
+_deps/soloud-src/src/core/soloud_core_basicops.i: _deps/soloud-src/src/core/soloud_core_basicops.cpp.i
+.PHONY : _deps/soloud-src/src/core/soloud_core_basicops.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/core/soloud_core_basicops.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_core_basicops.cpp.i
+.PHONY : _deps/soloud-src/src/core/soloud_core_basicops.cpp.i
+
+_deps/soloud-src/src/core/soloud_core_basicops.s: _deps/soloud-src/src/core/soloud_core_basicops.cpp.s
+.PHONY : _deps/soloud-src/src/core/soloud_core_basicops.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/core/soloud_core_basicops.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_core_basicops.cpp.s
+.PHONY : _deps/soloud-src/src/core/soloud_core_basicops.cpp.s
+
+_deps/soloud-src/src/core/soloud_core_faderops.o: _deps/soloud-src/src/core/soloud_core_faderops.cpp.o
+.PHONY : _deps/soloud-src/src/core/soloud_core_faderops.o
+
+# target to build an object file
+_deps/soloud-src/src/core/soloud_core_faderops.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_core_faderops.cpp.o
+.PHONY : _deps/soloud-src/src/core/soloud_core_faderops.cpp.o
+
+_deps/soloud-src/src/core/soloud_core_faderops.i: _deps/soloud-src/src/core/soloud_core_faderops.cpp.i
+.PHONY : _deps/soloud-src/src/core/soloud_core_faderops.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/core/soloud_core_faderops.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_core_faderops.cpp.i
+.PHONY : _deps/soloud-src/src/core/soloud_core_faderops.cpp.i
+
+_deps/soloud-src/src/core/soloud_core_faderops.s: _deps/soloud-src/src/core/soloud_core_faderops.cpp.s
+.PHONY : _deps/soloud-src/src/core/soloud_core_faderops.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/core/soloud_core_faderops.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_core_faderops.cpp.s
+.PHONY : _deps/soloud-src/src/core/soloud_core_faderops.cpp.s
+
+_deps/soloud-src/src/core/soloud_core_filterops.o: _deps/soloud-src/src/core/soloud_core_filterops.cpp.o
+.PHONY : _deps/soloud-src/src/core/soloud_core_filterops.o
+
+# target to build an object file
+_deps/soloud-src/src/core/soloud_core_filterops.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_core_filterops.cpp.o
+.PHONY : _deps/soloud-src/src/core/soloud_core_filterops.cpp.o
+
+_deps/soloud-src/src/core/soloud_core_filterops.i: _deps/soloud-src/src/core/soloud_core_filterops.cpp.i
+.PHONY : _deps/soloud-src/src/core/soloud_core_filterops.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/core/soloud_core_filterops.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_core_filterops.cpp.i
+.PHONY : _deps/soloud-src/src/core/soloud_core_filterops.cpp.i
+
+_deps/soloud-src/src/core/soloud_core_filterops.s: _deps/soloud-src/src/core/soloud_core_filterops.cpp.s
+.PHONY : _deps/soloud-src/src/core/soloud_core_filterops.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/core/soloud_core_filterops.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_core_filterops.cpp.s
+.PHONY : _deps/soloud-src/src/core/soloud_core_filterops.cpp.s
+
+_deps/soloud-src/src/core/soloud_core_getters.o: _deps/soloud-src/src/core/soloud_core_getters.cpp.o
+.PHONY : _deps/soloud-src/src/core/soloud_core_getters.o
+
+# target to build an object file
+_deps/soloud-src/src/core/soloud_core_getters.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_core_getters.cpp.o
+.PHONY : _deps/soloud-src/src/core/soloud_core_getters.cpp.o
+
+_deps/soloud-src/src/core/soloud_core_getters.i: _deps/soloud-src/src/core/soloud_core_getters.cpp.i
+.PHONY : _deps/soloud-src/src/core/soloud_core_getters.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/core/soloud_core_getters.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_core_getters.cpp.i
+.PHONY : _deps/soloud-src/src/core/soloud_core_getters.cpp.i
+
+_deps/soloud-src/src/core/soloud_core_getters.s: _deps/soloud-src/src/core/soloud_core_getters.cpp.s
+.PHONY : _deps/soloud-src/src/core/soloud_core_getters.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/core/soloud_core_getters.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_core_getters.cpp.s
+.PHONY : _deps/soloud-src/src/core/soloud_core_getters.cpp.s
+
+_deps/soloud-src/src/core/soloud_core_setters.o: _deps/soloud-src/src/core/soloud_core_setters.cpp.o
+.PHONY : _deps/soloud-src/src/core/soloud_core_setters.o
+
+# target to build an object file
+_deps/soloud-src/src/core/soloud_core_setters.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_core_setters.cpp.o
+.PHONY : _deps/soloud-src/src/core/soloud_core_setters.cpp.o
+
+_deps/soloud-src/src/core/soloud_core_setters.i: _deps/soloud-src/src/core/soloud_core_setters.cpp.i
+.PHONY : _deps/soloud-src/src/core/soloud_core_setters.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/core/soloud_core_setters.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_core_setters.cpp.i
+.PHONY : _deps/soloud-src/src/core/soloud_core_setters.cpp.i
+
+_deps/soloud-src/src/core/soloud_core_setters.s: _deps/soloud-src/src/core/soloud_core_setters.cpp.s
+.PHONY : _deps/soloud-src/src/core/soloud_core_setters.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/core/soloud_core_setters.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_core_setters.cpp.s
+.PHONY : _deps/soloud-src/src/core/soloud_core_setters.cpp.s
+
+_deps/soloud-src/src/core/soloud_core_voicegroup.o: _deps/soloud-src/src/core/soloud_core_voicegroup.cpp.o
+.PHONY : _deps/soloud-src/src/core/soloud_core_voicegroup.o
+
+# target to build an object file
+_deps/soloud-src/src/core/soloud_core_voicegroup.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_core_voicegroup.cpp.o
+.PHONY : _deps/soloud-src/src/core/soloud_core_voicegroup.cpp.o
+
+_deps/soloud-src/src/core/soloud_core_voicegroup.i: _deps/soloud-src/src/core/soloud_core_voicegroup.cpp.i
+.PHONY : _deps/soloud-src/src/core/soloud_core_voicegroup.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/core/soloud_core_voicegroup.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_core_voicegroup.cpp.i
+.PHONY : _deps/soloud-src/src/core/soloud_core_voicegroup.cpp.i
+
+_deps/soloud-src/src/core/soloud_core_voicegroup.s: _deps/soloud-src/src/core/soloud_core_voicegroup.cpp.s
+.PHONY : _deps/soloud-src/src/core/soloud_core_voicegroup.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/core/soloud_core_voicegroup.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_core_voicegroup.cpp.s
+.PHONY : _deps/soloud-src/src/core/soloud_core_voicegroup.cpp.s
+
+_deps/soloud-src/src/core/soloud_core_voiceops.o: _deps/soloud-src/src/core/soloud_core_voiceops.cpp.o
+.PHONY : _deps/soloud-src/src/core/soloud_core_voiceops.o
+
+# target to build an object file
+_deps/soloud-src/src/core/soloud_core_voiceops.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_core_voiceops.cpp.o
+.PHONY : _deps/soloud-src/src/core/soloud_core_voiceops.cpp.o
+
+_deps/soloud-src/src/core/soloud_core_voiceops.i: _deps/soloud-src/src/core/soloud_core_voiceops.cpp.i
+.PHONY : _deps/soloud-src/src/core/soloud_core_voiceops.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/core/soloud_core_voiceops.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_core_voiceops.cpp.i
+.PHONY : _deps/soloud-src/src/core/soloud_core_voiceops.cpp.i
+
+_deps/soloud-src/src/core/soloud_core_voiceops.s: _deps/soloud-src/src/core/soloud_core_voiceops.cpp.s
+.PHONY : _deps/soloud-src/src/core/soloud_core_voiceops.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/core/soloud_core_voiceops.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_core_voiceops.cpp.s
+.PHONY : _deps/soloud-src/src/core/soloud_core_voiceops.cpp.s
+
+_deps/soloud-src/src/core/soloud_fader.o: _deps/soloud-src/src/core/soloud_fader.cpp.o
+.PHONY : _deps/soloud-src/src/core/soloud_fader.o
+
+# target to build an object file
+_deps/soloud-src/src/core/soloud_fader.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_fader.cpp.o
+.PHONY : _deps/soloud-src/src/core/soloud_fader.cpp.o
+
+_deps/soloud-src/src/core/soloud_fader.i: _deps/soloud-src/src/core/soloud_fader.cpp.i
+.PHONY : _deps/soloud-src/src/core/soloud_fader.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/core/soloud_fader.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_fader.cpp.i
+.PHONY : _deps/soloud-src/src/core/soloud_fader.cpp.i
+
+_deps/soloud-src/src/core/soloud_fader.s: _deps/soloud-src/src/core/soloud_fader.cpp.s
+.PHONY : _deps/soloud-src/src/core/soloud_fader.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/core/soloud_fader.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_fader.cpp.s
+.PHONY : _deps/soloud-src/src/core/soloud_fader.cpp.s
+
+_deps/soloud-src/src/core/soloud_fft.o: _deps/soloud-src/src/core/soloud_fft.cpp.o
+.PHONY : _deps/soloud-src/src/core/soloud_fft.o
+
+# target to build an object file
+_deps/soloud-src/src/core/soloud_fft.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_fft.cpp.o
+.PHONY : _deps/soloud-src/src/core/soloud_fft.cpp.o
+
+_deps/soloud-src/src/core/soloud_fft.i: _deps/soloud-src/src/core/soloud_fft.cpp.i
+.PHONY : _deps/soloud-src/src/core/soloud_fft.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/core/soloud_fft.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_fft.cpp.i
+.PHONY : _deps/soloud-src/src/core/soloud_fft.cpp.i
+
+_deps/soloud-src/src/core/soloud_fft.s: _deps/soloud-src/src/core/soloud_fft.cpp.s
+.PHONY : _deps/soloud-src/src/core/soloud_fft.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/core/soloud_fft.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_fft.cpp.s
+.PHONY : _deps/soloud-src/src/core/soloud_fft.cpp.s
+
+_deps/soloud-src/src/core/soloud_fft_lut.o: _deps/soloud-src/src/core/soloud_fft_lut.cpp.o
+.PHONY : _deps/soloud-src/src/core/soloud_fft_lut.o
+
+# target to build an object file
+_deps/soloud-src/src/core/soloud_fft_lut.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_fft_lut.cpp.o
+.PHONY : _deps/soloud-src/src/core/soloud_fft_lut.cpp.o
+
+_deps/soloud-src/src/core/soloud_fft_lut.i: _deps/soloud-src/src/core/soloud_fft_lut.cpp.i
+.PHONY : _deps/soloud-src/src/core/soloud_fft_lut.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/core/soloud_fft_lut.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_fft_lut.cpp.i
+.PHONY : _deps/soloud-src/src/core/soloud_fft_lut.cpp.i
+
+_deps/soloud-src/src/core/soloud_fft_lut.s: _deps/soloud-src/src/core/soloud_fft_lut.cpp.s
+.PHONY : _deps/soloud-src/src/core/soloud_fft_lut.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/core/soloud_fft_lut.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_fft_lut.cpp.s
+.PHONY : _deps/soloud-src/src/core/soloud_fft_lut.cpp.s
+
+_deps/soloud-src/src/core/soloud_file.o: _deps/soloud-src/src/core/soloud_file.cpp.o
+.PHONY : _deps/soloud-src/src/core/soloud_file.o
+
+# target to build an object file
+_deps/soloud-src/src/core/soloud_file.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_file.cpp.o
+.PHONY : _deps/soloud-src/src/core/soloud_file.cpp.o
+
+_deps/soloud-src/src/core/soloud_file.i: _deps/soloud-src/src/core/soloud_file.cpp.i
+.PHONY : _deps/soloud-src/src/core/soloud_file.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/core/soloud_file.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_file.cpp.i
+.PHONY : _deps/soloud-src/src/core/soloud_file.cpp.i
+
+_deps/soloud-src/src/core/soloud_file.s: _deps/soloud-src/src/core/soloud_file.cpp.s
+.PHONY : _deps/soloud-src/src/core/soloud_file.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/core/soloud_file.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_file.cpp.s
+.PHONY : _deps/soloud-src/src/core/soloud_file.cpp.s
+
+_deps/soloud-src/src/core/soloud_filter.o: _deps/soloud-src/src/core/soloud_filter.cpp.o
+.PHONY : _deps/soloud-src/src/core/soloud_filter.o
+
+# target to build an object file
+_deps/soloud-src/src/core/soloud_filter.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_filter.cpp.o
+.PHONY : _deps/soloud-src/src/core/soloud_filter.cpp.o
+
+_deps/soloud-src/src/core/soloud_filter.i: _deps/soloud-src/src/core/soloud_filter.cpp.i
+.PHONY : _deps/soloud-src/src/core/soloud_filter.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/core/soloud_filter.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_filter.cpp.i
+.PHONY : _deps/soloud-src/src/core/soloud_filter.cpp.i
+
+_deps/soloud-src/src/core/soloud_filter.s: _deps/soloud-src/src/core/soloud_filter.cpp.s
+.PHONY : _deps/soloud-src/src/core/soloud_filter.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/core/soloud_filter.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_filter.cpp.s
+.PHONY : _deps/soloud-src/src/core/soloud_filter.cpp.s
+
+_deps/soloud-src/src/core/soloud_misc.o: _deps/soloud-src/src/core/soloud_misc.cpp.o
+.PHONY : _deps/soloud-src/src/core/soloud_misc.o
+
+# target to build an object file
+_deps/soloud-src/src/core/soloud_misc.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_misc.cpp.o
+.PHONY : _deps/soloud-src/src/core/soloud_misc.cpp.o
+
+_deps/soloud-src/src/core/soloud_misc.i: _deps/soloud-src/src/core/soloud_misc.cpp.i
+.PHONY : _deps/soloud-src/src/core/soloud_misc.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/core/soloud_misc.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_misc.cpp.i
+.PHONY : _deps/soloud-src/src/core/soloud_misc.cpp.i
+
+_deps/soloud-src/src/core/soloud_misc.s: _deps/soloud-src/src/core/soloud_misc.cpp.s
+.PHONY : _deps/soloud-src/src/core/soloud_misc.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/core/soloud_misc.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_misc.cpp.s
+.PHONY : _deps/soloud-src/src/core/soloud_misc.cpp.s
+
+_deps/soloud-src/src/core/soloud_queue.o: _deps/soloud-src/src/core/soloud_queue.cpp.o
+.PHONY : _deps/soloud-src/src/core/soloud_queue.o
+
+# target to build an object file
+_deps/soloud-src/src/core/soloud_queue.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_queue.cpp.o
+.PHONY : _deps/soloud-src/src/core/soloud_queue.cpp.o
+
+_deps/soloud-src/src/core/soloud_queue.i: _deps/soloud-src/src/core/soloud_queue.cpp.i
+.PHONY : _deps/soloud-src/src/core/soloud_queue.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/core/soloud_queue.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_queue.cpp.i
+.PHONY : _deps/soloud-src/src/core/soloud_queue.cpp.i
+
+_deps/soloud-src/src/core/soloud_queue.s: _deps/soloud-src/src/core/soloud_queue.cpp.s
+.PHONY : _deps/soloud-src/src/core/soloud_queue.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/core/soloud_queue.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_queue.cpp.s
+.PHONY : _deps/soloud-src/src/core/soloud_queue.cpp.s
+
+_deps/soloud-src/src/core/soloud_thread.o: _deps/soloud-src/src/core/soloud_thread.cpp.o
+.PHONY : _deps/soloud-src/src/core/soloud_thread.o
+
+# target to build an object file
+_deps/soloud-src/src/core/soloud_thread.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_thread.cpp.o
+.PHONY : _deps/soloud-src/src/core/soloud_thread.cpp.o
+
+_deps/soloud-src/src/core/soloud_thread.i: _deps/soloud-src/src/core/soloud_thread.cpp.i
+.PHONY : _deps/soloud-src/src/core/soloud_thread.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/core/soloud_thread.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_thread.cpp.i
+.PHONY : _deps/soloud-src/src/core/soloud_thread.cpp.i
+
+_deps/soloud-src/src/core/soloud_thread.s: _deps/soloud-src/src/core/soloud_thread.cpp.s
+.PHONY : _deps/soloud-src/src/core/soloud_thread.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/core/soloud_thread.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/core/soloud_thread.cpp.s
+.PHONY : _deps/soloud-src/src/core/soloud_thread.cpp.s
+
+_deps/soloud-src/src/filter/soloud_bassboostfilter.o: _deps/soloud-src/src/filter/soloud_bassboostfilter.cpp.o
+.PHONY : _deps/soloud-src/src/filter/soloud_bassboostfilter.o
+
+# target to build an object file
+_deps/soloud-src/src/filter/soloud_bassboostfilter.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/filter/soloud_bassboostfilter.cpp.o
+.PHONY : _deps/soloud-src/src/filter/soloud_bassboostfilter.cpp.o
+
+_deps/soloud-src/src/filter/soloud_bassboostfilter.i: _deps/soloud-src/src/filter/soloud_bassboostfilter.cpp.i
+.PHONY : _deps/soloud-src/src/filter/soloud_bassboostfilter.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/filter/soloud_bassboostfilter.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/filter/soloud_bassboostfilter.cpp.i
+.PHONY : _deps/soloud-src/src/filter/soloud_bassboostfilter.cpp.i
+
+_deps/soloud-src/src/filter/soloud_bassboostfilter.s: _deps/soloud-src/src/filter/soloud_bassboostfilter.cpp.s
+.PHONY : _deps/soloud-src/src/filter/soloud_bassboostfilter.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/filter/soloud_bassboostfilter.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/filter/soloud_bassboostfilter.cpp.s
+.PHONY : _deps/soloud-src/src/filter/soloud_bassboostfilter.cpp.s
+
+_deps/soloud-src/src/filter/soloud_biquadresonantfilter.o: _deps/soloud-src/src/filter/soloud_biquadresonantfilter.cpp.o
+.PHONY : _deps/soloud-src/src/filter/soloud_biquadresonantfilter.o
+
+# target to build an object file
+_deps/soloud-src/src/filter/soloud_biquadresonantfilter.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/filter/soloud_biquadresonantfilter.cpp.o
+.PHONY : _deps/soloud-src/src/filter/soloud_biquadresonantfilter.cpp.o
+
+_deps/soloud-src/src/filter/soloud_biquadresonantfilter.i: _deps/soloud-src/src/filter/soloud_biquadresonantfilter.cpp.i
+.PHONY : _deps/soloud-src/src/filter/soloud_biquadresonantfilter.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/filter/soloud_biquadresonantfilter.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/filter/soloud_biquadresonantfilter.cpp.i
+.PHONY : _deps/soloud-src/src/filter/soloud_biquadresonantfilter.cpp.i
+
+_deps/soloud-src/src/filter/soloud_biquadresonantfilter.s: _deps/soloud-src/src/filter/soloud_biquadresonantfilter.cpp.s
+.PHONY : _deps/soloud-src/src/filter/soloud_biquadresonantfilter.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/filter/soloud_biquadresonantfilter.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/filter/soloud_biquadresonantfilter.cpp.s
+.PHONY : _deps/soloud-src/src/filter/soloud_biquadresonantfilter.cpp.s
+
+_deps/soloud-src/src/filter/soloud_dcremovalfilter.o: _deps/soloud-src/src/filter/soloud_dcremovalfilter.cpp.o
+.PHONY : _deps/soloud-src/src/filter/soloud_dcremovalfilter.o
+
+# target to build an object file
+_deps/soloud-src/src/filter/soloud_dcremovalfilter.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/filter/soloud_dcremovalfilter.cpp.o
+.PHONY : _deps/soloud-src/src/filter/soloud_dcremovalfilter.cpp.o
+
+_deps/soloud-src/src/filter/soloud_dcremovalfilter.i: _deps/soloud-src/src/filter/soloud_dcremovalfilter.cpp.i
+.PHONY : _deps/soloud-src/src/filter/soloud_dcremovalfilter.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/filter/soloud_dcremovalfilter.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/filter/soloud_dcremovalfilter.cpp.i
+.PHONY : _deps/soloud-src/src/filter/soloud_dcremovalfilter.cpp.i
+
+_deps/soloud-src/src/filter/soloud_dcremovalfilter.s: _deps/soloud-src/src/filter/soloud_dcremovalfilter.cpp.s
+.PHONY : _deps/soloud-src/src/filter/soloud_dcremovalfilter.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/filter/soloud_dcremovalfilter.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/filter/soloud_dcremovalfilter.cpp.s
+.PHONY : _deps/soloud-src/src/filter/soloud_dcremovalfilter.cpp.s
+
+_deps/soloud-src/src/filter/soloud_duckfilter.o: _deps/soloud-src/src/filter/soloud_duckfilter.cpp.o
+.PHONY : _deps/soloud-src/src/filter/soloud_duckfilter.o
+
+# target to build an object file
+_deps/soloud-src/src/filter/soloud_duckfilter.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/filter/soloud_duckfilter.cpp.o
+.PHONY : _deps/soloud-src/src/filter/soloud_duckfilter.cpp.o
+
+_deps/soloud-src/src/filter/soloud_duckfilter.i: _deps/soloud-src/src/filter/soloud_duckfilter.cpp.i
+.PHONY : _deps/soloud-src/src/filter/soloud_duckfilter.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/filter/soloud_duckfilter.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/filter/soloud_duckfilter.cpp.i
+.PHONY : _deps/soloud-src/src/filter/soloud_duckfilter.cpp.i
+
+_deps/soloud-src/src/filter/soloud_duckfilter.s: _deps/soloud-src/src/filter/soloud_duckfilter.cpp.s
+.PHONY : _deps/soloud-src/src/filter/soloud_duckfilter.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/filter/soloud_duckfilter.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/filter/soloud_duckfilter.cpp.s
+.PHONY : _deps/soloud-src/src/filter/soloud_duckfilter.cpp.s
+
+_deps/soloud-src/src/filter/soloud_echofilter.o: _deps/soloud-src/src/filter/soloud_echofilter.cpp.o
+.PHONY : _deps/soloud-src/src/filter/soloud_echofilter.o
+
+# target to build an object file
+_deps/soloud-src/src/filter/soloud_echofilter.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/filter/soloud_echofilter.cpp.o
+.PHONY : _deps/soloud-src/src/filter/soloud_echofilter.cpp.o
+
+_deps/soloud-src/src/filter/soloud_echofilter.i: _deps/soloud-src/src/filter/soloud_echofilter.cpp.i
+.PHONY : _deps/soloud-src/src/filter/soloud_echofilter.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/filter/soloud_echofilter.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/filter/soloud_echofilter.cpp.i
+.PHONY : _deps/soloud-src/src/filter/soloud_echofilter.cpp.i
+
+_deps/soloud-src/src/filter/soloud_echofilter.s: _deps/soloud-src/src/filter/soloud_echofilter.cpp.s
+.PHONY : _deps/soloud-src/src/filter/soloud_echofilter.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/filter/soloud_echofilter.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/filter/soloud_echofilter.cpp.s
+.PHONY : _deps/soloud-src/src/filter/soloud_echofilter.cpp.s
+
+_deps/soloud-src/src/filter/soloud_eqfilter.o: _deps/soloud-src/src/filter/soloud_eqfilter.cpp.o
+.PHONY : _deps/soloud-src/src/filter/soloud_eqfilter.o
+
+# target to build an object file
+_deps/soloud-src/src/filter/soloud_eqfilter.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/filter/soloud_eqfilter.cpp.o
+.PHONY : _deps/soloud-src/src/filter/soloud_eqfilter.cpp.o
+
+_deps/soloud-src/src/filter/soloud_eqfilter.i: _deps/soloud-src/src/filter/soloud_eqfilter.cpp.i
+.PHONY : _deps/soloud-src/src/filter/soloud_eqfilter.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/filter/soloud_eqfilter.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/filter/soloud_eqfilter.cpp.i
+.PHONY : _deps/soloud-src/src/filter/soloud_eqfilter.cpp.i
+
+_deps/soloud-src/src/filter/soloud_eqfilter.s: _deps/soloud-src/src/filter/soloud_eqfilter.cpp.s
+.PHONY : _deps/soloud-src/src/filter/soloud_eqfilter.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/filter/soloud_eqfilter.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/filter/soloud_eqfilter.cpp.s
+.PHONY : _deps/soloud-src/src/filter/soloud_eqfilter.cpp.s
+
+_deps/soloud-src/src/filter/soloud_fftfilter.o: _deps/soloud-src/src/filter/soloud_fftfilter.cpp.o
+.PHONY : _deps/soloud-src/src/filter/soloud_fftfilter.o
+
+# target to build an object file
+_deps/soloud-src/src/filter/soloud_fftfilter.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/filter/soloud_fftfilter.cpp.o
+.PHONY : _deps/soloud-src/src/filter/soloud_fftfilter.cpp.o
+
+_deps/soloud-src/src/filter/soloud_fftfilter.i: _deps/soloud-src/src/filter/soloud_fftfilter.cpp.i
+.PHONY : _deps/soloud-src/src/filter/soloud_fftfilter.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/filter/soloud_fftfilter.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/filter/soloud_fftfilter.cpp.i
+.PHONY : _deps/soloud-src/src/filter/soloud_fftfilter.cpp.i
+
+_deps/soloud-src/src/filter/soloud_fftfilter.s: _deps/soloud-src/src/filter/soloud_fftfilter.cpp.s
+.PHONY : _deps/soloud-src/src/filter/soloud_fftfilter.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/filter/soloud_fftfilter.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/filter/soloud_fftfilter.cpp.s
+.PHONY : _deps/soloud-src/src/filter/soloud_fftfilter.cpp.s
+
+_deps/soloud-src/src/filter/soloud_flangerfilter.o: _deps/soloud-src/src/filter/soloud_flangerfilter.cpp.o
+.PHONY : _deps/soloud-src/src/filter/soloud_flangerfilter.o
+
+# target to build an object file
+_deps/soloud-src/src/filter/soloud_flangerfilter.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/filter/soloud_flangerfilter.cpp.o
+.PHONY : _deps/soloud-src/src/filter/soloud_flangerfilter.cpp.o
+
+_deps/soloud-src/src/filter/soloud_flangerfilter.i: _deps/soloud-src/src/filter/soloud_flangerfilter.cpp.i
+.PHONY : _deps/soloud-src/src/filter/soloud_flangerfilter.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/filter/soloud_flangerfilter.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/filter/soloud_flangerfilter.cpp.i
+.PHONY : _deps/soloud-src/src/filter/soloud_flangerfilter.cpp.i
+
+_deps/soloud-src/src/filter/soloud_flangerfilter.s: _deps/soloud-src/src/filter/soloud_flangerfilter.cpp.s
+.PHONY : _deps/soloud-src/src/filter/soloud_flangerfilter.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/filter/soloud_flangerfilter.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/filter/soloud_flangerfilter.cpp.s
+.PHONY : _deps/soloud-src/src/filter/soloud_flangerfilter.cpp.s
+
+_deps/soloud-src/src/filter/soloud_freeverbfilter.o: _deps/soloud-src/src/filter/soloud_freeverbfilter.cpp.o
+.PHONY : _deps/soloud-src/src/filter/soloud_freeverbfilter.o
+
+# target to build an object file
+_deps/soloud-src/src/filter/soloud_freeverbfilter.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/filter/soloud_freeverbfilter.cpp.o
+.PHONY : _deps/soloud-src/src/filter/soloud_freeverbfilter.cpp.o
+
+_deps/soloud-src/src/filter/soloud_freeverbfilter.i: _deps/soloud-src/src/filter/soloud_freeverbfilter.cpp.i
+.PHONY : _deps/soloud-src/src/filter/soloud_freeverbfilter.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/filter/soloud_freeverbfilter.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/filter/soloud_freeverbfilter.cpp.i
+.PHONY : _deps/soloud-src/src/filter/soloud_freeverbfilter.cpp.i
+
+_deps/soloud-src/src/filter/soloud_freeverbfilter.s: _deps/soloud-src/src/filter/soloud_freeverbfilter.cpp.s
+.PHONY : _deps/soloud-src/src/filter/soloud_freeverbfilter.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/filter/soloud_freeverbfilter.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/filter/soloud_freeverbfilter.cpp.s
+.PHONY : _deps/soloud-src/src/filter/soloud_freeverbfilter.cpp.s
+
+_deps/soloud-src/src/filter/soloud_lofifilter.o: _deps/soloud-src/src/filter/soloud_lofifilter.cpp.o
+.PHONY : _deps/soloud-src/src/filter/soloud_lofifilter.o
+
+# target to build an object file
+_deps/soloud-src/src/filter/soloud_lofifilter.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/filter/soloud_lofifilter.cpp.o
+.PHONY : _deps/soloud-src/src/filter/soloud_lofifilter.cpp.o
+
+_deps/soloud-src/src/filter/soloud_lofifilter.i: _deps/soloud-src/src/filter/soloud_lofifilter.cpp.i
+.PHONY : _deps/soloud-src/src/filter/soloud_lofifilter.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/filter/soloud_lofifilter.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/filter/soloud_lofifilter.cpp.i
+.PHONY : _deps/soloud-src/src/filter/soloud_lofifilter.cpp.i
+
+_deps/soloud-src/src/filter/soloud_lofifilter.s: _deps/soloud-src/src/filter/soloud_lofifilter.cpp.s
+.PHONY : _deps/soloud-src/src/filter/soloud_lofifilter.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/filter/soloud_lofifilter.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/filter/soloud_lofifilter.cpp.s
+.PHONY : _deps/soloud-src/src/filter/soloud_lofifilter.cpp.s
+
+_deps/soloud-src/src/filter/soloud_robotizefilter.o: _deps/soloud-src/src/filter/soloud_robotizefilter.cpp.o
+.PHONY : _deps/soloud-src/src/filter/soloud_robotizefilter.o
+
+# target to build an object file
+_deps/soloud-src/src/filter/soloud_robotizefilter.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/filter/soloud_robotizefilter.cpp.o
+.PHONY : _deps/soloud-src/src/filter/soloud_robotizefilter.cpp.o
+
+_deps/soloud-src/src/filter/soloud_robotizefilter.i: _deps/soloud-src/src/filter/soloud_robotizefilter.cpp.i
+.PHONY : _deps/soloud-src/src/filter/soloud_robotizefilter.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/filter/soloud_robotizefilter.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/filter/soloud_robotizefilter.cpp.i
+.PHONY : _deps/soloud-src/src/filter/soloud_robotizefilter.cpp.i
+
+_deps/soloud-src/src/filter/soloud_robotizefilter.s: _deps/soloud-src/src/filter/soloud_robotizefilter.cpp.s
+.PHONY : _deps/soloud-src/src/filter/soloud_robotizefilter.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/filter/soloud_robotizefilter.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/filter/soloud_robotizefilter.cpp.s
+.PHONY : _deps/soloud-src/src/filter/soloud_robotizefilter.cpp.s
+
+_deps/soloud-src/src/filter/soloud_waveshaperfilter.o: _deps/soloud-src/src/filter/soloud_waveshaperfilter.cpp.o
+.PHONY : _deps/soloud-src/src/filter/soloud_waveshaperfilter.o
+
+# target to build an object file
+_deps/soloud-src/src/filter/soloud_waveshaperfilter.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/filter/soloud_waveshaperfilter.cpp.o
+.PHONY : _deps/soloud-src/src/filter/soloud_waveshaperfilter.cpp.o
+
+_deps/soloud-src/src/filter/soloud_waveshaperfilter.i: _deps/soloud-src/src/filter/soloud_waveshaperfilter.cpp.i
+.PHONY : _deps/soloud-src/src/filter/soloud_waveshaperfilter.i
+
+# target to preprocess a source file
+_deps/soloud-src/src/filter/soloud_waveshaperfilter.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/filter/soloud_waveshaperfilter.cpp.i
+.PHONY : _deps/soloud-src/src/filter/soloud_waveshaperfilter.cpp.i
+
+_deps/soloud-src/src/filter/soloud_waveshaperfilter.s: _deps/soloud-src/src/filter/soloud_waveshaperfilter.cpp.s
+.PHONY : _deps/soloud-src/src/filter/soloud_waveshaperfilter.s
+
+# target to generate assembly for a file
+_deps/soloud-src/src/filter/soloud_waveshaperfilter.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/soloud_lib.dir/build.make CMakeFiles/soloud_lib.dir/_deps/soloud-src/src/filter/soloud_waveshaperfilter.cpp.s
+.PHONY : _deps/soloud-src/src/filter/soloud_waveshaperfilter.cpp.s
+
 src/CityGenerator.o: src/CityGenerator.cpp.o
 .PHONY : src/CityGenerator.o
 
@@ -310,6 +1691,30 @@ src/Renderer.s: src/Renderer.cpp.s
 src/Renderer.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/procedural_city.dir/build.make CMakeFiles/procedural_city.dir/src/Renderer.cpp.s
 .PHONY : src/Renderer.cpp.s
+
+src/RendererAudio.o: src/RendererAudio.cpp.o
+.PHONY : src/RendererAudio.o
+
+# target to build an object file
+src/RendererAudio.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/procedural_city.dir/build.make CMakeFiles/procedural_city.dir/src/RendererAudio.cpp.o
+.PHONY : src/RendererAudio.cpp.o
+
+src/RendererAudio.i: src/RendererAudio.cpp.i
+.PHONY : src/RendererAudio.i
+
+# target to preprocess a source file
+src/RendererAudio.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/procedural_city.dir/build.make CMakeFiles/procedural_city.dir/src/RendererAudio.cpp.i
+.PHONY : src/RendererAudio.cpp.i
+
+src/RendererAudio.s: src/RendererAudio.cpp.s
+.PHONY : src/RendererAudio.s
+
+# target to generate assembly for a file
+src/RendererAudio.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/procedural_city.dir/build.make CMakeFiles/procedural_city.dir/src/RendererAudio.cpp.s
+.PHONY : src/RendererAudio.cpp.s
 
 src/RendererCamera.o: src/RendererCamera.cpp.o
 .PHONY : src/RendererCamera.o
@@ -430,6 +1835,30 @@ src/RendererPostProcess.s: src/RendererPostProcess.cpp.s
 src/RendererPostProcess.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/procedural_city.dir/build.make CMakeFiles/procedural_city.dir/src/RendererPostProcess.cpp.s
 .PHONY : src/RendererPostProcess.cpp.s
+
+src/RendererRain.o: src/RendererRain.cpp.o
+.PHONY : src/RendererRain.o
+
+# target to build an object file
+src/RendererRain.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/procedural_city.dir/build.make CMakeFiles/procedural_city.dir/src/RendererRain.cpp.o
+.PHONY : src/RendererRain.cpp.o
+
+src/RendererRain.i: src/RendererRain.cpp.i
+.PHONY : src/RendererRain.i
+
+# target to preprocess a source file
+src/RendererRain.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/procedural_city.dir/build.make CMakeFiles/procedural_city.dir/src/RendererRain.cpp.i
+.PHONY : src/RendererRain.cpp.i
+
+src/RendererRain.s: src/RendererRain.cpp.s
+.PHONY : src/RendererRain.s
+
+# target to generate assembly for a file
+src/RendererRain.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/procedural_city.dir/build.make CMakeFiles/procedural_city.dir/src/RendererRain.cpp.s
+.PHONY : src/RendererRain.cpp.s
 
 src/RendererResources.o: src/RendererResources.cpp.o
 .PHONY : src/RendererResources.o
@@ -665,6 +2094,178 @@ help:
 	@echo "... glfw"
 	@echo "... glm"
 	@echo "... procedural_city"
+	@echo "... soloud_lib"
+	@echo "... _deps/soloud-src/src/audiosource/ay/chipplayer.o"
+	@echo "... _deps/soloud-src/src/audiosource/ay/chipplayer.i"
+	@echo "... _deps/soloud-src/src/audiosource/ay/chipplayer.s"
+	@echo "... _deps/soloud-src/src/audiosource/ay/sndbuffer.o"
+	@echo "... _deps/soloud-src/src/audiosource/ay/sndbuffer.i"
+	@echo "... _deps/soloud-src/src/audiosource/ay/sndbuffer.s"
+	@echo "... _deps/soloud-src/src/audiosource/ay/sndchip.o"
+	@echo "... _deps/soloud-src/src/audiosource/ay/sndchip.i"
+	@echo "... _deps/soloud-src/src/audiosource/ay/sndchip.s"
+	@echo "... _deps/soloud-src/src/audiosource/ay/sndrender.o"
+	@echo "... _deps/soloud-src/src/audiosource/ay/sndrender.i"
+	@echo "... _deps/soloud-src/src/audiosource/ay/sndrender.s"
+	@echo "... _deps/soloud-src/src/audiosource/ay/soloud_ay.o"
+	@echo "... _deps/soloud-src/src/audiosource/ay/soloud_ay.i"
+	@echo "... _deps/soloud-src/src/audiosource/ay/soloud_ay.s"
+	@echo "... _deps/soloud-src/src/audiosource/monotone/soloud_monotone.o"
+	@echo "... _deps/soloud-src/src/audiosource/monotone/soloud_monotone.i"
+	@echo "... _deps/soloud-src/src/audiosource/monotone/soloud_monotone.s"
+	@echo "... _deps/soloud-src/src/audiosource/noise/soloud_noise.o"
+	@echo "... _deps/soloud-src/src/audiosource/noise/soloud_noise.i"
+	@echo "... _deps/soloud-src/src/audiosource/noise/soloud_noise.s"
+	@echo "... _deps/soloud-src/src/audiosource/openmpt/soloud_openmpt.o"
+	@echo "... _deps/soloud-src/src/audiosource/openmpt/soloud_openmpt.i"
+	@echo "... _deps/soloud-src/src/audiosource/openmpt/soloud_openmpt.s"
+	@echo "... _deps/soloud-src/src/audiosource/openmpt/soloud_openmpt_dll.o"
+	@echo "... _deps/soloud-src/src/audiosource/openmpt/soloud_openmpt_dll.i"
+	@echo "... _deps/soloud-src/src/audiosource/openmpt/soloud_openmpt_dll.s"
+	@echo "... _deps/soloud-src/src/audiosource/sfxr/soloud_sfxr.o"
+	@echo "... _deps/soloud-src/src/audiosource/sfxr/soloud_sfxr.i"
+	@echo "... _deps/soloud-src/src/audiosource/sfxr/soloud_sfxr.s"
+	@echo "... _deps/soloud-src/src/audiosource/speech/darray.o"
+	@echo "... _deps/soloud-src/src/audiosource/speech/darray.i"
+	@echo "... _deps/soloud-src/src/audiosource/speech/darray.s"
+	@echo "... _deps/soloud-src/src/audiosource/speech/klatt.o"
+	@echo "... _deps/soloud-src/src/audiosource/speech/klatt.i"
+	@echo "... _deps/soloud-src/src/audiosource/speech/klatt.s"
+	@echo "... _deps/soloud-src/src/audiosource/speech/resonator.o"
+	@echo "... _deps/soloud-src/src/audiosource/speech/resonator.i"
+	@echo "... _deps/soloud-src/src/audiosource/speech/resonator.s"
+	@echo "... _deps/soloud-src/src/audiosource/speech/soloud_speech.o"
+	@echo "... _deps/soloud-src/src/audiosource/speech/soloud_speech.i"
+	@echo "... _deps/soloud-src/src/audiosource/speech/soloud_speech.s"
+	@echo "... _deps/soloud-src/src/audiosource/speech/tts.o"
+	@echo "... _deps/soloud-src/src/audiosource/speech/tts.i"
+	@echo "... _deps/soloud-src/src/audiosource/speech/tts.s"
+	@echo "... _deps/soloud-src/src/audiosource/tedsid/sid.o"
+	@echo "... _deps/soloud-src/src/audiosource/tedsid/sid.i"
+	@echo "... _deps/soloud-src/src/audiosource/tedsid/sid.s"
+	@echo "... _deps/soloud-src/src/audiosource/tedsid/soloud_tedsid.o"
+	@echo "... _deps/soloud-src/src/audiosource/tedsid/soloud_tedsid.i"
+	@echo "... _deps/soloud-src/src/audiosource/tedsid/soloud_tedsid.s"
+	@echo "... _deps/soloud-src/src/audiosource/tedsid/ted.o"
+	@echo "... _deps/soloud-src/src/audiosource/tedsid/ted.i"
+	@echo "... _deps/soloud-src/src/audiosource/tedsid/ted.s"
+	@echo "... _deps/soloud-src/src/audiosource/vic/soloud_vic.o"
+	@echo "... _deps/soloud-src/src/audiosource/vic/soloud_vic.i"
+	@echo "... _deps/soloud-src/src/audiosource/vic/soloud_vic.s"
+	@echo "... _deps/soloud-src/src/audiosource/vizsn/soloud_vizsn.o"
+	@echo "... _deps/soloud-src/src/audiosource/vizsn/soloud_vizsn.i"
+	@echo "... _deps/soloud-src/src/audiosource/vizsn/soloud_vizsn.s"
+	@echo "... _deps/soloud-src/src/audiosource/wav/dr_impl.o"
+	@echo "... _deps/soloud-src/src/audiosource/wav/dr_impl.i"
+	@echo "... _deps/soloud-src/src/audiosource/wav/dr_impl.s"
+	@echo "... _deps/soloud-src/src/audiosource/wav/soloud_wav.o"
+	@echo "... _deps/soloud-src/src/audiosource/wav/soloud_wav.i"
+	@echo "... _deps/soloud-src/src/audiosource/wav/soloud_wav.s"
+	@echo "... _deps/soloud-src/src/audiosource/wav/soloud_wavstream.o"
+	@echo "... _deps/soloud-src/src/audiosource/wav/soloud_wavstream.i"
+	@echo "... _deps/soloud-src/src/audiosource/wav/soloud_wavstream.s"
+	@echo "... _deps/soloud-src/src/audiosource/wav/stb_vorbis.o"
+	@echo "... _deps/soloud-src/src/audiosource/wav/stb_vorbis.i"
+	@echo "... _deps/soloud-src/src/audiosource/wav/stb_vorbis.s"
+	@echo "... _deps/soloud-src/src/backend/miniaudio/soloud_miniaudio.o"
+	@echo "... _deps/soloud-src/src/backend/miniaudio/soloud_miniaudio.i"
+	@echo "... _deps/soloud-src/src/backend/miniaudio/soloud_miniaudio.s"
+	@echo "... _deps/soloud-src/src/c_api/soloud_c.o"
+	@echo "... _deps/soloud-src/src/c_api/soloud_c.i"
+	@echo "... _deps/soloud-src/src/c_api/soloud_c.s"
+	@echo "... _deps/soloud-src/src/core/soloud.o"
+	@echo "... _deps/soloud-src/src/core/soloud.i"
+	@echo "... _deps/soloud-src/src/core/soloud.s"
+	@echo "... _deps/soloud-src/src/core/soloud_audiosource.o"
+	@echo "... _deps/soloud-src/src/core/soloud_audiosource.i"
+	@echo "... _deps/soloud-src/src/core/soloud_audiosource.s"
+	@echo "... _deps/soloud-src/src/core/soloud_bus.o"
+	@echo "... _deps/soloud-src/src/core/soloud_bus.i"
+	@echo "... _deps/soloud-src/src/core/soloud_bus.s"
+	@echo "... _deps/soloud-src/src/core/soloud_core_3d.o"
+	@echo "... _deps/soloud-src/src/core/soloud_core_3d.i"
+	@echo "... _deps/soloud-src/src/core/soloud_core_3d.s"
+	@echo "... _deps/soloud-src/src/core/soloud_core_basicops.o"
+	@echo "... _deps/soloud-src/src/core/soloud_core_basicops.i"
+	@echo "... _deps/soloud-src/src/core/soloud_core_basicops.s"
+	@echo "... _deps/soloud-src/src/core/soloud_core_faderops.o"
+	@echo "... _deps/soloud-src/src/core/soloud_core_faderops.i"
+	@echo "... _deps/soloud-src/src/core/soloud_core_faderops.s"
+	@echo "... _deps/soloud-src/src/core/soloud_core_filterops.o"
+	@echo "... _deps/soloud-src/src/core/soloud_core_filterops.i"
+	@echo "... _deps/soloud-src/src/core/soloud_core_filterops.s"
+	@echo "... _deps/soloud-src/src/core/soloud_core_getters.o"
+	@echo "... _deps/soloud-src/src/core/soloud_core_getters.i"
+	@echo "... _deps/soloud-src/src/core/soloud_core_getters.s"
+	@echo "... _deps/soloud-src/src/core/soloud_core_setters.o"
+	@echo "... _deps/soloud-src/src/core/soloud_core_setters.i"
+	@echo "... _deps/soloud-src/src/core/soloud_core_setters.s"
+	@echo "... _deps/soloud-src/src/core/soloud_core_voicegroup.o"
+	@echo "... _deps/soloud-src/src/core/soloud_core_voicegroup.i"
+	@echo "... _deps/soloud-src/src/core/soloud_core_voicegroup.s"
+	@echo "... _deps/soloud-src/src/core/soloud_core_voiceops.o"
+	@echo "... _deps/soloud-src/src/core/soloud_core_voiceops.i"
+	@echo "... _deps/soloud-src/src/core/soloud_core_voiceops.s"
+	@echo "... _deps/soloud-src/src/core/soloud_fader.o"
+	@echo "... _deps/soloud-src/src/core/soloud_fader.i"
+	@echo "... _deps/soloud-src/src/core/soloud_fader.s"
+	@echo "... _deps/soloud-src/src/core/soloud_fft.o"
+	@echo "... _deps/soloud-src/src/core/soloud_fft.i"
+	@echo "... _deps/soloud-src/src/core/soloud_fft.s"
+	@echo "... _deps/soloud-src/src/core/soloud_fft_lut.o"
+	@echo "... _deps/soloud-src/src/core/soloud_fft_lut.i"
+	@echo "... _deps/soloud-src/src/core/soloud_fft_lut.s"
+	@echo "... _deps/soloud-src/src/core/soloud_file.o"
+	@echo "... _deps/soloud-src/src/core/soloud_file.i"
+	@echo "... _deps/soloud-src/src/core/soloud_file.s"
+	@echo "... _deps/soloud-src/src/core/soloud_filter.o"
+	@echo "... _deps/soloud-src/src/core/soloud_filter.i"
+	@echo "... _deps/soloud-src/src/core/soloud_filter.s"
+	@echo "... _deps/soloud-src/src/core/soloud_misc.o"
+	@echo "... _deps/soloud-src/src/core/soloud_misc.i"
+	@echo "... _deps/soloud-src/src/core/soloud_misc.s"
+	@echo "... _deps/soloud-src/src/core/soloud_queue.o"
+	@echo "... _deps/soloud-src/src/core/soloud_queue.i"
+	@echo "... _deps/soloud-src/src/core/soloud_queue.s"
+	@echo "... _deps/soloud-src/src/core/soloud_thread.o"
+	@echo "... _deps/soloud-src/src/core/soloud_thread.i"
+	@echo "... _deps/soloud-src/src/core/soloud_thread.s"
+	@echo "... _deps/soloud-src/src/filter/soloud_bassboostfilter.o"
+	@echo "... _deps/soloud-src/src/filter/soloud_bassboostfilter.i"
+	@echo "... _deps/soloud-src/src/filter/soloud_bassboostfilter.s"
+	@echo "... _deps/soloud-src/src/filter/soloud_biquadresonantfilter.o"
+	@echo "... _deps/soloud-src/src/filter/soloud_biquadresonantfilter.i"
+	@echo "... _deps/soloud-src/src/filter/soloud_biquadresonantfilter.s"
+	@echo "... _deps/soloud-src/src/filter/soloud_dcremovalfilter.o"
+	@echo "... _deps/soloud-src/src/filter/soloud_dcremovalfilter.i"
+	@echo "... _deps/soloud-src/src/filter/soloud_dcremovalfilter.s"
+	@echo "... _deps/soloud-src/src/filter/soloud_duckfilter.o"
+	@echo "... _deps/soloud-src/src/filter/soloud_duckfilter.i"
+	@echo "... _deps/soloud-src/src/filter/soloud_duckfilter.s"
+	@echo "... _deps/soloud-src/src/filter/soloud_echofilter.o"
+	@echo "... _deps/soloud-src/src/filter/soloud_echofilter.i"
+	@echo "... _deps/soloud-src/src/filter/soloud_echofilter.s"
+	@echo "... _deps/soloud-src/src/filter/soloud_eqfilter.o"
+	@echo "... _deps/soloud-src/src/filter/soloud_eqfilter.i"
+	@echo "... _deps/soloud-src/src/filter/soloud_eqfilter.s"
+	@echo "... _deps/soloud-src/src/filter/soloud_fftfilter.o"
+	@echo "... _deps/soloud-src/src/filter/soloud_fftfilter.i"
+	@echo "... _deps/soloud-src/src/filter/soloud_fftfilter.s"
+	@echo "... _deps/soloud-src/src/filter/soloud_flangerfilter.o"
+	@echo "... _deps/soloud-src/src/filter/soloud_flangerfilter.i"
+	@echo "... _deps/soloud-src/src/filter/soloud_flangerfilter.s"
+	@echo "... _deps/soloud-src/src/filter/soloud_freeverbfilter.o"
+	@echo "... _deps/soloud-src/src/filter/soloud_freeverbfilter.i"
+	@echo "... _deps/soloud-src/src/filter/soloud_freeverbfilter.s"
+	@echo "... _deps/soloud-src/src/filter/soloud_lofifilter.o"
+	@echo "... _deps/soloud-src/src/filter/soloud_lofifilter.i"
+	@echo "... _deps/soloud-src/src/filter/soloud_lofifilter.s"
+	@echo "... _deps/soloud-src/src/filter/soloud_robotizefilter.o"
+	@echo "... _deps/soloud-src/src/filter/soloud_robotizefilter.i"
+	@echo "... _deps/soloud-src/src/filter/soloud_robotizefilter.s"
+	@echo "... _deps/soloud-src/src/filter/soloud_waveshaperfilter.o"
+	@echo "... _deps/soloud-src/src/filter/soloud_waveshaperfilter.i"
+	@echo "... _deps/soloud-src/src/filter/soloud_waveshaperfilter.s"
 	@echo "... src/CityGenerator.o"
 	@echo "... src/CityGenerator.i"
 	@echo "... src/CityGenerator.s"
@@ -674,6 +2275,9 @@ help:
 	@echo "... src/Renderer.o"
 	@echo "... src/Renderer.i"
 	@echo "... src/Renderer.s"
+	@echo "... src/RendererAudio.o"
+	@echo "... src/RendererAudio.i"
+	@echo "... src/RendererAudio.s"
 	@echo "... src/RendererCamera.o"
 	@echo "... src/RendererCamera.i"
 	@echo "... src/RendererCamera.s"
@@ -689,6 +2293,9 @@ help:
 	@echo "... src/RendererPostProcess.o"
 	@echo "... src/RendererPostProcess.i"
 	@echo "... src/RendererPostProcess.s"
+	@echo "... src/RendererRain.o"
+	@echo "... src/RendererRain.i"
+	@echo "... src/RendererRain.s"
 	@echo "... src/RendererResources.o"
 	@echo "... src/RendererResources.i"
 	@echo "... src/RendererResources.s"

@@ -885,7 +885,7 @@ void Renderer::recordVolumetricPasses(VkCommandBuffer cmd) {
                                    static_cast<float>(volumetricLightCount_),
                                    static_cast<float>(volumetricDensityCount_));
     constants.scalars2 = glm::vec4(g_volumetricConfig.phaseG, 0.8f, 1.2f, g_volumetricConfig.skyLightBlendAlpha);
-    constants.scalars3 = glm::vec4(g_volumetricConfig.lightAttenuationFalloff, 0.0f, 0.0f, 0.0f);
+    constants.scalars3 = glm::vec4(g_volumetricConfig.lightAttenuationFalloff, g_volumetricConfig.rainDensityContribution * (g_volumetricConfig.rainEnabled ? 1.0f : 0.0f), 0.0f, 0.0f);
 
     auto dispatch3D = [&](VkPipeline pipeline) {
         if (!pipeline) return;

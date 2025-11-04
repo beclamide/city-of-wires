@@ -140,6 +140,26 @@ struct VolumetricConfig {
     float anamorphicBlurRadius = 3.0f;      // Blur radius in pixels
     float anamorphicAspectRatio = 3.0f;     // Horizontal stretch (1.0=circular, >1=anamorphic)
     int anamorphicSampleCount = 8;          // Samples per direction (higher=smoother)
+
+    // ========================================================================
+    // RAIN CONFIGURATION
+    // ========================================================================
+    bool rainEnabled = true;
+    float rainIntensity = 1.0f;
+    float rainVolumeWidth = 80.0f;
+    float rainVolumeHeight = 120.0f;
+    float rainVolumeDepth = 80.0f;
+    float rainWindStrength = 0.3f;
+    float rainDropWidth = 0.02f;
+    float rainMinStreak = 0.3f;
+    float rainMaxStreak = 1.5f;
+    float rainSheetDistance = 50.0f;
+    float rainSheetWidth = 30.0f;
+    float rainScrollSpeed = 2.0f;
+    float rainSheetAlpha = 0.6f;  // Opacity of rain sheets (0-1)
+    float rainDensityContribution = 0.02f;
+    int   rainParticleCount = 30000;
+    float rainFallSpeed = 9.81f;  // Fall speed in m/s (gravity acceleration)
     
     // ========================================================================
     // GROUND-LEVEL LIGHTS (Cube Volumes)

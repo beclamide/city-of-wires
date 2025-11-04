@@ -48,8 +48,25 @@ bool Renderer::initialize(GLFWwindow* window) {
     volumetricLightIntensityScale_ = g_volumetricConfig.lightIntensityScale;
     volumetricLightRadiusScale_ = g_volumetricConfig.lightRadiusScale;
     volumetricFogDensityScale_ = g_volumetricConfig.fogDensityScale;
+    // Apply rain configuration from config before creating rain resources
+    rainEnabled_ = g_volumetricConfig.rainEnabled;
+    rainIntensity_ = g_volumetricConfig.rainIntensity;
+    rainVolumeWidth_ = g_volumetricConfig.rainVolumeWidth;
+    rainVolumeHeight_ = g_volumetricConfig.rainVolumeHeight;
+    rainVolumeDepth_ = g_volumetricConfig.rainVolumeDepth;
+    rainWindStrength_ = g_volumetricConfig.rainWindStrength;
+    rainDropWidth_ = g_volumetricConfig.rainDropWidth;
+    rainMinStreak_ = g_volumetricConfig.rainMinStreak;
+    rainMaxStreak_ = g_volumetricConfig.rainMaxStreak;
+    rainSheetDistance_ = g_volumetricConfig.rainSheetDistance;
+    rainSheetWidth_ = g_volumetricConfig.rainSheetWidth;
+    rainScrollSpeed_ = g_volumetricConfig.rainScrollSpeed;
+    rainSheetAlpha_ = g_volumetricConfig.rainSheetAlpha;
+    rainDensityContribution_ = g_volumetricConfig.rainDensityContribution;
+    rainFallSpeed_ = g_volumetricConfig.rainFallSpeed;
+    rain_.particleCount = static_cast<uint32_t>(g_volumetricConfig.rainParticleCount);
     
-    // Print loaded configuration
+    // Print loaded configuration (kept concise logging elsewhere if needed)
     printf("=== Volumetric Lighting Configuration ===\n");
     printf("Froxel Grid: %dx%dx%d\n", g_volumetricConfig.froxelGridX, g_volumetricConfig.froxelGridY, g_volumetricConfig.froxelGridZ);
     printf("Base Fog Density: %.4f\n", g_volumetricConfig.baseFogDensity);
@@ -86,6 +103,11 @@ bool Renderer::initialize(GLFWwindow* window) {
     if (!createBloomTextures()) return false;
     if (!createPostProcessingPipeline()) return false;
     if (!createVolumetricResources()) return false;
+    
+    if (!createRainResources()) return false;
+    if (!loadRainTextures()) return false;
+    if (!createRainGraphicsPipelines()) return false;
+    if (!createSplashResources()) return false;
     if (!createPostProcessingDescriptorSet()) return false;
     
     // Initialize city generation
@@ -227,6 +249,7 @@ void Renderer::shutdown() {
         if (debugChunkVertexMemory_) vkFreeMemory(device_, debugChunkVertexMemory_, nullptr);
 
         destroyVolumetricResources();
+        destroyRainResources();
 
         // Clean up texture resources
         if (textureSampler_) vkDestroySampler(device_, textureSampler_, nullptr);
@@ -276,6 +299,13 @@ void Renderer::waitIdle() {
 }
 
 void Renderer::update(float deltaSeconds) {
+    static int frameCount = 0;
+    frameCount++;
+    if (frameCount == 1) {
+        printf("Renderer::update: first frame\n");
+        fflush(stdout);
+    }
+    
     time_ += deltaSeconds;
     
     // Check for config file changes and hot-reload (every 2 seconds to avoid excessive file I/O)
@@ -298,6 +328,25 @@ void Renderer::update(float deltaSeconds) {
     
     // Rebuild geometry if chunks changed
     rebuildGeometryIfNeeded();
+    
+    if (frameCount == 1) {
+        printf("Renderer::update: about to update rain simulation\n");
+        fflush(stdout);
+    }
+    // Update rain simulation
+    updateRainSimulation(deltaSeconds);
+    
+    if (frameCount == 1) {
+        printf("Renderer::update: about to update splash system\n");
+        fflush(stdout);
+    }
+    // Update splash system
+    updateSplashSystem(deltaSeconds);
+    
+    if (frameCount == 1) {
+        printf("Renderer::update: complete\n");
+        fflush(stdout);
+    }
     
     // Update debug chunk visualization if debug mode is enabled
     if (debugVisualizationMode_ && debugChunkPipeline_) {
@@ -604,8 +653,24 @@ bool Renderer::createVertexIndexBuffers() {
 }
 
 void Renderer::recordCommandBuffer(VkCommandBuffer cmd, uint32_t imageIndex) {
+    static int frameCount = 0;
+    frameCount++;
+    if (frameCount == 1) {
+        printf("Renderer::recordCommandBuffer: first frame\n");
+        fflush(stdout);
+    }
+    
     VkCommandBufferBeginInfo bi{ VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO };
-    vkBeginCommandBuffer(cmd, &bi);
+    VkResult beginResult = vkBeginCommandBuffer(cmd, &bi);
+    if (beginResult != VK_SUCCESS) {
+        printf("Renderer::recordCommandBuffer: vkBeginCommandBuffer failed with result %d\n", beginResult);
+        fflush(stdout);
+        return;
+    }
+    if (frameCount == 1) {
+        printf("Renderer::recordCommandBuffer: command buffer began\n");
+        fflush(stdout);
+    }
     
     // Render shadow map first
     renderShadowMap(cmd);
@@ -613,10 +678,102 @@ void Renderer::recordCommandBuffer(VkCommandBuffer cmd, uint32_t imageIndex) {
     // Volumetric lighting compute passes
     recordVolumetricPasses(cmd);
     
+    // Rain simulation compute pass
+    static int rainDispatchCount = 0;
+    if (rainEnabled_ && rain_.initialized && rain_.simulatePipeline) {
+        rainDispatchCount++;
+        if (rainDispatchCount == 1) {
+            printf("Renderer::recordCommandBuffer: about to dispatch rain simulation\n");
+            fflush(stdout);
+        }
+        auto& r = rain_;
+        
+        if (rainDispatchCount == 1) {
+            printf("Renderer::recordCommandBuffer: binding rain compute pipeline\n");
+            fflush(stdout);
+        }
+        // Dispatch rain simulation
+        vkCmdBindPipeline(cmd, VK_PIPELINE_BIND_POINT_COMPUTE, r.simulatePipeline);
+        if (rainDispatchCount == 1) {
+            printf("Renderer::recordCommandBuffer: binding rain compute descriptor set\n");
+            fflush(stdout);
+        }
+        vkCmdBindDescriptorSets(cmd, VK_PIPELINE_BIND_POINT_COMPUTE, r.computePipelineLayout, 0, 1, &r.computeDescriptorSet, 0, nullptr);
+        
+        if (rainDispatchCount == 1) {
+            printf("Renderer::recordCommandBuffer: descriptor set bound, checking resources\n");
+            printf("  - computeDescriptorSet=%p\n", (void*)r.computeDescriptorSet);
+            printf("  - computePipelineLayout=%p\n", (void*)r.computePipelineLayout);
+            printf("  - simulatePipeline=%p\n", (void*)r.simulatePipeline);
+            printf("  - paramsBuffer.buffer=%p\n", (void*)r.paramsBuffer.buffer);
+            printf("  - particleBufferA.buffer=%p\n", (void*)r.particleBufferA.buffer);
+            printf("  - particleBufferB.buffer=%p\n", (void*)r.particleBufferB.buffer);
+            printf("  - blueNoiseView=%p\n", (void*)r.blueNoiseView);
+            fflush(stdout);
+        }
+        
+        uint32_t groupSize = 128;
+        uint32_t numGroups = (r.particleCount + groupSize - 1) / groupSize;
+        if (rainDispatchCount == 1) {
+            printf("Renderer::recordCommandBuffer: dispatching compute (%u groups for %u particles)\n", numGroups, r.particleCount);
+            fflush(stdout);
+        }
+        vkCmdDispatch(cmd, numGroups, 1, 1);
+        if (rainDispatchCount == 1) {
+            printf("Renderer::recordCommandBuffer: dispatch complete\n");
+            fflush(stdout);
+        }
+        
+        if (rainDispatchCount == 1) {
+            printf("Renderer::recordCommandBuffer: about to set up barrier\n");
+            fflush(stdout);
+        }
+        // Barrier: compute write -> vertex read
+        VkMemoryBarrier barrier{VK_STRUCTURE_TYPE_MEMORY_BARRIER};
+        barrier.srcAccessMask = VK_ACCESS_SHADER_WRITE_BIT;
+        // We read particle data as a storage buffer in the vertex shader
+        barrier.dstAccessMask = VK_ACCESS_SHADER_READ_BIT;
+        if (rainDispatchCount == 1) {
+            printf("Renderer::recordCommandBuffer: calling vkCmdPipelineBarrier\n");
+            fflush(stdout);
+        }
+        vkCmdPipelineBarrier(cmd,
+                            VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,
+                            VK_PIPELINE_STAGE_VERTEX_SHADER_BIT,
+                            0,
+                            1, &barrier,
+                            0, nullptr,
+                            0, nullptr);
+        if (rainDispatchCount == 1) {
+            printf("Renderer::recordCommandBuffer: barrier complete, flipping ping-pong\n");
+            fflush(stdout);
+        }
+        
+        // Flip ping-pong
+        r.pingPong = !r.pingPong;
+        if (rainDispatchCount == 1) {
+            printf("Renderer::recordCommandBuffer: rain compute pass complete\n");
+            fflush(stdout);
+        }
+    }
+    
+    if (frameCount == 1) {
+        printf("Renderer::recordCommandBuffer: about to render scene to HDR\n");
+        fflush(stdout);
+    }
     // Step 1: Render scene to HDR framebuffer (dynamic resolution)
     // Transition HDR image to COLOR_ATTACHMENT layout if needed (for subsequent frames)
     // On first frame, the render pass handles UNDEFINED -> COLOR_ATTACHMENT automatically
+    if (frameCount == 1) {
+        printf("Renderer::recordCommandBuffer: checking hdrImageInitialized_=%d\n", hdrImageInitialized_);
+        printf("  - hdrColorImage_=%p\n", (void*)hdrColorImage_);
+        fflush(stdout);
+    }
     if (hdrImageInitialized_) {
+        if (frameCount == 1) {
+            printf("Renderer::recordCommandBuffer: transitioning HDR image to COLOR_ATTACHMENT\n");
+            fflush(stdout);
+        }
         // Image is in SHADER_READ_ONLY from previous frame, transition to COLOR_ATTACHMENT
         VkImageMemoryBarrier hdrToAttachmentBarrier{ VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER };
         hdrToAttachmentBarrier.oldLayout = VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
@@ -629,19 +786,43 @@ void Renderer::recordCommandBuffer(VkCommandBuffer cmd, uint32_t imageIndex) {
         hdrToAttachmentBarrier.subresourceRange.layerCount = 1;
         hdrToAttachmentBarrier.srcAccessMask = VK_ACCESS_SHADER_READ_BIT;
         hdrToAttachmentBarrier.dstAccessMask = VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT;
+        if (frameCount == 1) {
+            printf("Renderer::recordCommandBuffer: calling vkCmdPipelineBarrier for HDR transition\n");
+            fflush(stdout);
+        }
         vkCmdPipelineBarrier(cmd, VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT, VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT, 0, 0, nullptr, 0, nullptr, 1, &hdrToAttachmentBarrier);
+        if (frameCount == 1) {
+            printf("Renderer::recordCommandBuffer: HDR transition barrier complete\n");
+            fflush(stdout);
+        }
     }
     hdrImageInitialized_ = true; // Mark as initialized after first use
     
+    if (frameCount == 1) {
+        printf("Renderer::recordCommandBuffer: setting up clear values\n");
+        fflush(stdout);
+    }
     std::array<VkClearValue,2> clears{}; 
     clears[0].color = { {fogColor_.x, fogColor_.y, fogColor_.z, 1.0f} }; // Fog-colored background
     clears[1].depthStencil = {1.0f, 0};
+    if (frameCount == 1) {
+        printf("Renderer::recordCommandBuffer: creating render pass begin info\n");
+        fflush(stdout);
+    }
     VkRenderPassBeginInfo hdrRP{ VK_STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO };
     hdrRP.renderPass = hdrRenderPass_;
     hdrRP.framebuffer = hdrFramebuffer_;
     hdrRP.renderArea.extent = hdrExtent_;
     hdrRP.clearValueCount = (uint32_t)clears.size(); hdrRP.pClearValues = clears.data();
+    if (frameCount == 1) {
+        printf("Renderer::recordCommandBuffer: calling vkCmdBeginRenderPass for HDR\n");
+        fflush(stdout);
+    }
     vkCmdBeginRenderPass(cmd, &hdrRP, VK_SUBPASS_CONTENTS_INLINE);
+    if (frameCount == 1) {
+        printf("Renderer::recordCommandBuffer: HDR render pass begun\n");
+        fflush(stdout);
+    }
     // Set dynamic viewport/scissor to HDR extent (if pipeline supports dynamic state)
     VkViewport vp{}; vp.x = 0.0f; vp.y = 0.0f; vp.width = (float)hdrExtent_.width; vp.height = (float)hdrExtent_.height; vp.minDepth = 0.0f; vp.maxDepth = 1.0f;
     VkRect2D sc{}; sc.offset = {0,0}; sc.extent = hdrExtent_;
@@ -690,9 +871,88 @@ void Renderer::recordCommandBuffer(VkCommandBuffer cmd, uint32_t imageIndex) {
         renderDebugLightMarkers(cmd);
     }
     
+    // Render rain sheets (mid-distance impostors) before particles
+    // Only render if volumetrics are ready (needed for density sampling)
+    if (frameCount == 1) {
+        printf("Renderer::recordCommandBuffer: checking rain sheets (enabled=%d, initialized=%d, volumetricsReady_=%d)\n",
+               rainEnabled_, rain_.initialized, volumetricsReady_);
+        fflush(stdout);
+    }
+    if (rainEnabled_ && rain_.initialized && volumetricsReady_ && !debugVisualizationMode_) {
+        if (frameCount == 1) {
+            printf("Renderer::recordCommandBuffer: about to render rain sheets\n");
+            fflush(stdout);
+        }
+        glm::mat4 view = glm::lookAt(cameraPos_, cameraPos_ + cameraFront_, cameraUp_);
+        float aspect = static_cast<float>(hdrExtent_.width) / static_cast<float>(hdrExtent_.height);
+        glm::mat4 proj = glm::perspective(glm::radians(45.0f), aspect, 0.5f, 250.0f);
+        proj[1][1] *= -1.0f;  // Flip Y for Vulkan
+        renderRainSheets(cmd, view, proj);
+        if (frameCount == 1) {
+            printf("Renderer::recordCommandBuffer: rain sheets rendered\n");
+            fflush(stdout);
+        }
+    }
+    
+    // Render rain particles (close-up individual drops)
+    // Only render if volumetrics are ready (needed for density sampling and depth)
+    if (frameCount == 1) {
+        printf("Renderer::recordCommandBuffer: checking rain particles\n");
+        fflush(stdout);
+    }
+    if (rainEnabled_ && rain_.initialized && volumetricsReady_ && !debugVisualizationMode_) {
+        if (frameCount == 1) {
+            printf("Renderer::recordCommandBuffer: about to render rain particles\n");
+            fflush(stdout);
+        }
+        glm::mat4 view = glm::lookAt(cameraPos_, cameraPos_ + cameraFront_, cameraUp_);
+        float aspect = static_cast<float>(hdrExtent_.width) / static_cast<float>(hdrExtent_.height);
+        glm::mat4 proj = glm::perspective(glm::radians(45.0f), aspect, 0.5f, 250.0f);
+        proj[1][1] *= -1.0f;  // Flip Y for Vulkan
+        renderRain(cmd, view, proj);
+        if (frameCount == 1) {
+            printf("Renderer::recordCommandBuffer: rain particles rendered\n");
+            fflush(stdout);
+        }
+    }
+    
+    // Render splash effects (ground impacts) - doesn't need volumetrics
+    if (frameCount == 1) {
+        printf("Renderer::recordCommandBuffer: checking splashes\n");
+        fflush(stdout);
+    }
+    if (rainEnabled_ && rain_.initialized && !debugVisualizationMode_) {
+        if (frameCount == 1) {
+            printf("Renderer::recordCommandBuffer: about to render splashes\n");
+            fflush(stdout);
+        }
+        glm::mat4 view = glm::lookAt(cameraPos_, cameraPos_ + cameraFront_, cameraUp_);
+        float aspect = static_cast<float>(hdrExtent_.width) / static_cast<float>(hdrExtent_.height);
+        glm::mat4 proj = glm::perspective(glm::radians(45.0f), aspect, 0.5f, 250.0f);
+        proj[1][1] *= -1.0f;  // Flip Y for Vulkan
+        renderSplashes(cmd, view, proj);
+        if (frameCount == 1) {
+            printf("Renderer::recordCommandBuffer: splashes rendered\n");
+            fflush(stdout);
+        }
+    }
+    
+    if (frameCount == 1) {
+        printf("Renderer::recordCommandBuffer: about to end HDR render pass\n");
+        fflush(stdout);
+    }
+    
     vkCmdEndRenderPass(cmd);
+    if (frameCount == 1) {
+        printf("Renderer::recordCommandBuffer: HDR render pass ended\n");
+        fflush(stdout);
+    }
     // HDR image is now in SHADER_READ_ONLY_OPTIMAL layout (via render pass finalLayout)
     // Add explicit barrier to ensure HDR writes are complete before post-processing reads
+    if (frameCount == 1) {
+        printf("Renderer::recordCommandBuffer: creating HDR read barrier\n");
+        fflush(stdout);
+    }
     VkImageMemoryBarrier hdrReadBarrier{ VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER };
     hdrReadBarrier.oldLayout = VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
     hdrReadBarrier.newLayout = VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
@@ -704,9 +964,22 @@ void Renderer::recordCommandBuffer(VkCommandBuffer cmd, uint32_t imageIndex) {
     hdrReadBarrier.subresourceRange.layerCount = 1;
     hdrReadBarrier.srcAccessMask = VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT;
     hdrReadBarrier.dstAccessMask = VK_ACCESS_SHADER_READ_BIT;
+    if (frameCount == 1) {
+        printf("Renderer::recordCommandBuffer: calling vkCmdPipelineBarrier for HDR read barrier\n");
+        printf("  - image=%p\n", (void*)hdrColorImage_);
+        fflush(stdout);
+    }
     vkCmdPipelineBarrier(cmd, VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT, VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT, 0, 0, nullptr, 0, nullptr, 1, &hdrReadBarrier);
+    if (frameCount == 1) {
+        printf("Renderer::recordCommandBuffer: HDR read barrier complete\n");
+        fflush(stdout);
+    }
     
     // Step 2: Render post-processing to swapchain
+    if (frameCount == 1) {
+        printf("Renderer::recordCommandBuffer: setting up swapchain render pass\n");
+        fflush(stdout);
+    }
     VkRenderPassBeginInfo swapRP{ VK_STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO };
     swapRP.renderPass = renderPass_;
     swapRP.framebuffer = framebuffers_[imageIndex];
@@ -715,7 +988,15 @@ void Renderer::recordCommandBuffer(VkCommandBuffer cmd, uint32_t imageIndex) {
     VkClearValue swapClear{};
     swapClear.color = { {0.0f, 0.0f, 0.0f, 1.0f} };
     swapRP.pClearValues = &swapClear;
+    if (frameCount == 1) {
+        printf("Renderer::recordCommandBuffer: calling vkCmdBeginRenderPass for swapchain\n");
+        fflush(stdout);
+    }
     vkCmdBeginRenderPass(cmd, &swapRP, VK_SUBPASS_CONTENTS_INLINE);
+    if (frameCount == 1) {
+        printf("Renderer::recordCommandBuffer: swapchain render pass begun\n");
+        fflush(stdout);
+    }
     
     // Render post-processing fullscreen quad
     renderPostProcessing(cmd, imageIndex);

@@ -265,10 +265,38 @@ CMakeFiles/procedural_city.dir/src/RendererVolumetrics.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/procedural_city.dir/src/RendererVolumetrics.cpp.s"
 	/Volumes/External/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/johnbower/Documents/_work/Personal/procedural_city/src/RendererVolumetrics.cpp -o CMakeFiles/procedural_city.dir/src/RendererVolumetrics.cpp.s
 
+CMakeFiles/procedural_city.dir/src/RendererRain.cpp.o: CMakeFiles/procedural_city.dir/flags.make
+CMakeFiles/procedural_city.dir/src/RendererRain.cpp.o: /Users/johnbower/Documents/_work/Personal/procedural_city/src/RendererRain.cpp
+CMakeFiles/procedural_city.dir/src/RendererRain.cpp.o: CMakeFiles/procedural_city.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/johnbower/Documents/_work/Personal/procedural_city/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Building CXX object CMakeFiles/procedural_city.dir/src/RendererRain.cpp.o"
+	/Volumes/External/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/procedural_city.dir/src/RendererRain.cpp.o -MF CMakeFiles/procedural_city.dir/src/RendererRain.cpp.o.d -o CMakeFiles/procedural_city.dir/src/RendererRain.cpp.o -c /Users/johnbower/Documents/_work/Personal/procedural_city/src/RendererRain.cpp
+
+CMakeFiles/procedural_city.dir/src/RendererRain.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/procedural_city.dir/src/RendererRain.cpp.i"
+	/Volumes/External/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/johnbower/Documents/_work/Personal/procedural_city/src/RendererRain.cpp > CMakeFiles/procedural_city.dir/src/RendererRain.cpp.i
+
+CMakeFiles/procedural_city.dir/src/RendererRain.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/procedural_city.dir/src/RendererRain.cpp.s"
+	/Volumes/External/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/johnbower/Documents/_work/Personal/procedural_city/src/RendererRain.cpp -o CMakeFiles/procedural_city.dir/src/RendererRain.cpp.s
+
+CMakeFiles/procedural_city.dir/src/RendererAudio.cpp.o: CMakeFiles/procedural_city.dir/flags.make
+CMakeFiles/procedural_city.dir/src/RendererAudio.cpp.o: /Users/johnbower/Documents/_work/Personal/procedural_city/src/RendererAudio.cpp
+CMakeFiles/procedural_city.dir/src/RendererAudio.cpp.o: CMakeFiles/procedural_city.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/johnbower/Documents/_work/Personal/procedural_city/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Building CXX object CMakeFiles/procedural_city.dir/src/RendererAudio.cpp.o"
+	/Volumes/External/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/procedural_city.dir/src/RendererAudio.cpp.o -MF CMakeFiles/procedural_city.dir/src/RendererAudio.cpp.o.d -o CMakeFiles/procedural_city.dir/src/RendererAudio.cpp.o -c /Users/johnbower/Documents/_work/Personal/procedural_city/src/RendererAudio.cpp
+
+CMakeFiles/procedural_city.dir/src/RendererAudio.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/procedural_city.dir/src/RendererAudio.cpp.i"
+	/Volumes/External/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/johnbower/Documents/_work/Personal/procedural_city/src/RendererAudio.cpp > CMakeFiles/procedural_city.dir/src/RendererAudio.cpp.i
+
+CMakeFiles/procedural_city.dir/src/RendererAudio.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/procedural_city.dir/src/RendererAudio.cpp.s"
+	/Volumes/External/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/johnbower/Documents/_work/Personal/procedural_city/src/RendererAudio.cpp -o CMakeFiles/procedural_city.dir/src/RendererAudio.cpp.s
+
 CMakeFiles/procedural_city.dir/src/VulkanUtils.cpp.o: CMakeFiles/procedural_city.dir/flags.make
 CMakeFiles/procedural_city.dir/src/VulkanUtils.cpp.o: /Users/johnbower/Documents/_work/Personal/procedural_city/src/VulkanUtils.cpp
 CMakeFiles/procedural_city.dir/src/VulkanUtils.cpp.o: CMakeFiles/procedural_city.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/johnbower/Documents/_work/Personal/procedural_city/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Building CXX object CMakeFiles/procedural_city.dir/src/VulkanUtils.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/johnbower/Documents/_work/Personal/procedural_city/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_17) "Building CXX object CMakeFiles/procedural_city.dir/src/VulkanUtils.cpp.o"
 	/Volumes/External/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/procedural_city.dir/src/VulkanUtils.cpp.o -MF CMakeFiles/procedural_city.dir/src/VulkanUtils.cpp.o.d -o CMakeFiles/procedural_city.dir/src/VulkanUtils.cpp.o -c /Users/johnbower/Documents/_work/Personal/procedural_city/src/VulkanUtils.cpp
 
 CMakeFiles/procedural_city.dir/src/VulkanUtils.cpp.i: cmake_force
@@ -282,7 +310,7 @@ CMakeFiles/procedural_city.dir/src/VulkanUtils.cpp.s: cmake_force
 CMakeFiles/procedural_city.dir/src/CityGenerator.cpp.o: CMakeFiles/procedural_city.dir/flags.make
 CMakeFiles/procedural_city.dir/src/CityGenerator.cpp.o: /Users/johnbower/Documents/_work/Personal/procedural_city/src/CityGenerator.cpp
 CMakeFiles/procedural_city.dir/src/CityGenerator.cpp.o: CMakeFiles/procedural_city.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/johnbower/Documents/_work/Personal/procedural_city/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Building CXX object CMakeFiles/procedural_city.dir/src/CityGenerator.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/johnbower/Documents/_work/Personal/procedural_city/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_18) "Building CXX object CMakeFiles/procedural_city.dir/src/CityGenerator.cpp.o"
 	/Volumes/External/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/procedural_city.dir/src/CityGenerator.cpp.o -MF CMakeFiles/procedural_city.dir/src/CityGenerator.cpp.o.d -o CMakeFiles/procedural_city.dir/src/CityGenerator.cpp.o -c /Users/johnbower/Documents/_work/Personal/procedural_city/src/CityGenerator.cpp
 
 CMakeFiles/procedural_city.dir/src/CityGenerator.cpp.i: cmake_force
@@ -296,7 +324,7 @@ CMakeFiles/procedural_city.dir/src/CityGenerator.cpp.s: cmake_force
 CMakeFiles/procedural_city.dir/src/VolumetricConfig.cpp.o: CMakeFiles/procedural_city.dir/flags.make
 CMakeFiles/procedural_city.dir/src/VolumetricConfig.cpp.o: /Users/johnbower/Documents/_work/Personal/procedural_city/src/VolumetricConfig.cpp
 CMakeFiles/procedural_city.dir/src/VolumetricConfig.cpp.o: CMakeFiles/procedural_city.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/johnbower/Documents/_work/Personal/procedural_city/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_17) "Building CXX object CMakeFiles/procedural_city.dir/src/VolumetricConfig.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/johnbower/Documents/_work/Personal/procedural_city/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_19) "Building CXX object CMakeFiles/procedural_city.dir/src/VolumetricConfig.cpp.o"
 	/Volumes/External/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/procedural_city.dir/src/VolumetricConfig.cpp.o -MF CMakeFiles/procedural_city.dir/src/VolumetricConfig.cpp.o.d -o CMakeFiles/procedural_city.dir/src/VolumetricConfig.cpp.o -c /Users/johnbower/Documents/_work/Personal/procedural_city/src/VolumetricConfig.cpp
 
 CMakeFiles/procedural_city.dir/src/VolumetricConfig.cpp.i: cmake_force
@@ -323,6 +351,8 @@ procedural_city_OBJECTS = \
 "CMakeFiles/procedural_city.dir/src/RendererPostProcess.cpp.o" \
 "CMakeFiles/procedural_city.dir/src/RendererDebugOverlay.cpp.o" \
 "CMakeFiles/procedural_city.dir/src/RendererVolumetrics.cpp.o" \
+"CMakeFiles/procedural_city.dir/src/RendererRain.cpp.o" \
+"CMakeFiles/procedural_city.dir/src/RendererAudio.cpp.o" \
 "CMakeFiles/procedural_city.dir/src/VulkanUtils.cpp.o" \
 "CMakeFiles/procedural_city.dir/src/CityGenerator.cpp.o" \
 "CMakeFiles/procedural_city.dir/src/VolumetricConfig.cpp.o"
@@ -344,6 +374,8 @@ procedural_city: CMakeFiles/procedural_city.dir/src/RendererShadowVolume.cpp.o
 procedural_city: CMakeFiles/procedural_city.dir/src/RendererPostProcess.cpp.o
 procedural_city: CMakeFiles/procedural_city.dir/src/RendererDebugOverlay.cpp.o
 procedural_city: CMakeFiles/procedural_city.dir/src/RendererVolumetrics.cpp.o
+procedural_city: CMakeFiles/procedural_city.dir/src/RendererRain.cpp.o
+procedural_city: CMakeFiles/procedural_city.dir/src/RendererAudio.cpp.o
 procedural_city: CMakeFiles/procedural_city.dir/src/VulkanUtils.cpp.o
 procedural_city: CMakeFiles/procedural_city.dir/src/CityGenerator.cpp.o
 procedural_city: CMakeFiles/procedural_city.dir/src/VolumetricConfig.cpp.o
@@ -351,8 +383,9 @@ procedural_city: CMakeFiles/procedural_city.dir/build.make
 procedural_city: _deps/glfw-build/src/libglfw3.a
 procedural_city: _deps/glm-build/glm/libglm.a
 procedural_city: /usr/local/lib/libvulkan.dylib
+procedural_city: libsoloud_lib.a
 procedural_city: CMakeFiles/procedural_city.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/johnbower/Documents/_work/Personal/procedural_city/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_18) "Linking CXX executable procedural_city"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/johnbower/Documents/_work/Personal/procedural_city/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_20) "Linking CXX executable procedural_city"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/procedural_city.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

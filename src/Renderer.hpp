@@ -519,6 +519,113 @@ private:
 
     void updateVolumetricLights();
     void updateVolumetricDensities();
+
+    // Rain system
+    bool createRainResources();
+    bool loadRainTextures();
+    bool createRainGraphicsPipelines();
+    void destroyRainResources();
+    void updateRainSimulation(float deltaSeconds);
+    void renderRain(VkCommandBuffer cmd, const glm::mat4& view, const glm::mat4& proj);
+    void renderRainSheets(VkCommandBuffer cmd, const glm::mat4& view, const glm::mat4& proj);
+    void initializeRainParticles();
+    bool createSplashResources();
+    void updateSplashSystem(float deltaSeconds);
+    void renderSplashes(VkCommandBuffer cmd, const glm::mat4& view, const glm::mat4& proj);
+
+    struct RainParticle {
+        glm::vec3 position{0.0f};
+        float seed{0.0f};
+        glm::vec3 velocity{0.0f};
+        float lifetime{0.0f};
+    };
+
+    struct RainResources {
+        BufferWithMemory particleBufferA;  // Ping-pong buffers
+        BufferWithMemory particleBufferB;
+        BufferWithMemory paramsBuffer;
+        BufferWithMemory renderParamsBuffer;
+        BufferWithMemory sheetParamsBuffer;
+        BufferWithMemory fogParamsBuffer;  // For rain fragment shader
+        
+        VkDescriptorSetLayout computeDescriptorLayout = VK_NULL_HANDLE;
+        VkDescriptorSetLayout renderDescriptorLayout = VK_NULL_HANDLE;
+        VkDescriptorSetLayout sheetDescriptorLayout = VK_NULL_HANDLE;
+        VkDescriptorSetLayout sheetImageLayout = VK_NULL_HANDLE;
+        VkDescriptorPool computeDescriptorPool = VK_NULL_HANDLE;
+        VkDescriptorPool renderDescriptorPool = VK_NULL_HANDLE;
+        VkDescriptorSet computeDescriptorSet = VK_NULL_HANDLE;
+        VkDescriptorSet renderDescriptorSet = VK_NULL_HANDLE;
+        VkDescriptorSet renderImageDescriptorSet = VK_NULL_HANDLE;  // Set 1 for images
+        VkDescriptorSet sheetDescriptorSet = VK_NULL_HANDLE;
+        VkDescriptorSet sheetImageDescriptorSet = VK_NULL_HANDLE;  // Set 1 for sheet images
+        
+        VkPipelineLayout computePipelineLayout = VK_NULL_HANDLE;
+        VkPipelineLayout renderPipelineLayout = VK_NULL_HANDLE;
+        VkPipelineLayout sheetPipelineLayout = VK_NULL_HANDLE;
+        VkPipeline simulatePipeline = VK_NULL_HANDLE;
+        VkPipeline renderPipeline = VK_NULL_HANDLE;
+        VkPipeline sheetPipeline = VK_NULL_HANDLE;
+        
+        // Fullscreen quad for rain particles (instanced)
+        VkBuffer quadVertexBuffer = VK_NULL_HANDLE;
+        VkDeviceMemory quadVertexMemory = VK_NULL_HANDLE;
+        
+        // Rain sheet geometry (12 sheets)
+        VkBuffer sheetVertexBuffer = VK_NULL_HANDLE;
+        VkDeviceMemory sheetVertexMemory = VK_NULL_HANDLE;
+        uint32_t sheetVertexCount = 0;
+        
+        // Rain textures
+        VkImage raindropStreakImage = VK_NULL_HANDLE;
+        VkDeviceMemory raindropStreakMemory = VK_NULL_HANDLE;
+        VkImageView raindropStreakView = VK_NULL_HANDLE;
+        
+        VkImage rainSheetTileImage = VK_NULL_HANDLE;
+        VkDeviceMemory rainSheetTileMemory = VK_NULL_HANDLE;
+        VkImageView rainSheetTileView = VK_NULL_HANDLE;
+        
+        VkImage blueNoiseImage = VK_NULL_HANDLE;
+        VkDeviceMemory blueNoiseMemory = VK_NULL_HANDLE;
+        VkImageView blueNoiseView = VK_NULL_HANDLE;
+        
+        // Splash system resources
+        VkImage splashSpriteSheetImage = VK_NULL_HANDLE;
+        VkDeviceMemory splashSpriteSheetMemory = VK_NULL_HANDLE;
+        VkImageView splashSpriteSheetView = VK_NULL_HANDLE;
+        
+        BufferWithMemory splashBuffer;  // SSBO for splash sprites
+        VkPipeline splashPipeline = VK_NULL_HANDLE;
+        VkPipelineLayout splashPipelineLayout = VK_NULL_HANDLE;
+        VkDescriptorSetLayout splashDescriptorLayout = VK_NULL_HANDLE;
+        VkDescriptorSetLayout splashImageLayout = VK_NULL_HANDLE;  // Permanent image layout
+        VkDescriptorPool splashDescriptorPool = VK_NULL_HANDLE;
+        VkDescriptorSet splashDescriptorSet = VK_NULL_HANDLE;
+        VkDescriptorSet splashImageDescriptorSet = VK_NULL_HANDLE;  // Permanent image descriptor set
+        
+        bool pingPong = false;  // Which buffer is current input
+        uint32_t particleCount = 30000;  // Default particle count
+        bool initialized = false;
+    };
+    
+    RainResources rain_;
+    bool rainEnabled_ = true;
+    
+    // Rain configuration parameters
+    float rainIntensity_ = 1.0f;
+    float rainVolumeWidth_ = 80.0f;
+    float rainVolumeHeight_ = 120.0f;
+    float rainVolumeDepth_ = 80.0f;
+    float rainWindStrength_ = 0.3f;
+    float rainDropWidth_ = 0.02f;
+    float rainMinStreak_ = 0.3f;
+    float rainMaxStreak_ = 1.5f;
+    float rainSheetDistance_ = 50.0f;
+    float rainSheetWidth_ = 30.0f;
+    float rainScrollSpeed_ = 2.0f;
+    float rainSheetAlpha_ = 0.6f;
+    float rainDensityContribution_ = 0.02f;
+    float rainFallSpeed_ = 9.81f;  // Fall speed/gravity in m/s²
 };
 
 }

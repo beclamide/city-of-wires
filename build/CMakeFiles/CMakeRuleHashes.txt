@@ -16,10 +16,17 @@ c3de0925d5e47f1b84baa486a5f46a0f shaders/debug_text.vert.spv
 82dcdeea3b62d60bd6c1533995fcb0d4 shaders/neon.vert.spv
 0ea566db0e377eee361702d0e51d5ac7 shaders/postprocess.frag.spv
 3ba962eb74ef76cd2928552a1219e022 shaders/postprocess.vert.spv
+2c45290cce4ef978ea81dc1259557f63 shaders/rain.frag.spv
+b77d90651543bd1f99bc9d6cb01d0b26 shaders/rain.vert.spv
+5a6507dabccc3da6d1931eb2e4382773 shaders/rain_sheet.frag.spv
+8cbab64e4efab1c7d11e9882af549505 shaders/rain_sheet.vert.spv
+3a8a69d4b6ec264d95a6bae2da27c3fb shaders/rain_simulate.comp.spv
 2722a09dd4d07e86173419a1f38ba4d1 shaders/shadow_darken.frag.spv
 ec8f0f4c8e2ff3776a7ea54c76ce1048 shaders/shadow_darken.vert.spv
 e41bba5c36a67077015d6038c0cdbef1 shaders/shadow_volume.frag.spv
 645d6a4d0a9145657d38a48c812d93db shaders/shadow_volume.vert.spv
+322225050903ad2edb92fc4846fa14af shaders/splash.frag.spv
+b20e584d41f3dd782e7912641bfe80a6 shaders/splash.vert.spv
 e1e81245b341f7467679484eb1784028 shaders/sun.frag.spv
 fb2b143b3da897c60f4640365c1641ee shaders/sun.vert.spv
 a55f1a26578b50b4c2ce9fbaf6aa3f84 shaders/vol_anamorphic_bloom.comp.spv
